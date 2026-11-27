@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { VERDICTS, VerdictGlyph } from "@/components/verdict";
+import { VERDICTS, VerdictGlyph, VerdictTag } from "@/components/verdict";
 import type { Verdict } from "@/lib/api";
 import { type Answer, answerFor, comparison, QUESTIONS, type Question } from "@/lib/results";
 import { STATE_NAMES } from "@/lib/states";
@@ -61,7 +61,7 @@ function Tile({
       aria-label={`${code} ${STATE_NAMES[code]}: ${label}`}
       aria-pressed={active}
       style={{ gridColumn: x + 1, gridRow: y + 1 }}
-      className={`press relative flex aspect-square min-w-0 flex-col items-center justify-center gap-0.5 font-mono text-[12px] leading-none font-semibold sm:text-[13px] ${look} ${ink} ${active ? "outline-2 outline-offset-2 outline-ink" : ""}`}
+      className={`press relative flex aspect-square min-w-0 flex-col items-center justify-center gap-0.5 font-mono text-[12px] leading-none font-semibold sm:text-[13px] ${look} ${ink} ${active ? "z-10 outline-2 outline-offset-2 outline-ink" : "hover:z-10 hover:outline-2 hover:outline-offset-1 hover:outline-rule-strong"}`}
     >
       {code}
       {answer ? (
@@ -80,28 +80,40 @@ export function StateMap() {
   const pickedState = byCode.get(picked);
   const pickedAnswer = pickedState ? answerFor(pickedState, question) : undefined;
   const read = comparison.states.length;
+  const places = Object.keys(TILES).length;
 
   return (
     <div className="space-y-5">
-      <div role="tablist" aria-label="Question shown on the map" className="flex flex-wrap gap-2">
-        {QUESTIONS.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            role="tab"
-            aria-selected={item.id === question.id}
-            onClick={() => setQuestion(item)}
-            className={`press min-h-11 border px-3 text-[14px] font-medium ${item.id === question.id ? "border-ink bg-ink text-white" : "border-rule-strong bg-sheet"}`}
-          >
-            {item.short}
-          </button>
-        ))}
+      <div
+        role="tablist"
+        aria-label="Question shown on the map"
+        className="grid grid-cols-2 gap-px border border-rule-strong bg-rule-strong sm:inline-grid sm:grid-flow-col sm:grid-cols-none"
+      >
+        {QUESTIONS.map((item) => {
+          const selected = item.id === question.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={selected}
+              onClick={() => setQuestion(item)}
+              className={`press relative flex min-h-11 items-center gap-2 px-3 text-left text-[14px] leading-tight font-medium focus-visible:z-10 ${selected ? "bg-ink text-white" : "bg-sheet text-ink hover:bg-paper"}`}
+            >
+              <span
+                aria-hidden="true"
+                className={`size-2 shrink-0 rotate-45 border ${selected ? "border-signal bg-signal" : "border-rule-strong"}`}
+              />
+              {item.short}
+            </button>
+          );
+        })}
       </div>
-      <p className="text-[17px] font-medium">{question.ask}</p>
 
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <div role="tabpanel" aria-label={question.ask}>
-          <div className="grid max-w-[40rem] grid-cols-12 gap-[2px]">
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,46rem)_minmax(18rem,1fr)] lg:gap-6">
+        <div role="tabpanel" aria-label={question.ask} className="border border-rule bg-sheet p-3 sm:p-5">
+          <p className="mb-4 text-[17px] leading-snug font-medium sm:text-[19px]">{question.ask}</p>
+          <div className="grid grid-cols-12 gap-[2px] sm:gap-[3px]">
             {Object.keys(TILES).map((code) => {
               const state = byCode.get(code);
               return (
@@ -115,7 +127,10 @@ export function StateMap() {
               );
             })}
           </div>
-          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[13px]" aria-label="Legend">
+          <ul
+            className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-rule pt-4 text-[13px]"
+            aria-label="Legend"
+          >
             {ORDER.map((verdict) => (
               <li key={verdict} className="flex items-center gap-1.5">
                 <span
@@ -129,38 +144,42 @@ export function StateMap() {
             ))}
             <li className="flex items-center gap-1.5">
               <span aria-hidden="true" className="size-5 border border-rule bg-paper" />
-              Not read yet ({51 - read} of 51)
+              Not read yet ({places - read} of {places})
             </li>
           </ul>
         </div>
 
-        <aside aria-live="polite" className="space-y-3 border border-rule bg-sheet p-4">
-          <p className="font-mono text-[13px] text-ink-soft">{picked}</p>
-          <h3 className="text-[20px] font-semibold">{STATE_NAMES[picked]}</h3>
-          {pickedAnswer ? (
-            <>
-              <p className={`flex items-center gap-1.5 font-medium ${VERDICTS[pickedAnswer.verdict].text}`}>
-                <VerdictGlyph verdict={pickedAnswer.verdict} size={18} />
-                {VERDICTS[pickedAnswer.verdict].word}
-              </p>
-              <p className="text-[14px] text-ink-soft">{pickedAnswer.reason}</p>
-              {pickedAnswer.routes.length ? (
-                <div className="space-y-1 text-[14px]">
-                  <p className="font-medium">What the law offers instead</p>
-                  <ul className="list-disc space-y-1 pl-5 text-ink-soft">
-                    {pickedAnswer.routes.slice(0, 3).map((route) => (
-                      <li key={route.rule_id}>{route.summary}</li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
-              <p className="text-[13px] text-ink-soft">
-                {pickedState!.approved_by_a_person} of {pickedState!.rules} rules approved by a person.
-              </p>
-            </>
-          ) : (
-            <p className="text-[14px] text-ink-soft">This state&rsquo;s law has not been read yet.</p>
-          )}
+        <aside aria-live="polite" className="border border-rule bg-sheet lg:sticky lg:top-4">
+          <div className="flex items-baseline justify-between gap-3 border-b border-rule px-4 py-3 sm:px-5">
+            <h3 className="text-[20px] font-semibold tracking-[-0.01em]">{STATE_NAMES[picked]}</h3>
+            <span className="font-mono text-[13px] text-ink-soft">{picked}</span>
+          </div>
+          <div className="space-y-4 px-4 py-4 sm:px-5">
+            {pickedAnswer ? (
+              <>
+                <VerdictTag verdict={pickedAnswer.verdict} />
+                <p className="text-[15px] text-ink-soft">{pickedAnswer.reason}</p>
+                {pickedAnswer.routes.length ? (
+                  <div className="space-y-2 text-[14px]">
+                    <p className="font-semibold">What the law offers instead</p>
+                    <ul className="space-y-2 text-ink-soft">
+                      {pickedAnswer.routes.slice(0, 3).map((route) => (
+                        <li key={route.rule_id} className="grid grid-cols-[0.75rem_minmax(0,1fr)] gap-2">
+                          <span aria-hidden="true" className="mt-[0.5em] size-1.5 rotate-45 bg-ink-soft" />
+                          {route.summary}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+                <p className="border-t border-rule pt-3 font-mono text-[13px] text-ink-soft">
+                  {pickedState!.approved_by_a_person} of {pickedState!.rules} rules approved by a person
+                </p>
+              </>
+            ) : (
+              <p className="text-[15px] text-ink-soft">This state&rsquo;s law has not been read yet.</p>
+            )}
+          </div>
         </aside>
       </div>
     </div>
@@ -171,14 +190,14 @@ export function StateMap() {
 export function StateTable() {
   return (
     <div
-      className="overflow-x-auto border border-rule bg-sheet"
+      className="max-h-[36rem] overflow-auto border border-rule bg-sheet"
       role="region"
       aria-label="Every answer, by state"
       tabIndex={0}
     >
       <table className="w-full min-w-[40rem] text-left text-[14px]">
         <caption className="sr-only">The four questions, answered in each state read so far</caption>
-        <thead className="border-b border-rule text-[13px] text-ink-soft">
+        <thead className="sticky top-0 z-10 border-b border-rule bg-sheet text-[13px] text-ink-soft">
           <tr>
             <th scope="col" className="px-3 py-2 font-medium">
               State
@@ -195,7 +214,7 @@ export function StateTable() {
         </thead>
         <tbody className="divide-y divide-rule">
           {comparison.states.map((state) => (
-            <tr key={state.code}>
+            <tr key={state.code} className="hover:bg-paper/60">
               <th scope="row" className="px-3 py-2 font-medium">
                 {state.name}
               </th>

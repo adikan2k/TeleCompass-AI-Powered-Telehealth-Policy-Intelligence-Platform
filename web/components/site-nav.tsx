@@ -13,13 +13,19 @@ const LINKS = [
 // The page links. The current page is marked in words for screen readers (aria-current) and
 // by a heavier ink rule underneath, never by colour alone. On a phone the four links sit on
 // their own row under the name, so none is hidden and none wraps.
+//
+// The page is read from the URL at request time, so the layout renders this inside <Suspense>
+// with <NavLinks path="" /> as the fallback: the same links, none marked, until the URL is known.
 export function SiteNav() {
-  const path = usePathname();
+  return <NavLinks path={usePathname()} />;
+}
+
+export function NavLinks({ path }: { path: string }) {
   return (
     <nav aria-label="Pages" className="-mx-1 sm:mx-0">
       <ul className="flex items-center gap-0.5 text-[14px] font-medium sm:gap-1">
         {LINKS.map((link) => {
-          const current = !link.href.includes("#") && path.startsWith(link.href);
+          const current = path !== "" && !link.href.includes("#") && path.startsWith(link.href);
           return (
             <li key={link.href}>
               <Link

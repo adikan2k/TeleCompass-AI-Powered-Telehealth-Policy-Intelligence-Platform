@@ -4,7 +4,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
-import { SiteNav } from "@/components/site-nav";
+import { NavLinks, SiteNav } from "@/components/site-nav";
 import { apiUrl } from "@/lib/api";
 import { formatDate } from "@/lib/format";
 
@@ -99,7 +99,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Mark />
               TeleCompass
             </Link>
-            <SiteNav />
+            <Suspense fallback={<NavLinks path="" />}>
+              <SiteNav />
+            </Suspense>
           </div>
         </header>
         <main id="main" className="mx-auto w-full max-w-[84rem] flex-1 px-4 pt-8 pb-16 sm:px-6 sm:pt-12 sm:pb-20">

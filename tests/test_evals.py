@@ -6,9 +6,10 @@ from pathlib import Path
 import pytest
 
 from fakes import AT
-from telecompass import evals
+from telecompass import batch, evals, rule_store, store
 from telecompass.db import Connection
 from telecompass.grade import RESULTS_DIR
+from telecompass.sources import scoped_entries
 from test_preflight import seed_rules
 
 
@@ -73,6 +74,10 @@ def test_summary_pools_states_and_lists_every_failure() -> None:
 
 def test_the_same_visits_are_decided_in_every_state_with_rules(conn: Connection) -> None:
     seed_rules(conn)  # Florida rules only
+    run = rule_store.latest_run(conn, "florida")
+    for entry, rule_type in scoped_entries(store.stored_entries_for(conn, run["parse_run_id"])):
+        rule_store.save_item(conn, run["id"], entry.id, rule_type, "rules", None, False)
+    assert batch.run_is_finished(conn, "florida")
 
     comparison = evals.compare_states(conn, date(2026, 12, 1), AT)
 

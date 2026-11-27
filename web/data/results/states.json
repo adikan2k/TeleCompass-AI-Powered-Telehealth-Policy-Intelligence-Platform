@@ -1,0 +1,83 @@
+{
+  "generated_at": "2026-11-27T08:44:54+00:00",
+  "not_legal_advice": "Not legal advice.",
+  "visit_date": "2026-11-27",
+  "uses_only_approved_rules": false,
+  "visits": {
+    "out_of_state_video": {
+      "label": "A psychiatrist licensed in another state sees a patient by live video, Medicaid",
+      "lines": [
+        "cross_state_licensure",
+        "medicaid_modality"
+      ]
+    },
+    "audio_only_therapy": {
+      "label": "A counselor licensed in the state gives therapy by phone (audio only), Medicaid",
+      "lines": [
+        "medicaid_modality",
+        "consent"
+      ]
+    },
+    "stimulant_renewal": {
+      "label": "A psychiatrist licensed in the state renews a Schedule II stimulant by video",
+      "lines": [
+        "online_prescribing",
+        "private_payer_parity"
+      ]
+    }
+  },
+  "states": [
+    {
+      "code": "FL",
+      "name": "Florida",
+      "rules": 40,
+      "approved_by_a_person": 40,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no FL licence and no FL telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": []
+          },
+          "medicaid_modality": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Payable for live video, with conditions.",
+            "rule_ids": [
+              131,
+              133,
+              135
+            ]
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes audio only.",
+            "rule_ids": [
+              127
+            ]
+          },
+          "consent": {
+            "verdict": "silent",
+            "reason": "We hold no FL rule that requires consent for a telehealth visit.",
+            "rule_ids": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Prescribing a stimulant by telehealth is barred unless an exception applies.",
+            "rule_ids": [
+              170
+            ]
+          },
+          "private_payer_parity": {
+            "verdict": "silent",
+            "reason": "We hold no rule that makes a private plan cover or pay for telehealth at parity. The law does set the contract duties below.",
+            "rule_ids": []
+          }
+        }
+      }
+    }
+  ]
+}

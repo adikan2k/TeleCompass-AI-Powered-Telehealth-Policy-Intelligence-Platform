@@ -1,0 +1,243 @@
+{
+  "generated_at": "2026-11-27T08:44:54+00:00",
+  "not_legal_advice": "Not legal advice.",
+  "states": 1,
+  "state_list": [
+    "florida"
+  ],
+  "answer_key": {
+    "all": {
+      "matched": {
+        "count": 8,
+        "total": 10,
+        "share": 0.8,
+        "low": 0.4902,
+        "high": 0.9433
+      },
+      "wrong": {
+        "count": 0,
+        "total": 10,
+        "share": 0.0,
+        "low": 0.0,
+        "high": 0.2775
+      },
+      "silent": {
+        "count": 3,
+        "total": 10,
+        "share": 0.3,
+        "low": 0.1078,
+        "high": 0.6032
+      },
+      "outcomes": {
+        "agree": 6,
+        "agree_nothing_found": 2,
+        "miss": 2,
+        "wrong": 0
+      }
+    },
+    "by_rule_type": {
+      "consent": {
+        "label": "Consent",
+        "matched": {
+          "count": 1,
+          "total": 1,
+          "share": 1.0,
+          "low": 0.2065,
+          "high": 1.0
+        },
+        "wrong": {
+          "count": 0,
+          "total": 1,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.7935
+        },
+        "silent": {
+          "count": 1,
+          "total": 1,
+          "share": 1.0,
+          "low": 0.2065,
+          "high": 1.0
+        },
+        "outcomes": {
+          "agree": 0,
+          "agree_nothing_found": 1,
+          "miss": 0,
+          "wrong": 0
+        }
+      },
+      "cross_state_licensure": {
+        "label": "Cross-state licensure and registration",
+        "matched": {
+          "count": 2,
+          "total": 3,
+          "share": 0.6667,
+          "low": 0.2077,
+          "high": 0.9385
+        },
+        "wrong": {
+          "count": 0,
+          "total": 3,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.5615
+        },
+        "silent": {
+          "count": 0,
+          "total": 3,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.5615
+        },
+        "outcomes": {
+          "agree": 2,
+          "agree_nothing_found": 0,
+          "miss": 1,
+          "wrong": 0
+        }
+      },
+      "medicaid_modality": {
+        "label": "Medicaid coverage by modality",
+        "matched": {
+          "count": 3,
+          "total": 4,
+          "share": 0.75,
+          "low": 0.3006,
+          "high": 0.9544
+        },
+        "wrong": {
+          "count": 0,
+          "total": 4,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.4899
+        },
+        "silent": {
+          "count": 1,
+          "total": 4,
+          "share": 0.25,
+          "low": 0.0456,
+          "high": 0.6994
+        },
+        "outcomes": {
+          "agree": 3,
+          "agree_nothing_found": 0,
+          "miss": 1,
+          "wrong": 0
+        }
+      },
+      "private_payer_parity": {
+        "label": "Private payer parity",
+        "matched": {
+          "count": 2,
+          "total": 2,
+          "share": 1.0,
+          "low": 0.3424,
+          "high": 1.0
+        },
+        "wrong": {
+          "count": 0,
+          "total": 2,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.6576
+        },
+        "silent": {
+          "count": 1,
+          "total": 2,
+          "share": 0.5,
+          "low": 0.0945,
+          "high": 0.9055
+        },
+        "outcomes": {
+          "agree": 1,
+          "agree_nothing_found": 1,
+          "miss": 0,
+          "wrong": 0
+        }
+      }
+    },
+    "what_it_is": "CCHP's own yes or no answers for each state ('At a Glance'), set against what TeleCompass derives from the law it read. 'Matched' counts agreement, including both sides finding nothing; 'silent' counts lines where TeleCompass holds no rule."
+  },
+  "quote_check": {
+    "count": 62,
+    "total": 62,
+    "share": 1.0,
+    "low": 0.9417,
+    "high": 1.0
+  },
+  "automated_review": {
+    "right": {
+      "count": 30,
+      "total": 39,
+      "share": 0.7692,
+      "low": 0.6166,
+      "high": 0.8735
+    },
+    "wrong": {
+      "count": 9,
+      "total": 39,
+      "share": 0.2308,
+      "low": 0.1265,
+      "high": 0.3834
+    },
+    "note": "A second model's check of each rule against the law. Not a human review."
+  },
+  "human_labels": {
+    "labelled": 0,
+    "right": 0,
+    "wrong": 0,
+    "note": "Written only by a person on the labelling page. None is made up."
+  },
+  "entries": {
+    "in_scope": 47,
+    "by_outcome": {
+      "rules": 18,
+      "source_not_fetchable": 11,
+      "silent_no_reference": 9,
+      "silent_model": 4,
+      "source_not_fetched": 2,
+      "no_rules": 2,
+      "no_source_line": 1
+    }
+  },
+  "cost_usd": 0.5308,
+  "failures": {
+    "answer_key": [
+      {
+        "jurisdiction": "florida",
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Store-and-Forward",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "florida",
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Licensure Compacts",
+        "cchp": [
+          "ASLP",
+          "CC",
+          "IMLC",
+          "NLC",
+          "PSYPACT",
+          "PT"
+        ],
+        "ours": [
+          "CC"
+        ],
+        "outcome": "miss"
+      }
+    ],
+    "per_state": [
+      {
+        "jurisdiction": "florida",
+        "matched": 8,
+        "total": 10,
+        "wrong": 0,
+        "entries_without_rules": 14
+      }
+    ]
+  }
+}

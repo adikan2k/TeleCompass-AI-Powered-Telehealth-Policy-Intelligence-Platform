@@ -18,7 +18,7 @@ from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
-from telecompass import config, preflight, rule_store, scope
+from telecompass import batch, config, preflight, rule_store, scope
 from telecompass.db import Connection
 from telecompass.engine import Prescription, Visit, decide
 from telecompass.fetch import STATE_NAMES
@@ -188,8 +188,8 @@ def compare_states(conn: Connection, on: date, now: datetime) -> dict[str, Any]:
     federal = preflight.rules_for(conn, scope.FEDERAL)
     states = []
     for code, jurisdiction in sorted(scope.STATE_JURISDICTIONS.items()):
-        if rule_store.latest_run(conn, jurisdiction) is None:
-            continue
+        if not batch.run_is_finished(conn, jurisdiction):
+            continue  # not read yet, or answers still out in a batch
         rules = preflight.rules_for(conn, jurisdiction)
         distinct = distinct_quoted_rules(rules)
         approved = rule_store.latest_rule_reviews(conn, [rule.id for rule in distinct])

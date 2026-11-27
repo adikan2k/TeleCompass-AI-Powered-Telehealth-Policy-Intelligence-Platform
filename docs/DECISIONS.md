@@ -29,6 +29,9 @@ The decisions that mattered, newest last. Details are in the entries below.
 | D21 | LangGraph change agent proposes rule additions and retirements from a diff, then waits; nothing goes live until a person approves and applies | 2026-11-27 | Logged |
 | D22 | dbt models and data tests for lineage; a Dagster job runs the month on the 1st | 2026-11-27 | Logged |
 | D23 | "What changed for you": page changes, approved rule changes and dates ahead, per state and line of care | 2026-11-27 | Logged |
+| D24 | All 50 states and DC (asked for by Aditya); a state shows on the site once a person approves its rules | 2026-11-27 | Asked for by Aditya, logged |
+| D25 | Extraction through the Batch API at half price, under a hard $20 total cap; law fetched by taking turns between sites | 2026-11-27 | Asked for by Aditya, logged |
+| D26 | Evals and findings pages read only the results files; Wilson intervals; colour-blind-checked tile map | 2026-11-27 | Logged |
 
 From D12 on, decisions are logged here and not approved one by one (rule 2 in `CLAUDE.md`).
 
@@ -905,3 +908,70 @@ one-year window (it hid the main Medicare deadline, 31 December 2027, 13 months 
 
 **Trade-off.** One state is held today, so the state picker is short. It grows as states are
 read, with no change to the page.
+
+## D24. All 50 states and DC, not six
+
+**What.** M6 planned five more states. Aditya asked for all of them, then asked for it cheaper
+(D25). Every state's CCHP page is fetched and parsed; the law each one cites is fetched; the
+law is read into rules; each state is graded against its own answer key. A state counts as
+"held" on the site only once it has rules a person approved, so the site grows as approval
+happens, with no code change. The state list lives in code once (`fetch.STATE_NAMES`).
+
+- CCHP: 51 pages, one request every 10 seconds, about 9 minutes. One page timed out and was
+  fetched again.
+- The parser written against Florida read every other state's page; most give all 19
+  answer-key lines.
+
+**Considered.** Five states for contrast, as planned (cheaper to explain, but the findings
+would be about a sample, not the country).
+
+**Trade-off.** About 2,000 rules to approve instead of about 250. The review page leaves rules
+the second model flagged out of the one-step approval, so those get a person's eyes (D26).
+
+## D25. Half-price extraction through the Batch API, under a hard total cap
+
+**What.** Extraction for the new states goes through OpenAI's Batch API at 50% of the normal
+price, same model, same prompt, same schema, same quote check. The extractor was split into
+"prepare a call" and "store an answer", so batch and direct runs share every line that matters.
+
+- `extract-batch submit` prepares every pending entry, reserves each call at its worst-case
+  cost, and sends only what fits under both caps: the state's $5 run cap and a $20 total cap
+  over all batch spend. The rest waits for the next submit, once real costs are known.
+- `extract-batch collect` records each answer's real cost in `model_call` (rule 21), stores the
+  rules, and traces one call in ten in Langfuse (rule 20). Requests that were never answered
+  (a failed or expired batch) cost nothing and are sent again.
+- A state is sent only once all its cited law has been tried, so nothing is marked "not
+  fetched" just because its turn had not come.
+- The law is fetched in one process that takes turns between sites: each site still gets one
+  request at a time with a 10-second wait, but a slow site no longer holds up the rest.
+
+Measured: Alabama's 23 calls cost $0.046; a one-request test came back in about 2 minutes.
+
+**Considered.** The cheaper model for extraction (against rule 7); direct calls at full price
+(about twice the cost); several fetch processes (two could reach the same site at once).
+
+**Trade-off.** Answers arrive within hours rather than seconds, and there is more code: two
+tables (`model_batch`, `batch_request`) and a driver that collects and submits every few minutes.
+
+## D26. The evals and findings pages
+
+**What.** `make evals` (or `python -m telecompass evals` where make is missing) grades each
+finished state, writes `summary.json` and `states.json` under `evals/results/`, and copies them
+into `web/data/results/`; a test fails if the two folders differ. The site reads only those
+files (rule 19).
+
+- Evals page: quote-check pass rate, answer-key match, how often it says "silent", the second
+  model's verdicts, human labels (0, said plainly), cost, per rule type with 95% Wilson
+  intervals drawn as a dot on its range, per state, and every failed line.
+- Findings page: the same three invented visits decided in every state by the engine, shown on
+  an equal-tile map (every state the same size) with four questions, a table twin, and three
+  findings whose numbers are filled in from `states.json`.
+- Map colours: checked with the dataviz validator for colour-blind separation across all pairs;
+  green, amber and red differ in lightness as well as hue, "silent" is an outline rather than a
+  colour, and every tile carries its code and a verdict shape.
+
+**Considered.** A drawn map (small states vanish); a chart library (heavier, and the dot-and-
+range rows are a few lines of markup); typed findings (would go stale; these recompute).
+
+**Trade-off.** Findings sentences are templates: they stay true as the numbers change, but
+they read a little mechanically.

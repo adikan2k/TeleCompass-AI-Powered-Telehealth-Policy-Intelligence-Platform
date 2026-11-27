@@ -1056,6 +1056,11 @@ allowance (works around the quota rather than living within it); SQLite files sh
 API (the API writes share links and counters, which need a shared database, rule 21); waiting
 each month (the next pipeline run would trip the limit again).
 
+- The serving database is a new free Neon project, named by `SERVING_DATABASE_URL` (Aditya
+  creates it; the allowance is per project). The first project, `NEON_DATABASE_URL`, is read
+  once for the move home and then retired. Until that move, the serving copy is published from
+  the local database as it was before M6 (Florida and federal, 53 approved rules).
+
 **Trade-off.** One more step (`publish`) before changes go live, and the working record is on
 one laptop until a backup habit is in place. In return the project costs nothing to run and the
 live site is protected from whatever the pipeline does.

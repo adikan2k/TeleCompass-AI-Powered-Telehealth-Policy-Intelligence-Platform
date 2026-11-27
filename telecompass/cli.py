@@ -636,7 +636,7 @@ def build_parser() -> argparse.ArgumentParser:
         "publish", help="Send what the live site reads to the serving database (D28)."
     )
     publish_cmd.add_argument(
-        "--to-env", default="NEON_DATABASE_URL", help="Setting that holds the serving database."
+        "--to-env", default="SERVING_DATABASE_URL", help="Setting that holds the serving database."
     )
     publish_cmd.set_defaults(run=cmd_publish)
 

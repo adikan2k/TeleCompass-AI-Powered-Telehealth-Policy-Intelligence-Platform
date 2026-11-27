@@ -745,6 +745,16 @@ read before.
   reaches any date the API accepts.
 - The worked example on the home page is not stored; every check a visitor runs is.
 
+**Polish pass (later, same direction).** Once the evals, findings and changes pages existed, the
+five pages were brought onto one system: one page intro (headline, paragraph, and a mono line of
+record naming the date and the results file, replacing the kicker labels D16 rules out), one
+header nav that marks the current page with an ink rule and `aria-current` and keeps all four
+links on a phone, framed white sheets for every chart and table, the diamond as the one point
+mark (the evals intervals now use it, with capped whiskers), sticky table heads for 51 states,
+the changes page's dates grouped by day, and alert and loading states matching the home page.
+Considered: a phone menu behind a button (rejected: four short links fit on one row, and a
+hidden menu costs a tap). Trade-off: the nav is now a small client component, to know the page.
+
 ## D17. A person approves each rule before it goes live
 
 **What.** `python -m telecompass approve` opens a local page that walks through every distinct

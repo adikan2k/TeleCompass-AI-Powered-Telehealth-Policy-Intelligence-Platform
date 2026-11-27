@@ -6,10 +6,10 @@ import { useEffect, useId, useRef, useState } from "react";
 import { VERDICTS, VerdictGlyph, VerdictTag } from "@/components/verdict";
 import type { Decision, Evidence, Line, Verdict } from "@/lib/api";
 import { formatDate, hostOf, readable } from "@/lib/format";
+import { STATE_NAMES } from "@/lib/states";
 
 export type Change = { from: Verdict; when: string };
 
-const STATE_NAMES: Record<string, string> = { FL: "Florida" };
 const REFERENCE_NOTE = " (for reference: the payer is not Medicare)";
 
 function reviewWords(verdict: string | null): string {

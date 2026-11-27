@@ -1,0 +1,56 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+import states from "../data/results/states.json";
+import summary from "../data/results/summary.json";
+
+// These pages read the committed results files, so the tests read them too and check the
+// page shows the same numbers.
+
+test("evals page shows the numbers from summary.json, with intervals", async ({ page }) => {
+  await page.goto("/evals");
+  await expect(page.getByRole("heading", { name: "How well it reads the law", level: 1 })).toBeVisible();
+  const quote = summary.quote_check;
+  await expect(page.getByText(`${quote.count} of ${quote.total}`).first()).toBeVisible();
+  const matched = summary.answer_key.all.matched;
+  await expect(page.getByText(`${matched.count} of ${matched.total}`).first()).toBeVisible();
+  await expect(page.getByText(/95% \d+%–\d+%/).first()).toBeVisible();
+  await expect(page.getByText(/Human labels so far: \d+/)).toBeVisible();
+  await expect(page.getByText("Not legal advice.").first()).toBeVisible();
+});
+
+test("findings map answers by tap or keyboard, and names each verdict in words", async ({ page }) => {
+  await page.goto("/findings");
+  const first = states.states[0];
+  const tile = page.getByRole("button", { name: new RegExp(`^${first.code} ${first.name}: `) });
+  await tile.focus();
+  await expect(page.getByRole("heading", { name: first.name, level: 3 })).toBeVisible();
+
+  await page.getByRole("tab", { name: "Medicaid, phone only" }).click();
+  await expect(page.getByText("Does Medicaid pay for therapy by phone, with no video?")).toBeVisible();
+  await expect(page.getByRole("tab", { name: "Medicaid, phone only" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+
+  const unread = 51 - states.states.length;
+  await expect(page.getByText(`Not read yet (${unread} of 51)`)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Three things the law shows" })).toBeVisible();
+});
+
+test("the map has a table twin", async ({ page }) => {
+  await page.goto("/findings");
+  await page.getByText("See every answer as a table").click();
+  await expect(page.getByRole("table").getByRole("rowheader", { name: states.states[0].name })).toBeVisible();
+});
+
+for (const path of ["/evals", "/findings"]) {
+  test(`${path} has no detectable accessibility problems`, async ({ page }) => {
+    await page.goto(path);
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .exclude("nextjs-portal")
+      .analyze();
+    expect(results.violations).toEqual([]);
+  });
+}

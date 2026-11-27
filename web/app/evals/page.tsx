@@ -181,7 +181,7 @@ export default function Page() {
         </div>
         <div className="space-y-3">
           <h2 className="text-[22px] font-medium tracking-[-0.02em]">By state</h2>
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" role="region" aria-label="Results by state" tabIndex={0}>
             <table className="w-full min-w-[24rem] text-[14px]">
               <thead className="text-left text-[13px] text-ink-soft">
                 <tr>
@@ -229,7 +229,12 @@ export default function Page() {
         {summary.failures.answer_key.length === 0 ? (
           <p className="text-[15px]">None.</p>
         ) : (
-          <div className="overflow-x-auto border border-rule bg-sheet">
+          <div
+            className="overflow-x-auto border border-rule bg-sheet"
+            role="region"
+            aria-label="Answer-key lines that failed"
+            tabIndex={0}
+          >
             <table className="w-full min-w-[36rem] text-[14px]">
               <thead className="border-b border-rule text-left text-[13px] text-ink-soft">
                 <tr>

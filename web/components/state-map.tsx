@@ -5,6 +5,7 @@ import { useState } from "react";
 import { VERDICTS, VerdictGlyph } from "@/components/verdict";
 import type { Verdict } from "@/lib/api";
 import { type Answer, answerFor, comparison, QUESTIONS, type Question } from "@/lib/results";
+import { STATE_NAMES } from "@/lib/states";
 
 // Every state as an equal tile on a 12 x 8 grid, roughly where it sits on a map. Equal tiles
 // keep Rhode Island as readable as Texas, which a drawn map would not.
@@ -21,20 +22,6 @@ const TILES: Record<string, [number, number]> = {
   DC: [9, 5],
   OK: [4, 6], LA: [5, 6], MS: [6, 6], AL: [7, 6], GA: [8, 6],
   HI: [0, 7], TX: [4, 7], FL: [9, 7],
-}; // prettier-ignore
-
-const NAMES: Record<string, string> = {
-  AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California",
-  CO: "Colorado", CT: "Connecticut", DE: "Delaware", DC: "District of Columbia",
-  FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana",
-  IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland",
-  MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri",
-  MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey",
-  NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio",
-  OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island",
-  SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah",
-  VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin",
-  WY: "Wyoming",
 }; // prettier-ignore
 
 // Fills checked with the dataviz validator for colour-blind separation (all pairs pass).
@@ -63,7 +50,7 @@ function Tile({
   const look = answer
     ? (fill?.tile ?? "border-2 border-dotted border-quiet bg-sheet")
     : "border border-rule bg-paper";
-  const ink = answer ? (fill?.ink ?? "text-quiet") : "text-ink-soft/70";
+  const ink = answer ? (fill?.ink ?? "text-quiet") : "text-ink-soft";
   const label = answer ? VERDICTS[answer.verdict].word : "Not read yet";
   return (
     <button
@@ -71,7 +58,7 @@ function Tile({
       onClick={onPick}
       onMouseEnter={onPick}
       onFocus={onPick}
-      aria-label={`${NAMES[code]}: ${label}`}
+      aria-label={`${code} ${STATE_NAMES[code]}: ${label}`}
       aria-pressed={active}
       style={{ gridColumn: x + 1, gridRow: y + 1 }}
       className={`press relative flex aspect-square min-w-0 flex-col items-center justify-center gap-0.5 font-mono text-[12px] leading-none font-semibold sm:text-[13px] ${look} ${ink} ${active ? "outline-2 outline-offset-2 outline-ink" : ""}`}
@@ -149,7 +136,7 @@ export function StateMap() {
 
         <aside aria-live="polite" className="space-y-3 border border-rule bg-sheet p-4">
           <p className="font-mono text-[13px] text-ink-soft">{picked}</p>
-          <h3 className="text-[20px] font-semibold">{NAMES[picked]}</h3>
+          <h3 className="text-[20px] font-semibold">{STATE_NAMES[picked]}</h3>
           {pickedAnswer ? (
             <>
               <p className={`flex items-center gap-1.5 font-medium ${VERDICTS[pickedAnswer.verdict].text}`}>
@@ -183,7 +170,12 @@ export function StateMap() {
 /** The same answers as a table: the map's text twin, for screen readers and print. */
 export function StateTable() {
   return (
-    <div className="overflow-x-auto border border-rule bg-sheet">
+    <div
+      className="overflow-x-auto border border-rule bg-sheet"
+      role="region"
+      aria-label="Every answer, by state"
+      tabIndex={0}
+    >
       <table className="w-full min-w-[40rem] text-left text-[14px]">
         <caption className="sr-only">The four questions, answered in each state read so far</caption>
         <thead className="border-b border-rule text-[13px] text-ink-soft">

@@ -85,7 +85,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </Suspense>
             </p>
             <p className="hidden text-white/85 sm:block sm:border-l sm:border-white/25 sm:pl-5">
-              Florida law and federal Medicare
+              State law and federal Medicare
             </p>
           </div>
         </div>

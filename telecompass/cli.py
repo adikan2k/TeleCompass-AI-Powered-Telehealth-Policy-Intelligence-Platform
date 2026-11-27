@@ -19,6 +19,7 @@ from telecompass import (
     dbt_runner,
     diff,
     engine,
+    evals,
     extract,
     fetch,
     grade,
@@ -29,6 +30,7 @@ from telecompass import (
     preflight,
     review,
     rule_store,
+    scope,
     show,
     sources,
     store,
@@ -486,6 +488,34 @@ def cmd_grade(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_evals(args: argparse.Namespace) -> int:
+    """Write every results file: each state's grade, the summary, and the state comparison."""
+    now = fetch.utc_now()
+    with _open_database() as conn:
+        graded = []
+        for jurisdiction in [*sorted(fetch.CCHP_STATE_URLS), scope.FEDERAL]:
+            if rule_store.latest_run(conn, jurisdiction) is None:
+                continue
+            if jurisdiction != scope.FEDERAL and not batch.run_is_finished(conn, jurisdiction):
+                print(f"  {jurisdiction}: extraction still waiting on answers; not graded yet")
+                continue
+            grade.write_results(grade.build_results(conn, jurisdiction, now))
+            graded.append(jurisdiction)
+        summary = evals.summarise(evals.state_results(), now)
+        comparison = evals.compare_states(conn, now.date(), now)
+    paths = [evals.write("summary.json", summary), evals.write("states.json", comparison)]
+    copied = evals.copy_for_site()
+    print(f"Graded {len(graded)} jurisdiction(s); wrote {', '.join(p.name for p in paths)}")
+    key = summary["answer_key"]["all"]["matched"]
+    if key["total"]:
+        print(
+            f"  answer key: {key['count']} of {key['total']} lines matched "
+            f"({key['share']:.0%}, 95% interval {key['low']:.0%} to {key['high']:.0%})"
+        )
+    print(f"  copied {copied} file(s) to web/data/results for the site")
+    return 0
+
+
 def cmd_label(args: argparse.Namespace) -> int:
     """Start the local labelling page."""
     import uvicorn
@@ -526,6 +556,9 @@ def build_parser() -> argparse.ArgumentParser:
         "--refresh", action="store_true", help="Monthly check: fetch again, keep what changed."
     )
     sources_cmd.set_defaults(run=cmd_sources)
+
+    evals_cmd = commands.add_parser("evals", help="Write every results file (make evals).")
+    evals_cmd.set_defaults(run=cmd_evals)
 
     batch_cmd = commands.add_parser(
         "extract-batch", help="Extraction through the Batch API, at half price."

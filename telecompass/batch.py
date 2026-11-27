@@ -187,6 +187,15 @@ def _pending(conn: Connection, run_id: int, parse_run_id: int):
     return [(e, t) for e, t in scoped_entries(entries) if e.id not in settled]
 
 
+def run_is_finished(conn: Connection, jurisdiction: str) -> bool:
+    """True when the state's newest full run has an outcome for every in-scope entry and
+    nothing still out in a batch, so its grade is final."""
+    run = rule_store.latest_run(conn, jurisdiction)
+    if run is None:
+        return False
+    return not _pending(conn, run["id"], run["parse_run_id"]) and _reserved(conn, run["id"]) == 0
+
+
 def sources_ready(conn: Connection, jurisdiction: str) -> bool:
     """True once every link the state's in-scope entries cite has been tried at least once.
     Before that, an entry could be recorded as 'source not fetched' only because its turn to

@@ -13,6 +13,8 @@ from telecompass.db import Connection
 from telecompass.engine import Verdict
 from telecompass.llm import EXTRACTION_MODEL
 from telecompass.models import Rule
+from telecompass.review import Review
+from telecompass.sources import scoped_entries
 
 QUOTE = "The programme does not reimburse telephone conversations, chart review, e-mail or fax."
 
@@ -48,6 +50,8 @@ def seed(conn: Connection) -> tuple[int, list[Rule]]:
         conn, effect="silent", summary="The state is silent on this point.", quote=None,
         **(common | {"quote_verified": False}),
     )  # fmt: skip
+    for entry, rule_type in scoped_entries(entries):  # every entry has an outcome: run finished
+        rule_store.save_item(conn, run_id, entry.id, rule_type, "rules", None, False)
     return run_id, [phone, video]
 
 
@@ -167,6 +171,30 @@ def test_approvals_reach_the_results_file(conn: Connection) -> None:
     assert (approval["distinct_rules"], approval["approved"], approval["rejected"]) == (2, 1, 0)
     assert approval["not_reviewed"] == 1 and approval["reviewers"] == ["Aditya Kanbargi"]
     assert approval["approved_in_one_step"] == 0
+
+
+def test_one_step_approval_leaves_rules_the_second_model_flagged(conn: Connection) -> None:
+    run_id, (phone, video) = seed(conn)
+    flagged = Review(
+        verdict="wrong", quote_in_source=True, rule_matches_source=False, reason="Too broad."
+    )
+    rule_store.save_review(conn, run_id, video.id, "gpt-6-luna", flagged, AT)
+    client = client_for(conn)
+    assert "Approve 1 remaining rules" in client.get("/done").text
+
+    client.post("/approve-remaining", content="confirm=yes")
+
+    reviews = rule_store.latest_rule_reviews(conn, [phone.id, video.id])
+    assert reviews[phone.id]["decision"] == "approved"
+    assert video.id not in reviews  # still waiting for a person to read it
+    assert "each flagged by the second model" in client.get("/done").text
+
+
+def test_a_state_still_waiting_on_answers_is_not_offered(conn: Connection) -> None:
+    run_id, _ = seed(conn)
+    conn.execute("DELETE FROM extraction_item WHERE run_id = %s", (run_id,))
+    conn.commit()
+    assert rules_to_review(conn) == []
 
 
 def test_approving_the_rest_in_one_step_needs_the_box_ticked_and_says_so(

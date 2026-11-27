@@ -14,17 +14,17 @@ from urllib.parse import parse_qs
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 
-from telecompass import rule_store, scope, store
+from telecompass import batch, rule_store, scope, store
 from telecompass.change_pages import add_change_pages
 from telecompass.db import Connection
 from telecompass.extract import normalise, select_passages
-from telecompass.fetch import utc_now
+from telecompass.fetch import CCHP_STATE_URLS, STATE_NAMES, slug, utc_now
 from telecompass.grade import ONE_STEP_NOTE
 from telecompass.models import Rule
 from telecompass.review import distinct_quoted_rules
 
-JURISDICTIONS = ["florida", "federal"]
-PLACES = {"florida": "Florida", "federal": "Federal Medicare"}
+JURISDICTIONS = [*sorted(CCHP_STATE_URLS), "federal"]
+PLACES = {slug(name): name for name in STATE_NAMES.values()} | {"federal": "Federal Medicare"}
 PASSAGE_CHARS = 5_000
 DECISIONS = {"approved": "Approve", "rejected": "Reject"}
 
@@ -34,8 +34,8 @@ def rules_to_review(conn: Connection) -> list[tuple[Rule, dict | None]]:
     found: list[tuple[Rule, dict | None]] = []
     for jurisdiction in JURISDICTIONS:
         run = rule_store.latest_run(conn, jurisdiction)
-        if run is None:
-            continue
+        if run is None or not batch.run_is_finished(conn, jurisdiction):
+            continue  # not read yet, or answers still out in a batch
         automated = rule_store.latest_reviews(conn, run["id"])
         rules = distinct_quoted_rules(rule_store.rules_for(conn, run["id"]))
         rules.sort(key=lambda rule: (scope.RULE_TYPES.index(rule.rule_type)
@@ -123,12 +123,14 @@ def create_app(
         if form.get("confirm", [""])[0] != "yes":
             return RedirectResponse("/done", 303)
         done = reviews()
-        for rule_id in ids:
-            if rule_id not in done:
-                rule_store.save_rule_review(
-                    conn, rule_id, "approved", ONE_STEP_NOTE, reviewer, now()
-                )
+        for rule, automated in items:
+            if rule.id in done or _flagged(automated):
+                continue  # a rule the second model judged wrong is left for a person to read
+            rule_store.save_rule_review(conn, rule.id, "approved", ONE_STEP_NOTE, reviewer, now())
         return RedirectResponse("/done", 303)
+
+    def _flagged(automated: dict | None) -> bool:
+        return automated is not None and automated.get("verdict") == "wrong"
 
     return app
 
@@ -247,17 +249,30 @@ def _summary_html(items: list[tuple[Rule, dict | None]], reviews: dict[int, dict
             f"<li><a href='/rule/{position}'>{escape(rule.summary)}</a> "
             f"<span class='state {state.split()[0].lower()}'>{state}</span></li>"
         )
+    flagged = sum(
+        1
+        for rule, automated in items
+        if rule.id not in reviews and automated and automated.get("verdict") == "wrong"
+    )
+    can_bulk = left - flagged
     if left == 0:
         finish = "<p><b>All rules are reviewed.</b> Tell Claude it is done.</p>"
+    elif can_bulk == 0:
+        finish = f"<p>{left} still to review, each flagged by the second model. <a href='/'>Read them one by one</a></p>"
     else:
+        held = (
+            f" The {flagged} the second model judged wrong are not included: read those one by one."
+            if flagged
+            else ""
+        )
         finish = f"""<p>{left} still to review. <a href='/'>Continue one by one</a></p>
 <form method="post" action="/approve-remaining" class="bulk">
-  <h3>Or approve all {left} remaining rules in one step</h3>
+  <h3>Or approve {can_bulk} remaining rules in one step</h3>
   <label class="tick"><input type="checkbox" name="confirm" value="yes" required>
     I have read each of these rules against the words of the law, and I approve them.</label>
   <p class="help">Each approval is recorded under your name, with a note that it was given in one
-  step. You can still open any rule afterwards and change your answer.</p>
-  <button class="approve" type="submit">Approve all {left} remaining rules</button>
+  step. You can still open any rule afterwards and change your answer.{held}</p>
+  <button class="approve" type="submit">Approve {can_bulk} remaining rules</button>
 </form>"""
     return (
         f"<p class='totals'>{approved} approved, {rejected} rejected, {left} not reviewed.</p>"

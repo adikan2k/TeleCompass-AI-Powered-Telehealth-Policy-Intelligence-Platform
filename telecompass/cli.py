@@ -332,6 +332,8 @@ def cmd_extract_batch(args: argparse.Namespace) -> int:
                 f"  {sent.settled_without_model} entries needed no model; "
                 f"{sent.waiting} wait for the next submit (caps)."
             )
+            if sent.not_ready:
+                print(f"  law still downloading, left for later: {', '.join(sent.not_ready)}")
             return 0
         tracer = llm.LangfuseTracer()
         try:

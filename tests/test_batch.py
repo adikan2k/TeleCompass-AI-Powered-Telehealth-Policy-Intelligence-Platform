@@ -183,6 +183,16 @@ def test_an_expired_request_is_sent_again(conn: Connection) -> None:
     assert batch.submit(conn, client, ["avalon"], Decimal("20"), now).requests == 1
 
 
+def test_a_state_whose_law_is_still_downloading_is_left_alone(conn: Connection) -> None:
+    store_invented_page(conn)
+    save_source(conn, STATUTE_200_1, LAW_200_1)  # the other cited links not tried yet
+
+    sent = batch.submit(conn, FakeBatches(), ["avalon"], Decimal("20"), now)
+
+    assert sent.not_ready == ["avalon"] and sent.requests == 0
+    assert conn.execute("SELECT count(*) AS n FROM extraction_item").fetchone()["n"] == 0
+
+
 def test_a_reply_that_breaks_the_schema_is_a_recorded_failure() -> None:
     line = {
         "custom_id": "x",

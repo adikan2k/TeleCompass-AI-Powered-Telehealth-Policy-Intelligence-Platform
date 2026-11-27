@@ -26,7 +26,7 @@ from telecompass import rule_store, store
 from telecompass.db import Connection
 from telecompass.extract import PROMPT_VERSION, SYSTEM_PROMPT, Extraction, Extractor, PreparedCall
 from telecompass.llm import EXTRACTION_MODEL, ModelGate, ModelReply, Tracer, Usage, worst_case_cost
-from telecompass.sources import scoped_entries
+from telecompass.sources import cited_urls, scoped_entries
 
 BATCH_MAX_OUTPUT_TOKENS = 5_000  # the largest extraction answer so far used 3,325
 RUN_CAP_USD = Decimal("5.00")
@@ -187,6 +187,18 @@ def _pending(conn: Connection, run_id: int, parse_run_id: int):
     return [(e, t) for e, t in scoped_entries(entries) if e.id not in settled]
 
 
+def sources_ready(conn: Connection, jurisdiction: str) -> bool:
+    """True once every link the state's in-scope entries cite has been tried at least once.
+    Before that, an entry could be recorded as 'source not fetched' only because its turn to
+    be fetched had not come yet."""
+    snapshot = store.latest_snapshot(conn, jurisdiction)
+    parse_run = store.latest_parse_run(conn, snapshot.id) if snapshot else None
+    if parse_run is None:
+        return False
+    urls = cited_urls(store.stored_entries_for(conn, parse_run.id))
+    return all(store.latest_source_text(conn, url) is not None for url in urls)
+
+
 @dataclass
 class Submitted:
     batch_id: int | None
@@ -194,6 +206,7 @@ class Submitted:
     settled_without_model: int
     waiting: int  # did not fit under the caps this time
     worst_case_usd: Decimal
+    not_ready: list[str] = field(default_factory=list)  # law still downloading
 
 
 def submit(
@@ -208,7 +221,11 @@ def submit(
     budget = total_cap_usd - _batch_spent(conn) - _reserved(conn)
     chosen: list[tuple[int, PreparedCall, Decimal]] = []
     settled = waiting = 0
+    not_ready: list[str] = []
     for jurisdiction in jurisdictions:
+        if not sources_ready(conn, jurisdiction):
+            not_ready.append(jurisdiction)
+            continue
         made = _run_for(conn, jurisdiction, now())
         if made is None:
             continue
@@ -231,7 +248,7 @@ def submit(
             run_room -= worst
             chosen.append((run_id, call, worst))
     if not chosen:
-        return Submitted(None, 0, settled, waiting, Decimal(0))
+        return Submitted(None, 0, settled, waiting, Decimal(0), not_ready)
     total = sum((worst for _, _, worst in chosen), Decimal(0))
     batch_id = conn.execute(
         "INSERT INTO model_batch (model, purpose, request_count, worst_case_usd, status, "
@@ -265,7 +282,7 @@ def submit(
         (provider_id, batch_id),
     )
     conn.commit()
-    return Submitted(batch_id, len(chosen), settled, waiting, total)
+    return Submitted(batch_id, len(chosen), settled, waiting, total, not_ready)
 
 
 @dataclass

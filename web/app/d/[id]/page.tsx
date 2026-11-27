@@ -53,16 +53,19 @@ async function Stored({ params }: Pick<PageProps<"/d/[id]">, "params">) {
 
 export default function Page({ params }: PageProps<"/d/[id]">) {
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="text-[40px] leading-[1.02] font-medium tracking-[-0.035em] sm:text-[48px]">
+        <h1 className="text-[40px] leading-[1.02] font-medium tracking-[-0.035em] sm:text-[56px]">
           A stored answer
         </h1>
         <Link
           href="/"
-          className="press notch inline-flex min-h-11 items-center bg-ink px-4 text-[15px] font-semibold text-white"
+          className="press notch-lg inline-flex min-h-12 items-center gap-3 bg-ink px-4 text-[15px] font-semibold text-white hover:bg-[#23332f]"
         >
           Check a visit of your own
+          <svg viewBox="0 0 20 20" className="size-4" aria-hidden="true">
+            <path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" />
+          </svg>
         </Link>
       </div>
       <Suspense

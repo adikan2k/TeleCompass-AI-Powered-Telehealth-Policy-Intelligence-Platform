@@ -24,7 +24,14 @@ from pydantic import BaseModel, ValidationError
 
 from telecompass import rule_store, store
 from telecompass.db import Connection
-from telecompass.extract import PROMPT_VERSION, SYSTEM_PROMPT, Extraction, Extractor, PreparedCall
+from telecompass.extract import (
+    PROMPT_VERSION,
+    SOURCE_NOT_FETCHED,
+    SYSTEM_PROMPT,
+    Extraction,
+    Extractor,
+    PreparedCall,
+)
 from telecompass.llm import EXTRACTION_MODEL, ModelGate, ModelReply, Tracer, Usage, worst_case_cost
 from telecompass.sources import cited_urls, scoped_entries
 
@@ -175,16 +182,35 @@ def _run_for(conn: Connection, jurisdiction: str, now: datetime) -> tuple[int, i
 
 def _pending(conn: Connection, run_id: int, parse_run_id: int):
     """In-scope entries of a run with no stored outcome and no request in a batch."""
-    settled = {
+    latest = {item["entry_id"]: item["outcome"] for item in rule_store.items_for(conn, run_id)}
+    in_flight = {
         row["entry_id"]
         for row in conn.execute(
-            "SELECT entry_id FROM extraction_item WHERE run_id = %s "
-            "UNION SELECT entry_id FROM batch_request WHERE run_id = %s AND collected_at IS NULL",
-            (run_id, run_id),
+            "SELECT entry_id FROM batch_request WHERE run_id = %s AND collected_at IS NULL",
+            (run_id,),
         ).fetchall()
     }
     entries = store.stored_entries_for(conn, parse_run_id)
-    return [(e, t) for e, t in scoped_entries(entries) if e.id not in settled]
+    pending = []
+    for entry, rule_type in scoped_entries(entries):
+        if entry.id in in_flight:
+            continue
+        outcome = latest.get(entry.id)
+        if outcome is None or (outcome == SOURCE_NOT_FETCHED and _law_now_fetched(conn, entry)):
+            pending.append((entry, rule_type))
+    return pending
+
+
+def _law_now_fetched(conn: Connection, entry) -> bool:
+    """True when some law the entry cites, missing when it was first read, has been fetched
+    since, so the entry is worth reading again."""
+    urls = [link.url for link in entry.source_links]
+    row = conn.execute(
+        "SELECT count(*) AS n FROM (SELECT DISTINCT ON (url) outcome FROM source_text "
+        "WHERE url = ANY(%s) ORDER BY url, id DESC) latest WHERE outcome = 'fetched'",
+        (urls,),
+    ).fetchone()
+    return row["n"] > 0
 
 
 def run_is_finished(conn: Connection, jurisdiction: str) -> bool:

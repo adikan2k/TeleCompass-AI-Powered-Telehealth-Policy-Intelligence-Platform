@@ -193,6 +193,34 @@ def test_a_state_whose_law_is_still_downloading_is_left_alone(conn: Connection) 
     assert conn.execute("SELECT count(*) AS n FROM extraction_item").fetchone()["n"] == 0
 
 
+def test_an_entry_whose_law_arrives_later_is_read_again(conn: Connection) -> None:
+    store_invented_page(conn)
+    save_source(conn, STATUTE_200_1, LAW_200_1)
+    save_source(conn, STATUTE_200_2, None, outcome="failed")
+    save_source(conn, CODE_59_1, None, outcome="failed")  # the live video law: not fetched yet
+    save_source(conn, ALERT_7, None, outcome="forbidden")
+    client = FakeBatches()
+    batch.submit(conn, client, ["avalon"], Decimal("20"), now)
+    batch.collect(conn, client, FakeTracer(), now)
+    run_id = latest_run_id(conn)
+
+    def outcomes() -> Counter:
+        return Counter(item["outcome"] for item in rule_store.items_for(conn, run_id))
+
+    assert outcomes()[extract.SOURCE_NOT_FETCHED] == 1
+    assert batch.submit(conn, client, ["avalon"], Decimal("20"), now).requests == 0  # no change
+
+    save_source(conn, CODE_59_1, LAW_59_1)  # a retry fetched it
+    again = batch.submit(conn, client, ["avalon"], Decimal("20"), now)
+    batch.collect(conn, client, FakeTracer(), now)
+
+    assert again.requests == 1
+    assert outcomes()[extract.SOURCE_NOT_FETCHED] == 0
+    assert outcomes()[extract.SILENT_MODEL] == 1  # the newest outcome counts; the old row stays
+    rows = conn.execute("SELECT count(*) AS n FROM extraction_item WHERE run_id = %s", (run_id,))
+    assert rows.fetchone()["n"] == len(rule_store.items_for(conn, run_id)) + 1
+
+
 def test_a_reply_that_breaks_the_schema_is_a_recorded_failure() -> None:
     line = {
         "custom_id": "x",

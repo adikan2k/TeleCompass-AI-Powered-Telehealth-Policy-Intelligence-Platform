@@ -143,9 +143,10 @@ def test_results_file_holds_the_grade_the_counts_and_no_labels_yet(
     rule_store.save_rule(
         conn, effect="allow", status="unverified", quote_verified=False, quote="made up", **common
     )
+    other = next(e for e in entries if e.topic == "Live Video" and e.id != live_video.id)
     rule_store.save_item(conn, run_id, live_video.id, scope.MEDICAID_MODALITY, "rules")
     rule_store.save_item(
-        conn, run_id, live_video.id, scope.MEDICAID_MODALITY, "source_not_fetchable", "forbidden"
+        conn, run_id, other.id, scope.MEDICAID_MODALITY, "source_not_fetchable", "forbidden"
     )
 
     results = grade.build_results(conn, "avalon", AT)

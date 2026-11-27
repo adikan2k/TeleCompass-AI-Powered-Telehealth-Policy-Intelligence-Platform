@@ -81,9 +81,12 @@ def save_item(
 
 
 def items_for(conn: Connection, run_id: int) -> list[dict[str, Any]]:
+    """Each entry's outcome in a run. An entry read again (after its law could be fetched at
+    last) has a newer row; the newest one counts, and the older rows stay as history."""
     return conn.execute(
-        "SELECT i.*, e.category, e.topic, e.subtopic FROM extraction_item i "
-        "JOIN entry e ON e.id = i.entry_id WHERE i.run_id = %s ORDER BY i.id",
+        "SELECT * FROM (SELECT DISTINCT ON (i.entry_id) i.*, e.category, e.topic, e.subtopic "
+        "FROM extraction_item i JOIN entry e ON e.id = i.entry_id WHERE i.run_id = %s "
+        "ORDER BY i.entry_id, i.id DESC) latest ORDER BY id",
         (run_id,),
     ).fetchall()
 

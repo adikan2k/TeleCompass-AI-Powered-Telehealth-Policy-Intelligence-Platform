@@ -4,6 +4,7 @@ Everything fetched is untrusted data. It is stored and parsed, never run or obey
 """
 
 import hashlib
+import ssl
 import threading
 import time
 from collections.abc import Callable
@@ -12,6 +13,7 @@ from urllib.parse import urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
 
 import httpx
+import truststore
 
 from telecompass import store
 from telecompass.db import Connection
@@ -68,8 +70,16 @@ def utc_now() -> datetime:
 
 
 def new_client() -> httpx.Client:
-    """An HTTP client that names itself honestly and never follows redirects on its own."""
-    return httpx.Client(headers={"User-Agent": USER_AGENT}, timeout=30.0, follow_redirects=False)
+    """An HTTP client that names itself honestly and never follows redirects on its own.
+
+    Certificates are checked against the operating system's trust store (truststore), as a
+    browser does. Some government sites send an incomplete certificate chain; the system store
+    can complete it, Python's bundled list cannot. Verification is never turned off.
+    """
+    context = truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    return httpx.Client(
+        headers={"User-Agent": USER_AGENT}, timeout=30.0, follow_redirects=False, verify=context
+    )
 
 
 class SiteTurns:

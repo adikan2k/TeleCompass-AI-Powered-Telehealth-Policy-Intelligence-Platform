@@ -2,16 +2,17 @@ import type { Metadata } from "next";
 
 import { ChangesApp } from "@/components/changes-app";
 import { PageIntro } from "@/components/page-intro";
+import { pageMetadata } from "@/lib/meta";
 
 const description =
   "Pick the states you serve and your line of care. See what changed in the policy since the last " +
   "copy, which rule changes a person approved, and which rules start or end soon.";
 
-export const metadata: Metadata = {
-  title: "What changed for you",
+export const metadata: Metadata = pageMetadata(
+  "What changed for you",
+  "TeleCompass: what changed for you",
   description,
-  openGraph: { title: "TeleCompass: what changed for you", description },
-};
+);
 
 export default function Page() {
   return (

@@ -3,16 +3,17 @@ import type { Metadata } from "next";
 import { Dot, NextPage, PageIntro } from "@/components/page-intro";
 import { StateMap, StateTable } from "@/components/state-map";
 import { formatDate } from "@/lib/format";
+import { pageMetadata } from "@/lib/meta";
 import { answerFor, comparison, QUESTIONS, tally } from "@/lib/results";
 
 const description =
   "The same invented telehealth visits, decided in every state TeleCompass has read, from the law itself.";
 
-export const metadata: Metadata = {
-  title: "Findings: the same visit in every state",
+export const metadata: Metadata = pageMetadata(
+  "Findings: the same visit in every state",
+  "TeleCompass: the same visit in every state",
   description,
-  openGraph: { title: "TeleCompass: the same visit in every state", description },
-};
+);
 
 function plural(count: number, one: string, many: string = `${one}s`): string {
   return `${count} ${count === 1 ? one : many}`;

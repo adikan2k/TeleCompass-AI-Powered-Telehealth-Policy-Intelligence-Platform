@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { Checklist } from "@/components/checklist";
 import { apiUrl, type Decision } from "@/lib/api";
 import { formatDate, readable } from "@/lib/format";
+import { pageMetadata } from "@/lib/meta";
 
 // A stored answer, shown exactly as it was given. The page and its link preview make the
 // same request; Next.js makes it once.
@@ -20,11 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/d/[id]">): Promis
   const { id } = await params;
   const decision = await getDecision(id);
   const description = `${decision.summary}. Each answer shows the words of the law behind it.`;
-  return {
-    title: "A stored preflight answer",
-    description,
-    openGraph: { title: "TeleCompass: a stored preflight answer", description },
-  };
+  return pageMetadata("A stored preflight answer", "TeleCompass: a stored preflight answer", description);
 }
 
 async function Stored({ params }: Pick<PageProps<"/d/[id]">, "params">) {
@@ -70,9 +67,23 @@ export default function Page({ params }: PageProps<"/d/[id]">) {
       </div>
       <Suspense
         fallback={
-          <p role="status" className="text-[15px] text-ink-soft">
-            Loading the stored answer…
-          </p>
+          // Shaped like the answer it waits for, so nothing jumps when the answer arrives.
+          <div className="grid items-start gap-6 lg:grid-cols-[21rem_minmax(0,1fr)] lg:gap-8">
+            <div className="space-y-3 border border-rule bg-sheet p-5">
+              <p role="status" className="text-[15px] text-ink-soft">
+                Loading the stored answer…
+              </p>
+              <span aria-hidden="true" className="block h-24 animate-pulse bg-paper motion-reduce:animate-none" />
+            </div>
+            <div aria-hidden="true" className="animate-pulse border border-rule bg-sheet motion-reduce:animate-none">
+              {Array.from({ length: 4 }, (_, i) => (
+                <div key={i} className="space-y-2 border-b border-rule px-5 py-5 last:border-0">
+                  <span className="block h-4 w-2/5 bg-paper" />
+                  <span className="block h-3 w-4/5 bg-paper" />
+                </div>
+              ))}
+            </div>
+          </div>
         }
       >
         <Stored params={params} />

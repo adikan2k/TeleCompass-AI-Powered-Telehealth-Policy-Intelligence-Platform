@@ -3,16 +3,17 @@ import type { ReactNode } from "react";
 
 import { Dot, NextPage, PageIntro } from "@/components/page-intro";
 import { formatDate } from "@/lib/format";
+import { pageMetadata } from "@/lib/meta";
 import { percent, placeName, type Share, summary } from "@/lib/results";
 
 const description =
   "How well TeleCompass reads the law: answer-key accuracy with intervals, the quote check, how often it says silent, and what failed.";
 
-export const metadata: Metadata = {
-  title: "Evals: how well it reads the law",
+export const metadata: Metadata = pageMetadata(
+  "Evals: how well it reads the law",
+  "TeleCompass evals",
   description,
-  openGraph: { title: "TeleCompass evals", description },
-};
+);
 
 const OUTCOME_WORDS: Record<string, string> = {
   rules: "Read into rules",

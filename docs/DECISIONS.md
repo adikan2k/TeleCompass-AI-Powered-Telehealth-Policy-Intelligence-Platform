@@ -50,6 +50,10 @@ Open items:
 - Neon's free plan hit its 5 GB monthly transfer limit on 2026-11-27 (D27). The API is down
   until it resets (about 2026-11-30). Then: the move home and a first `publish` (D28).
 - The working database lives on one laptop (D28). Keep a dump somewhere else.
+- Extraction stops at the $20 batch cap (Aditya, 2026-11-27): $19.98 spent, about 2,300
+  entries unread. M6 covers only states whose every entry was read; a partly read state is
+  not graded, not offered for approval and not shown, so an unread entry never looks like
+  "the state is silent" (D25, D26).
 
 ---
 

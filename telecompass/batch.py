@@ -205,7 +205,10 @@ def sources_ready(conn: Connection, jurisdiction: str) -> bool:
     if parse_run is None:
         return False
     urls = cited_urls(store.stored_entries_for(conn, parse_run.id))
-    return all(store.latest_source_text(conn, url) is not None for url in urls)
+    tried = conn.execute(
+        "SELECT count(DISTINCT url) AS n FROM source_text WHERE url = ANY(%s)", (urls,)
+    ).fetchone()["n"]
+    return tried == len(set(urls))
 
 
 @dataclass

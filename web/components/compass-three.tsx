@@ -83,9 +83,10 @@ export default function CompassThree({
     }
 
     const scene = new Scene();
+    // Far enough back that the whole ring and its north mark fit in a square frame.
     const camera = new PerspectiveCamera(30, 1, 0.1, 50);
-    camera.position.set(0, 2.05, 2.3);
-    camera.lookAt(0, 0.08, 0);
+    camera.position.set(0, 3.05, 3.4);
+    camera.lookAt(0, 0.12, 0);
 
     const ink = new LineBasicMaterial({ color: INK, transparent: true, opacity: 0.78 });
     const faint = new LineBasicMaterial({ color: INK, transparent: true, opacity: 0.32 });

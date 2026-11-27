@@ -62,6 +62,19 @@ test("jumping to the next change re-runs the check and marks what changed", asyn
   expect(calls.at(-1)?.store).toBe(false); // still the example, so nothing is stored
 });
 
+test("the date panel says how far the date is from today and where the next change jumps", async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date("2026-11-27T12:00:00"));
+  await mockApi(page);
+  await page.goto("/");
+
+  await expect(page.getByText("In 4 days", { exact: true })).toBeVisible();
+  await expect(page.getByText("Shaded months are past.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Next change Jan 2028" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Previous change" })).toBeDisabled();
+});
+
 test("the date tape moves by keyboard", async ({ page }) => {
   await mockApi(page);
   await page.goto("/");

@@ -47,8 +47,10 @@ Open items:
   0 of 30 and nothing may present the automated review as a human one.
 - The four candidate official copies were confirmed by Aditya on 2026-11-27 (D7, D21). Three cited alerts still have no official copy.
 - Choose where the monthly Dagster job runs for real (D22).
-- Neon's free plan hit its 5 GB monthly transfer limit on 2026-11-27 (D27). The API is down
-  until it resets (about 2026-11-30). Then: the move home and a first `publish` (D28).
+- Neon's first project hit its 5 GB transfer limit on 2026-11-27 (D27). The live API was
+  back the same day on a new free project (secret version 2, revision 00004), published from
+  the pre-M6 local copy. After the first project resets (about 2026-11-30): the move home,
+  then `publish` again (D28).
 - The working database lives on one laptop (D28). Keep a dump somewhere else.
 - Extraction stops at the $20 batch cap (Aditya, 2026-11-27): $19.98 spent, about 2,300
   entries unread. M6 covers only states whose every entry was read; a partly read state is

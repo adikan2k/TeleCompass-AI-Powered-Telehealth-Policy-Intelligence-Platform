@@ -88,11 +88,23 @@ class Fetcher:
         self.sleep = sleep
         self.now = now
         self.host_wait: dict[str, float] = {}  # a site's own crawl delay, when longer than ours
+        self._last: dict[str, datetime | None] = {}  # last request per host, as also logged
         self._robots: dict[str, RobotFileParser | None] = {}  # read once per site per run
+
+    def _last_request(self, host: str) -> datetime | None:
+        """When we last asked this host: from the database the first time, then remembered.
+
+        Every request is still written to fetch_log; remembering only spares a database
+        round trip per site each time the next site is chosen (with a thousand sites, those
+        round trips were slower than the waits themselves).
+        """
+        if host not in self._last:
+            self._last[host] = store.last_request_at(self.conn, host)
+        return self._last[host]
 
     def ready_in(self, host: str) -> float:
         """Seconds until the next request to this host may be sent (0 when it may go now)."""
-        last = store.last_request_at(self.conn, host)
+        last = self._last_request(host)
         if last is None:
             return 0.0
         wait = self.host_wait.get(host, self.wait_seconds)
@@ -109,6 +121,7 @@ class Fetcher:
         host = urlsplit(url).netloc
         self._wait_for(host)
         at = self.now()
+        self._last[host] = at
         try:
             response = self.client.get(url)
         except httpx.HTTPError:

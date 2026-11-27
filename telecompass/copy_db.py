@@ -1,8 +1,15 @@
-"""Copy everything from one TeleCompass database to another, for the move to Neon (D15).
+"""Moving rows between TeleCompass databases.
 
-The target must be migrated and empty. Rows keep their ids, so every link between tables,
-and every share link, still works after the move. Nothing is fetched or re-run.
+copy_all: everything, into an empty database (the move to Neon, D15; the move home, D28).
+Rows keep their ids, so every link between tables, and every share link, still works.
+
+publish: what the live site reads, from the working database on this machine into the serving
+database (D28). The heavy columns (raw pages, law text) stay here; tables only the live site
+writes are never touched. Rows are matched by id and sent again each time, so publishing twice
+changes nothing. Nothing is fetched or re-run.
 """
+
+from dataclasses import dataclass
 
 from telecompass.db import Connection
 
@@ -38,6 +45,16 @@ TABLES = [
 # LangGraph keeps its own checkpoint tables in the same database. They hold the paused state of
 # a change review, which belongs to the database it was made in, so they are not copied.
 CHECKPOINT_PREFIX = "checkpoint"
+
+# Written only by the live API (share links, rate counters): publishing never touches them.
+LIVE_ONLY = {"decision", "rate_counter"}
+
+# The bulk of the database, never read by the live site: blanked in the serving copy. The full
+# raw pages and law text stay in the working database, where quotes are checked (rules 10, 14).
+SLIM = {
+    "snapshot": {"raw_page": "''"},
+    "source_text": {"text": "NULL::text", "raw_body": "NULL::bytea"},
+}
 
 
 class TargetNotEmpty(RuntimeError):
@@ -83,3 +100,53 @@ def _advance_id(conn: Connection, table: str) -> None:
             f"SELECT setval(%s, greatest((SELECT coalesce(max(id), 0) FROM {table}), 1))",  # noqa: S608
             (sequence["name"],),
         )
+
+
+@dataclass
+class Published:
+    rows: dict[str, int]  # rows sent per table
+    bytes_sent: int  # what went over the wire to the serving database
+
+
+def _columns(conn: Connection, table: str) -> list[str]:
+    rows = conn.execute(
+        "SELECT column_name FROM information_schema.columns WHERE table_schema = 'public' "
+        "AND table_name = %s ORDER BY ordinal_position",
+        (table,),
+    ).fetchall()
+    return [row["column_name"] for row in rows]
+
+
+def publish(source: Connection, target: Connection) -> Published:
+    """Send every row the live site reads, without the heavy columns, in one transaction.
+
+    New rows are added and changed rows updated, matched by id. Data only flows into the
+    target: nothing is read back from it but column names, so its transfer allowance is spared.
+    """
+    rows: dict[str, int] = {}
+    sent = 0
+    for table in TABLES:
+        if table in LIVE_ONLY:
+            continue
+        columns = _columns(source, table)
+        blank = SLIM.get(table, {})
+        picked = ", ".join(f"{blank[c]} AS {c}" if c in blank else c for c in columns)
+        names = ", ".join(columns)
+        staging = f"incoming_{table}"
+        target.execute(f"CREATE TEMP TABLE {staging} (LIKE {table}) ON COMMIT DROP")
+        read = f"COPY (SELECT {picked} FROM {table} ORDER BY id) TO STDOUT (FORMAT BINARY)"  # noqa: S608
+        write = f"COPY {staging} ({names}) FROM STDIN (FORMAT BINARY)"
+        with source.cursor().copy(read) as out, target.cursor().copy(write) as into:
+            for block in out:
+                sent += len(block)
+                into.write(block)
+        updates = ", ".join(f"{c} = EXCLUDED.{c}" for c in columns if c != "id")
+        result = target.execute(
+            f"INSERT INTO {table} ({names}) SELECT {names} FROM {staging} "  # noqa: S608
+            f"ON CONFLICT (id) DO UPDATE SET {updates}"
+        )
+        rows[table] = result.rowcount
+        _advance_id(target, table)
+    target.commit()
+    source.rollback()
+    return Published(rows, sent)

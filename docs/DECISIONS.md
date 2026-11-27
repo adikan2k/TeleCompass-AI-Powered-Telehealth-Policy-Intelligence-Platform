@@ -33,6 +33,7 @@ The decisions that mattered, newest last. Details are in the entries below.
 | D25 | Extraction through the Batch API at half price, under a hard $20 total cap; law fetched by taking turns between sites | 2026-11-27 | Asked for by Aditya, logged |
 | D26 | Evals and findings pages read only the results files; Wilson intervals; colour-blind-checked tile map | 2026-11-27 | Logged |
 | D27 | Batch submit reads law only for calls that can still fit, and each statute once; it went over Neon's free 5 GB transfer | 2026-11-27 | Logged |
+| D28 | No paid database: this machine's Postgres is the working record; Neon free only serves the live site, from a slim copy sent by `publish` | 2026-11-27 | Logged |
 
 From D12 on, decisions are logged here and not approved one by one (rule 2 in `CLAUDE.md`).
 
@@ -46,8 +47,9 @@ Open items:
   0 of 30 and nothing may present the automated review as a human one.
 - The four candidate official copies were confirmed by Aditya on 2026-11-27 (D7, D21). Three cited alerts still have no official copy.
 - Choose where the monthly Dagster job runs for real (D22).
-- Neon's free plan hit its 5 GB monthly transfer limit on 2026-11-27 (D27); the API is down
-  until it resets or the plan is upgraded (Aditya's call).
+- Neon's free plan hit its 5 GB monthly transfer limit on 2026-11-27 (D27). The API is down
+  until it resets (about 2026-11-30). Then: the move home and a first `publish` (D28).
+- The working database lives on one laptop (D28). Keep a dump somewhere else.
 
 ---
 
@@ -1020,4 +1022,37 @@ copy to keep in step); a longer wait between submits (cuts transfer but does not
 
 **Trade-off.** An entry whose law never arrived is now settled only on a submit that has money
 to spend, so the "waiting" count includes a few entries that will need no model.
+
+## D28. No paid database: the working copy lives here, Neon only serves
+
+**Why.** Neon's free plan allows 5 GB of transfer out a month, and Aditya will not pay for a
+plan. The pipeline (fetching, extraction, second-model review, grading, the approval page) reads
+the full law text again and again; the live site reads only small rows.
+
+**What.**
+- The Postgres in Docker on this machine (`docker-compose.yml`, `DATABASE_URL`) is the working
+  record: raw pages, law text, model calls, batches, reviews and approvals. Every pipeline
+  command runs against it, with no `--db`.
+- Neon (free) holds the serving copy the live API reads. `python -m telecompass publish` sends
+  every table the site needs, matched by id, in one transaction:
+  - the raw CCHP pages and the law text and bytes are blanked (they are 99% of the size and the
+    site never reads them; quotes are checked here, before publishing);
+  - share links (`decision`) and rate counters, written only by the live site, are never touched;
+  - data only flows in, which Neon does not count against the allowance; the command prints
+    how much it sent.
+- Approval still comes first (rule 13): a person approves on the local review page, then
+  `publish` makes it live.
+- The move home, once Neon's allowance resets: rename the old local database aside, create an
+  empty one, and `copy-db --from-env NEON_DATABASE_URL --to-env DATABASE_URL` (about 1 GB out,
+  once). Paused LangGraph change reviews are not copied (as in D15); rerun any that are pending.
+
+**Considered.** Another free Postgres host (Supabase's free plan caps the database at 500 MB and
+pauses idle projects; it also means a new account for Aditya); a new Neon project to get a new
+allowance (works around the quota rather than living within it); SQLite files shipped with the
+API (the API writes share links and counters, which need a shared database, rule 21); waiting
+each month (the next pipeline run would trip the limit again).
+
+**Trade-off.** One more step (`publish`) before changes go live, and the working record is on
+one laptop until a backup habit is in place. In return the project costs nothing to run and the
+live site is protected from whatever the pipeline does.
 

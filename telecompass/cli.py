@@ -382,7 +382,8 @@ def cmd_copy_db(args: argparse.Namespace) -> int:
             print(f"Connected to the database {args.to_env} names. Schema is up to date.")
             print(f"  rows already there: {sum(counts.values()):,}")
             return 0
-        with _open_database() as source:
+        source_url = config.require(args.from_env) if args.from_env else _database_url()
+        with db.connect(source_url) as source:
             try:
                 counts = copy_db.copy_all(source, target)
             except copy_db.TargetNotEmpty as error:
@@ -391,6 +392,20 @@ def cmd_copy_db(args: argparse.Namespace) -> int:
     print(f"Copied {sum(counts.values()):,} rows into the database {args.to_env} names:")
     for table, count in counts.items():
         print(f"  {table}: {count:,}")
+    return 0
+
+
+def cmd_publish(args: argparse.Namespace) -> int:
+    """Send what the live site reads from this database to the serving one, without the raw
+    pages and law text. Its address is named by setting, never printed."""
+    config.load_env()
+    with db.connect(config.require(args.to_env)) as target:
+        db.migrate(target)
+        with _open_database() as source:
+            published = copy_db.publish(source, target)
+    total = sum(published.rows.values())
+    print(f"Published {total:,} rows to the database {args.to_env} names.")
+    print(f"  sent {published.bytes_sent / 1e6:.1f} MB; share links and rate counters untouched")
     return 0
 
 
@@ -612,7 +627,18 @@ def build_parser() -> argparse.ArgumentParser:
         "--to-env", required=True, help="Name of the setting that holds the target's address."
     )
     copy_cmd.add_argument("--check", action="store_true", help="Only connect and migrate.")
+    copy_cmd.add_argument(
+        "--from-env", help="Name of the setting that holds the source (default: this database)."
+    )
     copy_cmd.set_defaults(run=cmd_copy_db)
+
+    publish_cmd = commands.add_parser(
+        "publish", help="Send what the live site reads to the serving database (D28)."
+    )
+    publish_cmd.add_argument(
+        "--to-env", default="NEON_DATABASE_URL", help="Setting that holds the serving database."
+    )
+    publish_cmd.set_defaults(run=cmd_publish)
 
     wb = commands.add_parser("wayback", help="Older copies of a CCHP page from the Archive.")
     wb.add_argument("jurisdiction", type=str.lower)

@@ -6,7 +6,7 @@ from datetime import date
 import psycopg
 import pytest
 
-from fakes import AT
+from fakes import AT, CODE_59_1, LAW_59_1, save_source
 from telecompass import copy_db, preflight
 from telecompass.db import Connection, connect, migrate
 from test_preflight import seed_rules
@@ -48,6 +48,47 @@ def test_copy_refuses_a_target_that_already_has_rows(conn: Connection, target: C
 
     with pytest.raises(copy_db.TargetNotEmpty, match="already has rows"):
         copy_db.copy_all(conn, target)
+
+
+def test_publish_sends_what_the_site_reads_without_the_heavy_columns(
+    conn: Connection, target: Connection
+) -> None:
+    seed_rules(conn)
+    save_source(conn, CODE_59_1, LAW_59_1)
+    live = date(2026, 12, 1)
+    _, _, public_id = preflight.run_preflight(target, preflight.demo_visit(live), AT)
+
+    published = copy_db.publish(conn, target)
+
+    assert published.rows["rule"] == 2 and published.bytes_sent > 0
+    assert "decision" not in published.rows
+    pages = target.execute("SELECT raw_page FROM snapshot").fetchall()
+    assert pages and all(page["raw_page"] == "" for page in pages)
+    law = target.execute("SELECT text, raw_body FROM source_text").fetchall()
+    assert law and all(row["text"] is None and row["raw_body"] is None for row in law)
+    # the live site's own rows are untouched, and the published rules decide the same way
+    kept = target.execute("SELECT 1 FROM decision WHERE public_id = %s", (public_id,)).fetchone()
+    assert kept is not None
+    here = preflight.run_preflight(conn, preflight.demo_visit(live), AT)[0]
+    there = preflight.run_preflight(target, preflight.demo_visit(live), AT)[0]
+    assert there.model_dump(exclude={"decision_id"}) == here.model_dump(exclude={"decision_id"})
+
+
+def test_publishing_twice_changes_nothing_and_carries_updates(
+    conn: Connection, target: Connection
+) -> None:
+    seed_rules(conn)
+    copy_db.publish(conn, target)
+    conn.execute("UPDATE rule SET summary = 'Reworded.' WHERE id = (SELECT min(id) FROM rule)")
+    conn.commit()
+
+    copy_db.publish(conn, target)
+
+    counts = {t: n for t, n in copy_db.row_counts(target).items() if t not in copy_db.LIVE_ONLY}
+    mine = {t: n for t, n in copy_db.row_counts(conn).items() if t not in copy_db.LIVE_ONLY}
+    assert counts == mine
+    summary = target.execute("SELECT summary FROM rule ORDER BY id LIMIT 1").fetchone()["summary"]
+    assert summary == "Reworded."
 
 
 def test_every_table_with_data_is_on_the_copy_list(conn: Connection) -> None:

@@ -453,27 +453,39 @@ def cmd_approve(args: argparse.Namespace) -> int:
 
 
 def cmd_review(args: argparse.Namespace) -> int:
-    """Have a second model check each distinct rule against the stored law."""
+    """Have a second model check each distinct rule against the stored law. With several
+    states or 'all', each state whose extraction is finished is reviewed; rules already
+    reviewed are skipped, so it can be run again safely."""
+    names = _jurisdictions(args.jurisdiction)
     with _open_database() as conn:
-        run = rule_store.latest_run(conn, args.jurisdiction)
-        if run is None:
-            print(
-                f"No extraction run for {args.jurisdiction} yet. Run: extract {args.jurisdiction}"
-            )
-            return 1
+        conn.commit()
+        conn.autocommit = True
         client, tracer = llm.OpenAIClient(), llm.LangfuseTracer()
-        gate = llm.ModelGate(conn, client, tracer, run["id"], Decimal(run["cap_usd"]))
         try:
-            counts = review.Reviewer(conn, gate, run["id"]).run(
-                rule_store.rules_for(conn, run["id"])
-            )
+            for jurisdiction in names:
+                run = rule_store.latest_run(conn, jurisdiction)
+                if run is None or (
+                    len(names) > 1 and not batch.run_is_finished(conn, jurisdiction)
+                ):
+                    if len(names) == 1:
+                        print(
+                            f"No extraction run for {jurisdiction} yet. Run: extract {jurisdiction}"
+                        )
+                        return 1
+                    continue
+                gate = llm.ModelGate(conn, client, tracer, run["id"], Decimal(run["cap_usd"]))
+                counts = review.Reviewer(conn, gate, run["id"]).run(
+                    rule_store.rules_for(conn, run["id"])
+                )
+                spent = rule_store.call_totals(conn, run["id"])["cost_usd"]
+                summary = ", ".join(f"{name} {count}" for name, count in sorted(counts.items()))
+                print(
+                    f"{jurisdiction}: automated review with {review.REVIEW_MODEL} "
+                    f"(not a human review): {summary or 'nothing new'}; "
+                    f"run spend ${spent:.4f} of ${run['cap_usd']:.2f}"
+                )
         finally:
             tracer.flush()
-        spent = rule_store.call_totals(conn, run["id"])["cost_usd"]
-    print(f"Automated review of run {run['id']} with {review.REVIEW_MODEL} (not a human review)")
-    for name, count in sorted(counts.items()):
-        print(f"  {name}: {count}")
-    print(f"  run spend so far: ${spent:.4f} of the ${run['cap_usd']:.2f} cap")
     return 0
 
 
@@ -656,7 +668,9 @@ def build_parser() -> argparse.ArgumentParser:
     approve_cmd.set_defaults(run=cmd_approve)
 
     review_cmd = commands.add_parser("review", help="Second-model check of each rule.")
-    review_cmd.add_argument("jurisdiction", type=str.lower)
+    review_cmd.add_argument(
+        "jurisdiction", type=str.lower, nargs="+", help="One or more states, or 'all'."
+    )
     review_cmd.set_defaults(run=cmd_review)
 
     grade_cmd = commands.add_parser("grade", help="Grade rules and write the results file.")

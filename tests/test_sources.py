@@ -8,8 +8,8 @@ import httpx
 
 from fakes import ALERT_7, CODE_59_1, STATUTE_200_1, STATUTE_200_2, store_invented_page
 from telecompass import sources, store
-from telecompass.db import Connection
-from telecompass.fetch import USER_AGENT, Fetcher
+from telecompass.db import Connection, connect
+from telecompass.fetch import USER_AGENT, Fetcher, SiteTurns
 
 Handler = Callable[[httpx.Request], httpx.Response]
 LAW_HTML = (
@@ -307,26 +307,50 @@ def test_reread_adds_a_row_only_when_the_text_comes_out_differently(
     assert seen.count(CODE_59_1) == 1  # the site was asked once, in the first fetch only
 
 
-def test_many_sites_take_turns_but_each_site_still_waits(conn: Connection) -> None:
+def test_sites_are_fetched_side_by_side_but_each_site_still_waits(
+    conn: Connection, postgres_url: str
+) -> None:
     a1, a2, b1 = "https://a.example/1", "https://a.example/2", "https://b.example/1"
     pages = {url: html(f"<p>Law at {url}</p>") for url in (a1, a2, b1)}
-    clock = Clock()
     client = httpx.Client(
         transport=httpx.MockTransport(site(pages)), headers={"User-Agent": USER_AGENT}
     )
-    fetcher = Fetcher(conn, client, sleep=clock.sleep, now=clock.now)
-    start = clock.time
+    turns = SiteTurns()
+    opened: list[Connection] = []
 
-    results = sources.fetch_interleaved(conn, fetcher, [a1, a2, b1], {})
+    def open_fetcher():
+        worker = connect(postgres_url)
+        worker.autocommit = True
+        clock = Clock()  # each worker owns whole sites, so its own clock times them
+        opened.append(worker)
+        return worker, Fetcher(worker, client, sleep=clock.sleep, now=clock.now, turns=turns)
 
-    assert [r.outcome for r in results] == [sources.FETCHED] * 3
-    rows = conn.execute("SELECT host, url, requested_at FROM fetch_log ORDER BY id").fetchall()
+    outcomes = sources.fetch_by_site(open_fetcher, [a1, a2, b1], {}, workers=2)
+
+    assert outcomes == {sources.FETCHED: 3}
+    assert len(opened) == 2  # one worker per site
+    rows = conn.execute("SELECT host, requested_at FROM fetch_log ORDER BY id").fetchall()
     for host in ("a.example", "b.example"):
-        times = [r["requested_at"] for r in rows if r["host"] == host]
+        times = sorted(r["requested_at"] for r in rows if r["host"] == host)
         gaps = [(b - a).total_seconds() for a, b in zip(times, times[1:], strict=False)]
-        assert all(gap >= 10 for gap in gaps)
-    # Done one site after the other, this would take 30 seconds of waiting; taking turns, 20.
-    assert (clock.time - start).total_seconds() == 20
+        assert gaps and all(gap >= 10 for gap in gaps)
+
+
+def test_fetchers_that_share_turns_wait_for_each_other_on_one_site(conn: Connection) -> None:
+    a1, a2 = "https://a.example/1", "https://a.example/2"
+    client = httpx.Client(
+        transport=httpx.MockTransport(site({a1: html("<p>one</p>"), a2: html("<p>two</p>")})),
+        headers={"User-Agent": USER_AGENT},
+    )
+    clock, turns = Clock(), SiteTurns()
+    first = Fetcher(conn, client, sleep=clock.sleep, now=clock.now, turns=turns)
+    second = Fetcher(conn, client, sleep=clock.sleep, now=clock.now, turns=turns)
+
+    first.fetch(a1)
+    before = clock.time
+    second.fetch(a2)  # a redirect could bring a second worker here; it still waits its turn
+
+    assert (clock.time - before).total_seconds() >= 10
 
 
 def _source_changes(conn: Connection) -> list[tuple]:

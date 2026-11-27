@@ -8,7 +8,9 @@ import io
 import re
 import struct
 import tomllib
-from collections import deque
+from collections import Counter
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from importlib import resources
 from urllib.parse import urljoin, urlsplit
@@ -378,39 +380,47 @@ def fetch_sources(
     return [fetch_source(conn, fetcher, url, overrides, retry, reread) for url in urls]
 
 
-def fetch_interleaved(
-    conn: Connection,
-    fetcher: Fetcher,
+def fetch_by_site(
+    open_fetcher: Callable[[], tuple[Connection, Fetcher]],
     urls: list[str],
     overrides: dict[str, Override],
-    retry: bool = False,
-    reread: bool = False,
+    workers: int = 8,
     refresh: bool = False,
-) -> list[SourceText]:
-    """Fetch many documents, taking turns between sites (D25). With `refresh`, each document
-    is asked for again as in the monthly check (refresh_source).
+    retry: bool = False,
+) -> Counter[str]:
+    """Fetch many documents with several workers, each owning whole sites (D25).
 
-    Each site keeps its own queue, and the next document comes from whichever site's wait is
-    over first. Every site still gets one request at a time with the full wait between them;
-    the turns only stop one slow site from holding up all the others. One process, so no two
-    requests can reach the same site at once.
+    A site's documents all go to one worker, which fetches them one after another with the
+    full wait between them, so no site ever gets two requests at once. Different sites are
+    fetched side by side. Each worker has its own database connection and fetcher. Largest
+    sites start first, so the slowest queue is not left until last.
     """
-    queues: dict[str, deque[str]] = {}
+    queues: dict[str, list[str]] = {}
     for url in dict.fromkeys(urls):
         override = overrides.get(url)
         target = override.official_url if override else url
-        queues.setdefault(urlsplit(target).netloc, deque()).append(url)
-    done: dict[str, SourceText] = {}
-    while queues:
-        host = min(queues, key=fetcher.ready_in)
-        url = queues[host].popleft()
-        if not queues[host]:
-            del queues[host]
-        if refresh:
-            done[url], _ = refresh_source(conn, fetcher, url, overrides)
-        else:
-            done[url] = fetch_source(conn, fetcher, url, overrides, retry, reread)
-    return [done[url] for url in urls]
+        queues.setdefault(urlsplit(target).netloc, []).append(url)
+    ordered = sorted(queues.values(), key=len, reverse=True)
+
+    def drain(site_urls: list[str]) -> Counter[str]:
+        conn, fetcher = open_fetcher()
+        outcomes: Counter[str] = Counter()
+        try:
+            for url in site_urls:
+                if refresh:
+                    result, _ = refresh_source(conn, fetcher, url, overrides)
+                else:
+                    result = fetch_source(conn, fetcher, url, overrides, retry=retry)
+                outcomes[result.outcome] += 1
+        finally:
+            conn.close()
+        return outcomes
+
+    total: Counter[str] = Counter()
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for outcomes in pool.map(drain, ordered):
+            total.update(outcomes)
+    return total
 
 
 def refresh_source(

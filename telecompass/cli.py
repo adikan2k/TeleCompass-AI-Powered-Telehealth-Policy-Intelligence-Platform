@@ -255,20 +255,30 @@ def cmd_sources(args: argparse.Namespace) -> int:
             urls += sources.cited_urls(store.stored_entries_for(conn, run.id))
         urls = list(dict.fromkeys(urls))
         overrides = sources.load_overrides(conn=conn)
-        fetcher = fetch.Fetcher(conn, client)
         print(f"{len(urls)} cited links. One request at a time per site, so this takes a while.")
-        if args.refresh:
+        if args.refresh or len(names) > 1:
+            turns = fetch.SiteTurns()
+            database_url = _database_url()
+
+            def open_fetcher() -> tuple[db.Connection, fetch.Fetcher]:
+                worker = db.connect(database_url)
+                worker.autocommit = True  # never idle inside a transaction between requests
+                return worker, fetch.Fetcher(worker, client, turns=turns)
+
             count = "SELECT count(*) AS n FROM source_change"
             before = conn.execute(count).fetchone()["n"]
-            sources.fetch_interleaved(conn, fetcher, urls, overrides, refresh=True)
-            changed = conn.execute(count).fetchone()["n"] - before
-            print(f"  monthly check done: {changed} document(s) changed since the last fetch")
+            conn.commit()
+            outcomes = sources.fetch_by_site(
+                open_fetcher, urls, overrides, args.workers, args.refresh, args.retry
+            )
+            for outcome, number in sorted(outcomes.items()):
+                print(f"  {outcome}: {number}")
+            if args.refresh:
+                changed = conn.execute(count).fetchone()["n"] - before
+                print(f"  monthly check done: {changed} document(s) changed since the last fetch")
             return 0
-        results = sources.fetch_interleaved(conn, fetcher, urls, overrides, args.retry, args.reread)
-        if len(args.jurisdiction) > 1 or args.jurisdiction == ["all"]:
-            for outcome, count in sorted(Counter(r.outcome for r in results).items()):
-                print(f"  {outcome}: {count}")
-            return 0
+        fetcher = fetch.Fetcher(conn, client)
+        results = sources.fetch_sources(conn, fetcher, urls, overrides, args.retry, args.reread)
     for outcome, count in sorted(Counter(result.outcome for result in results).items()):
         print(f"  {outcome}: {count}")
     for result in results:
@@ -557,6 +567,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sources_cmd.add_argument(
         "--refresh", action="store_true", help="Monthly check: fetch again, keep what changed."
+    )
+    sources_cmd.add_argument(
+        "--workers", type=int, default=8, help="Sites fetched side by side (each one at a time)."
     )
     sources_cmd.set_defaults(run=cmd_sources)
 

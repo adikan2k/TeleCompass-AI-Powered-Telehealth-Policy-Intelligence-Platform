@@ -4,6 +4,7 @@ Everything fetched is untrusted data. It is stored and parsed, never run or obey
 """
 
 import hashlib
+import threading
 import time
 from collections.abc import Callable
 from datetime import UTC, datetime
@@ -71,6 +72,21 @@ def new_client() -> httpx.Client:
     return httpx.Client(headers={"User-Agent": USER_AGENT}, timeout=30.0, follow_redirects=False)
 
 
+class SiteTurns:
+    """Shared by fetchers working side by side in one process: one lock and one last-request
+    time per site, so two workers can never send requests to the same site at once, even when a
+    redirect leads both onto it."""
+
+    def __init__(self) -> None:
+        self._guard = threading.Lock()
+        self._locks: dict[str, threading.Lock] = {}
+        self.last: dict[str, datetime | None] = {}
+
+    def lock(self, host: str) -> threading.Lock:
+        with self._guard:
+            return self._locks.setdefault(host, threading.Lock())
+
+
 class Fetcher:
     """Sends requests one at a time and waits between requests to the same site."""
 
@@ -81,6 +97,7 @@ class Fetcher:
         wait_seconds: float = WAIT_SECONDS,
         sleep: Callable[[float], None] = time.sleep,
         now: Callable[[], datetime] = utc_now,
+        turns: SiteTurns | None = None,
     ) -> None:
         self.conn = conn
         self.client = client
@@ -88,7 +105,8 @@ class Fetcher:
         self.sleep = sleep
         self.now = now
         self.host_wait: dict[str, float] = {}  # a site's own crawl delay, when longer than ours
-        self._last: dict[str, datetime | None] = {}  # last request per host, as also logged
+        self.turns = turns or SiteTurns()
+        self._last = self.turns.last  # last request per host, as also logged in fetch_log
         self._robots: dict[str, RobotFileParser | None] = {}  # read once per site per run
 
     def _last_request(self, host: str) -> datetime | None:
@@ -119,16 +137,17 @@ class Fetcher:
     def _get_once(self, url: str) -> httpx.Response:
         """One request, after the wait, written to fetch_log whether it works or not."""
         host = urlsplit(url).netloc
-        self._wait_for(host)
-        at = self.now()
-        self._last[host] = at
-        try:
-            response = self.client.get(url)
-        except httpx.HTTPError:
-            store.log_request(self.conn, host, url, at, None)
-            raise
-        store.log_request(self.conn, host, url, at, response.status_code)
-        return response
+        with self.turns.lock(host):  # held through the wait and the request
+            self._wait_for(host)
+            at = self.now()
+            self._last[host] = at
+            try:
+                response = self.client.get(url)
+            except httpx.HTTPError:
+                store.log_request(self.conn, host, url, at, None)
+                raise
+            store.log_request(self.conn, host, url, at, response.status_code)
+            return response
 
     def get(self, url: str) -> httpx.Response:
         """Get a URL, following a few redirects, each as its own waited request."""

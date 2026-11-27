@@ -320,7 +320,7 @@ export function ChangesApp() {
   }, [states, care]);
 
   useEffect(() => {
-    if (!data || !root.current) return;
+    if (!data || !root.current?.querySelector("[data-row]")) return;
     const scope = createScope({
       root: root.current,
       mediaQueries: { reduceMotion: "(prefers-reduced-motion: reduce)" },

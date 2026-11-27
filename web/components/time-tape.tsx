@@ -148,7 +148,7 @@ export function TimeTape({
               min={`${FIRST_YEAR}-01-01`}
               max={`${FIRST_YEAR + MONTHS / 12 - 1}-12-31`}
               onChange={(event) => event.target.value && onChange(event.target.value)}
-              className="min-h-11 border border-rule-strong bg-sheet px-2 font-mono text-[14px]"
+              className="min-h-11 border border-rule-strong bg-sheet px-2 font-mono text-[14px] hover:border-ink focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-signal"
             />
           </label>
         </div>

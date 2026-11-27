@@ -295,6 +295,32 @@ def parse_date(value: str | None) -> date | None:
         return None
 
 
+def needs_law(entry: StoredEntry) -> bool:
+    """True when settling the entry means reading the law it cites (not a silent or
+    source-less entry, which is settled from the CCHP page alone)."""
+    return not entry.no_reference_found and bool(entry.source_links)
+
+
+class LawTexts:
+    """The newest stored attempt for each cited link, read from the database once.
+
+    Many entries cite the same statute. Without this, each entry downloaded the statute's
+    full text again; over a long batch run that was gigabytes of database transfer (D27).
+    """
+
+    def __init__(self, conn: Connection) -> None:
+        self.conn = conn
+        self._by_url: dict[str, SourceText | None] = {}
+        self.chars_read = 0
+
+    def latest(self, url: str) -> SourceText | None:
+        if url not in self._by_url:
+            found = store.latest_source_text(self.conn, url)
+            self._by_url[url] = found
+            self.chars_read += len(found.text or "") if found else 0
+        return self._by_url[url]
+
+
 @dataclass
 class PreparedCall:
     """One model call an entry needs: the prompt and what is needed to store its answer."""
@@ -317,6 +343,7 @@ class Extractor:
         run_id: int,
         jurisdiction: str,
         now: Callable[[], datetime] = utc_now,
+        texts: "LawTexts | None" = None,
     ) -> None:
         self.conn = conn
         self.gate = gate
@@ -324,6 +351,7 @@ class Extractor:
         self.jurisdiction = jurisdiction
         self.now = now
         self.capped = False
+        self.texts = texts or LawTexts(conn)
 
     def run(self, entries: list[StoredEntry]) -> None:
         for entry, rule_type in scoped_entries(entries):
@@ -351,7 +379,7 @@ class Extractor:
         if not entry.source_links:
             self._item(entry, rule_type, NO_SOURCE_LINE, "The entry has text but no SOURCE line.")
             return None
-        attempts = [store.latest_source_text(self.conn, link.url) for link in entry.source_links]
+        attempts = [self.texts.latest(link.url) for link in entry.source_links]
         usable = [a for a in attempts if a is not None and a.outcome == FETCHED and a.text]
         if not usable:
             forbidden = all(a is not None and a.outcome == FORBIDDEN for a in attempts)

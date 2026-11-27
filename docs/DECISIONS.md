@@ -32,6 +32,7 @@ The decisions that mattered, newest last. Details are in the entries below.
 | D24 | All 50 states and DC (asked for by Aditya); a state shows on the site once a person approves its rules | 2026-11-27 | Asked for by Aditya, logged |
 | D25 | Extraction through the Batch API at half price, under a hard $20 total cap; law fetched by taking turns between sites | 2026-11-27 | Asked for by Aditya, logged |
 | D26 | Evals and findings pages read only the results files; Wilson intervals; colour-blind-checked tile map | 2026-11-27 | Logged |
+| D27 | Batch submit reads law only for calls that can still fit, and each statute once; it went over Neon's free 5 GB transfer | 2026-11-27 | Logged |
 
 From D12 on, decisions are logged here and not approved one by one (rule 2 in `CLAUDE.md`).
 
@@ -45,6 +46,8 @@ Open items:
   0 of 30 and nothing may present the automated review as a human one.
 - The four candidate official copies were confirmed by Aditya on 2026-11-27 (D7, D21). Three cited alerts still have no official copy.
 - Choose where the monthly Dagster job runs for real (D22).
+- Neon's free plan hit its 5 GB monthly transfer limit on 2026-11-27 (D27); the API is down
+  until it resets or the plan is upgraded (Aditya's call).
 
 ---
 
@@ -994,3 +997,27 @@ range rows are a few lines of markup); typed findings (would go stale; these rec
 
 **Trade-off.** Findings sentences are templates: they stay true as the numbers change, but
 they read a little mechanically.
+
+## D27. Database transfer during batch extraction
+
+**What happened.** The batch driver ran `submit` every 3 minutes for all 51 states. Each submit
+prepared every pending entry, which reads the full text of each statute the entry cites. Many
+entries cite the same statute, and after the $20 cap was reached nothing could be sent, yet
+every submit still read about 2,300 entries' worth of law. Over about 110 submits that pulled
+23.86 GB from Neon; the free plan allows 5 GB a month, so Neon refused connections and the live
+API answered 503.
+
+**What.**
+- `submit` counts an entry as waiting, without reading its law, when no call could fit: the
+  budget or the state's room is below the cheapest possible call, or the `--limit` is reached.
+- `LawTexts` reads each cited statute once per submit, across all states.
+- Each submit prints how much law text it read, so a repeat would show at once.
+- Tests: nothing is read once the cap is spent; no statute is read twice in a submit.
+
+**Considered.** Running the batch work against a local Postgres copy and pushing only results
+(more moving parts; worth it if transfer is tight again); caching law text on disk (a second
+copy to keep in step); a longer wait between submits (cuts transfer but does not fix the cause).
+
+**Trade-off.** An entry whose law never arrived is now settled only on a submit that has money
+to spend, so the "waiting" count includes a few entries that will need no model.
+

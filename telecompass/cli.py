@@ -347,6 +347,7 @@ def cmd_extract_batch(args: argparse.Namespace) -> int:
                 f"  {sent.settled_without_model} entries needed no model; "
                 f"{sent.waiting} wait for the next submit (caps)."
             )
+            print(f"  law text read from the database: {sent.law_chars_read / 1e6:.1f} MB")
             if sent.not_ready:
                 print(f"  law still downloading, left for later: {', '.join(sent.not_ready)}")
             return 0

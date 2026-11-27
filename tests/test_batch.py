@@ -17,7 +17,7 @@ from fakes import (
     save_source,
     store_invented_page,
 )
-from telecompass import batch, extract, rule_store
+from telecompass import batch, extract, rule_store, store
 from telecompass.db import Connection
 from telecompass.extract import Extraction
 from telecompass.llm import EXTRACTION_MODEL, Usage, cost_usd
@@ -143,8 +143,35 @@ def test_nothing_is_sent_that_could_pass_the_total_cap(conn: Connection) -> None
 
     sent = batch.submit(conn, client, ["avalon"], Decimal("0.0001"), now)
 
-    assert sent.requests == 0 and sent.waiting == 2
+    # Two readable entries and one whose law failed: none is looked at until money is free.
+    assert sent.requests == 0 and sent.waiting == 3
     assert client.sent == []
+
+
+def test_no_law_is_read_from_the_database_once_the_cap_is_spent(conn: Connection) -> None:
+    seed(conn)
+    client = FakeBatches()
+
+    sent = batch.submit(conn, client, ["avalon"], batch.smallest_call_usd() / 2, now)
+
+    assert sent.requests == 0 and sent.law_chars_read == 0
+    assert sent.waiting >= 2  # still counted, so the report says what is left
+
+
+def test_each_cited_statute_is_read_once_per_submit(conn: Connection, monkeypatch) -> None:
+    seed(conn)
+    reads: list[str] = []
+    real = store.latest_source_text
+
+    def counting(c, url):
+        reads.append(url)
+        return real(c, url)
+
+    monkeypatch.setattr(store, "latest_source_text", counting)
+    sent = batch.submit(conn, FakeBatches(), ["avalon"], Decimal("20"), now)
+
+    assert sent.requests == 2 and sent.law_chars_read > 0
+    assert len(reads) == len(set(reads))
 
 
 def test_calls_that_do_not_fit_wait_for_the_next_submit(conn: Connection) -> None:
@@ -154,7 +181,7 @@ def test_calls_that_do_not_fit_wait_for_the_next_submit(conn: Connection) -> Non
     first = batch.submit(conn, client, ["avalon"], Decimal("20"), now, limit=1)
     again = batch.submit(conn, client, ["avalon"], Decimal("20"), now)
 
-    assert (first.requests, first.waiting) == (1, 1)
+    assert (first.requests, first.waiting) == (1, 2)  # past the limit, law is left unread
     assert (again.requests, again.waiting) == (1, 0)  # the in-flight one is not sent twice
 
 

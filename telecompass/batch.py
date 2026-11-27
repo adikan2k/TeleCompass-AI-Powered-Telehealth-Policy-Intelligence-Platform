@@ -30,7 +30,9 @@ from telecompass.extract import (
     SYSTEM_PROMPT,
     Extraction,
     Extractor,
+    LawTexts,
     PreparedCall,
+    needs_law,
 )
 from telecompass.llm import EXTRACTION_MODEL, ModelGate, ModelReply, Tracer, Usage, worst_case_cost
 from telecompass.sources import cited_urls, scoped_entries
@@ -242,9 +244,17 @@ class Submitted:
     batch_id: int | None
     requests: int
     settled_without_model: int
-    waiting: int  # did not fit under the caps this time
+    waiting: int  # need the law read, but no call could fit under the caps or limit this time
     worst_case_usd: Decimal
     not_ready: list[str] = field(default_factory=list)  # law still downloading
+    law_chars_read: int = 0  # law text pulled from the database to build prompts
+
+
+def smallest_call_usd() -> Decimal:
+    """The least any extraction call can reserve: the system prompt alone, plus the largest
+    answer allowed. Below this, nothing can be sent, so no law needs reading."""
+    chars = len(SYSTEM_PROMPT)
+    return worst_case_cost(EXTRACTION_MODEL, chars, BATCH_MAX_OUTPUT_TOKENS, batch=True)
 
 
 def submit(
@@ -255,8 +265,14 @@ def submit(
     now: Callable[[], datetime],
     limit: int | None = None,
 ) -> Submitted:
-    """Prepare the pending calls of these states and send what fits under both caps."""
+    """Prepare the pending calls of these states and send what fits under both caps.
+
+    Law is read from the database only for calls that could still fit: when the budget is
+    spent, waiting entries are counted without loading the statutes they cite (D27).
+    """
     budget = total_cap_usd - _batch_spent(conn) - _reserved(conn)
+    smallest = smallest_call_usd()
+    texts = LawTexts(conn)  # each cited statute read once per submit, across all states
     chosen: list[tuple[int, PreparedCall, Decimal]] = []
     settled = waiting = 0
     not_ready: list[str] = []
@@ -268,25 +284,28 @@ def submit(
         if made is None:
             continue
         run_id, parse_run_id = made
-        extractor = Extractor(conn, None, run_id, jurisdiction, now)  # type: ignore[arg-type]
+        extractor = Extractor(conn, None, run_id, jurisdiction, now, texts)  # type: ignore[arg-type]
         run_room = RUN_CAP_USD - rule_store.call_totals(conn, run_id)["cost_usd"]
         run_room -= _reserved(conn, run_id)
         for entry, rule_type in _pending(conn, run_id, parse_run_id):
+            full = limit is not None and len(chosen) >= limit
+            if needs_law(entry) and (full or min(budget, run_room) < smallest):
+                waiting += 1  # no call could fit: leave the law unread
+                continue
             call = extractor.prepare(entry, rule_type)
             if call is None:
                 settled += 1
                 continue
             chars = len(SYSTEM_PROMPT) + len(call.prompt)
             worst = worst_case_cost(EXTRACTION_MODEL, chars, BATCH_MAX_OUTPUT_TOKENS, batch=True)
-            full = limit is not None and len(chosen) >= limit
-            if full or worst > budget or worst > run_room:
+            if worst > budget or worst > run_room:
                 waiting += 1
                 continue
             budget -= worst
             run_room -= worst
             chosen.append((run_id, call, worst))
     if not chosen:
-        return Submitted(None, 0, settled, waiting, Decimal(0), not_ready)
+        return Submitted(None, 0, settled, waiting, Decimal(0), not_ready, texts.chars_read)
     total = sum((worst for _, _, worst in chosen), Decimal(0))
     batch_id = conn.execute(
         "INSERT INTO model_batch (model, purpose, request_count, worst_case_usd, status, "
@@ -320,7 +339,7 @@ def submit(
         (provider_id, batch_id),
     )
     conn.commit()
-    return Submitted(batch_id, len(chosen), settled, waiting, total, not_ready)
+    return Submitted(batch_id, len(chosen), settled, waiting, total, not_ready, texts.chars_read)
 
 
 @dataclass

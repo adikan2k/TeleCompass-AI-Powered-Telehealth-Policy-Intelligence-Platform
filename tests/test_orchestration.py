@@ -26,12 +26,17 @@ def test_the_steps_run_in_order_against_the_chosen_database(
     result = orchestration.monthly_refresh.execute_in_process()
 
     assert result.success
-    assert [call[2:] for call in calls] == [
-        ["fetch", "florida", "--force"],
-        ["parse", "florida"],
-        ["diff", "florida"],
-        ["sources", "florida", "--refresh"],
-        ["changes", "florida"],
+    steps = [call[2:] for call in calls]
+    states = sorted(orchestration.CCHP_STATE_URLS)
+    assert len(states) == 51
+    snapshots = [
+        step for state in states for step in (["fetch", state, "--force"], ["parse", state])
+    ]
+    assert steps == [
+        *snapshots,
+        *(["diff", state] for state in states),
+        ["sources", "all", "--refresh"],  # one pass over every site, taking turns
+        *(["changes", state] for state in states),
         ["dbt", "build"],
     ]
     assert all(call[:2] == ["--db", "NEON_DATABASE_URL"] for call in calls)
@@ -49,7 +54,8 @@ def test_a_failed_step_stops_the_steps_after_it(monkeypatch: pytest.MonkeyPatch)
     result = orchestration.monthly_refresh.execute_in_process(raise_on_error=False)
 
     assert not result.success
-    assert [call[2] for call in calls] == ["fetch", "parse", "diff"]
+    assert [call[2] for call in calls][-1] == "diff"  # the first diff failed; nothing after it ran
+    assert "sources" not in [call[2] for call in calls]
 
 
 def test_dbt_gets_its_settings_from_the_address_and_runs_pinned() -> None:

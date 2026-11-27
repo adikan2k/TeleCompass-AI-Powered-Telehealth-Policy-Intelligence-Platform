@@ -163,8 +163,8 @@ def cmd_changes(args: argparse.Namespace) -> int:
             ).fetchone()
             diff_id = row["id"]
         if diff_id is None:
-            print(f"No diff for {args.jurisdiction} yet. Run: diff {args.jurisdiction}")
-            return 1
+            print(f"No diff for {args.jurisdiction} yet; nothing to review.")
+            return 0
         if args.report:
             path = change_report.write_report(
                 change_report.build_report(conn, diff_id, fetch.utc_now())
@@ -179,6 +179,10 @@ def cmd_changes(args: argparse.Namespace) -> int:
         with PostgresSaver.from_conn_string(url) as saver, fetch.new_client() as http:
             saver.setup()
             graph = change_agent.build_graph(conn, saver, fetch.Fetcher(conn, http), gate)
+            state = change_agent.status(graph, diff_id)
+            if state != "not started":
+                print(f"Diff {diff_id} of {args.jurisdiction} is already {state}; skipped.")
+                return 0
             try:
                 ids = change_agent.start(graph, diff_id)
             finally:
@@ -219,6 +223,11 @@ def cmd_show(args: argparse.Namespace) -> int:
     return 0
 
 
+def _jurisdictions(names: list[str]) -> list[str]:
+    """The states named, or every state for 'all'."""
+    return sorted(fetch.CCHP_STATE_URLS) if names == ["all"] else names
+
+
 def _latest_parse(conn: db.Connection, jurisdiction: str):
     """The newest snapshot and parse run, or (None, None) with a hint already printed."""
     snapshot = store.latest_snapshot(conn, jurisdiction)
@@ -232,21 +241,28 @@ def _latest_parse(conn: db.Connection, jurisdiction: str):
 def cmd_sources(args: argparse.Namespace) -> int:
     """Fetch the law that in-scope entries cite, from sites whose robots.txt allows it."""
     with _open_database() as conn, fetch.new_client() as client:
-        _, run = _latest_parse(conn, args.jurisdiction)
-        if run is None:
-            return 1
-        urls = sources.cited_urls(store.stored_entries_for(conn, run.id))
+        urls: list[str] = []
+        for jurisdiction in _jurisdictions(args.jurisdiction):
+            _, run = _latest_parse(conn, jurisdiction)
+            if run is None:
+                return 1
+            urls += sources.cited_urls(store.stored_entries_for(conn, run.id))
+        urls = list(dict.fromkeys(urls))
         overrides = sources.load_overrides(conn=conn)
         fetcher = fetch.Fetcher(conn, client)
         print(f"{len(urls)} cited links. One request at a time per site, so this takes a while.")
         if args.refresh:
-            changed = 0
-            for url in urls:
-                _, did = sources.refresh_source(conn, fetcher, url, overrides)
-                changed += did
+            count = "SELECT count(*) AS n FROM source_change"
+            before = conn.execute(count).fetchone()["n"]
+            sources.fetch_interleaved(conn, fetcher, urls, overrides, refresh=True)
+            changed = conn.execute(count).fetchone()["n"] - before
             print(f"  monthly check done: {changed} document(s) changed since the last fetch")
             return 0
-        results = sources.fetch_sources(conn, fetcher, urls, overrides, args.retry, args.reread)
+        results = sources.fetch_interleaved(conn, fetcher, urls, overrides, args.retry, args.reread)
+        if len(args.jurisdiction) > 1 or args.jurisdiction == ["all"]:
+            for outcome, count in sorted(Counter(r.outcome for r in results).items()):
+                print(f"  {outcome}: {count}")
+            return 0
     for outcome, count in sorted(Counter(result.outcome for result in results).items()):
         print(f"  {outcome}: {count}")
     for result in results:
@@ -453,7 +469,9 @@ def build_parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command", required=True)
 
     sources_cmd = commands.add_parser("sources", help="Fetch the law the entries cite.")
-    sources_cmd.add_argument("jurisdiction", type=str.lower)
+    sources_cmd.add_argument(
+        "jurisdiction", type=str.lower, nargs="+", help="One or more states, or 'all'."
+    )
     sources_cmd.add_argument(
         "--retry", action="store_true", help="Ask again for documents that failed before."
     )

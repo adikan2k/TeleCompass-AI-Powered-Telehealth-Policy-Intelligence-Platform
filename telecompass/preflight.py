@@ -76,6 +76,22 @@ def rules_for(conn: Connection, jurisdiction: str) -> list[Rule]:
     return distinct_quoted_rules(usable)
 
 
+def held_states(conn: Connection) -> list[str]:
+    """State codes that have rules the site may use: quote-checked, and approved by a person
+    where approval is required. A state with none is not offered as the patient's state."""
+    approval = (
+        " AND EXISTS (SELECT 1 FROM rule_review v WHERE v.rule_id = r.id "
+        "AND v.decision = 'approved')"
+        if config.require_approval()
+        else ""
+    )
+    rows = conn.execute(
+        "SELECT DISTINCT r.jurisdiction FROM rule r WHERE r.quote_verified" + approval
+    ).fetchall()
+    held = {row["jurisdiction"] for row in rows}
+    return sorted(code for code, name in scope.STATE_JURISDICTIONS.items() if name in held)
+
+
 def decide_visit(conn: Connection, visit: Visit) -> Decision:
     """Decide a visit from the stored rules, without storing anything."""
     jurisdiction = scope.STATE_JURISDICTIONS.get(visit.patient_state.upper())

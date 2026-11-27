@@ -307,6 +307,28 @@ def test_reread_adds_a_row_only_when_the_text_comes_out_differently(
     assert seen.count(CODE_59_1) == 1  # the site was asked once, in the first fetch only
 
 
+def test_many_sites_take_turns_but_each_site_still_waits(conn: Connection) -> None:
+    a1, a2, b1 = "https://a.example/1", "https://a.example/2", "https://b.example/1"
+    pages = {url: html(f"<p>Law at {url}</p>") for url in (a1, a2, b1)}
+    clock = Clock()
+    client = httpx.Client(
+        transport=httpx.MockTransport(site(pages)), headers={"User-Agent": USER_AGENT}
+    )
+    fetcher = Fetcher(conn, client, sleep=clock.sleep, now=clock.now)
+    start = clock.time
+
+    results = sources.fetch_interleaved(conn, fetcher, [a1, a2, b1], {})
+
+    assert [r.outcome for r in results] == [sources.FETCHED] * 3
+    rows = conn.execute("SELECT host, url, requested_at FROM fetch_log ORDER BY id").fetchall()
+    for host in ("a.example", "b.example"):
+        times = [r["requested_at"] for r in rows if r["host"] == host]
+        gaps = [(b - a).total_seconds() for a, b in zip(times, times[1:], strict=False)]
+        assert all(gap >= 10 for gap in gaps)
+    # Done one site after the other, this would take 30 seconds of waiting; taking turns, 20.
+    assert (clock.time - start).total_seconds() == 20
+
+
 def _source_changes(conn: Connection) -> list[tuple]:
     rows = conn.execute(
         "SELECT url, old_source_text_id, new_source_text_id FROM source_change"

@@ -24,8 +24,29 @@ USER_AGENT = (
 WAIT_SECONDS = 10.0
 MAX_REDIRECTS = 3
 
+STATE_NAMES = {
+    "AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California",
+    "CO": "Colorado", "CT": "Connecticut", "DE": "Delaware", "DC": "District of Columbia",
+    "FL": "Florida", "GA": "Georgia", "HI": "Hawaii", "ID": "Idaho", "IL": "Illinois",
+    "IN": "Indiana", "IA": "Iowa", "KS": "Kansas", "KY": "Kentucky", "LA": "Louisiana",
+    "ME": "Maine", "MD": "Maryland", "MA": "Massachusetts", "MI": "Michigan", "MN": "Minnesota",
+    "MS": "Mississippi", "MO": "Missouri", "MT": "Montana", "NE": "Nebraska", "NV": "Nevada",
+    "NH": "New Hampshire", "NJ": "New Jersey", "NM": "New Mexico", "NY": "New York",
+    "NC": "North Carolina", "ND": "North Dakota", "OH": "Ohio", "OK": "Oklahoma", "OR": "Oregon",
+    "PA": "Pennsylvania", "RI": "Rhode Island", "SC": "South Carolina", "SD": "South Dakota",
+    "TN": "Tennessee", "TX": "Texas", "UT": "Utah", "VT": "Vermont", "VA": "Virginia",
+    "WA": "Washington", "WV": "West Virginia", "WI": "Wisconsin", "WY": "Wyoming",
+}  # fmt: skip
+
+
+def slug(name: str) -> str:
+    """A state's name as CCHP writes it in addresses, and as we name the jurisdiction."""
+    return name.lower().replace(" ", "-")
+
+
+# Every state and DC: CCHP has one policy page for each.
 CCHP_STATE_URLS = {
-    "florida": "https://www.cchpca.org/florida/",
+    slug(name): f"https://www.cchpca.org/{slug(name)}/" for name in STATE_NAMES.values()
 }
 
 
@@ -69,13 +90,17 @@ class Fetcher:
         self.host_wait: dict[str, float] = {}  # a site's own crawl delay, when longer than ours
         self._robots: dict[str, RobotFileParser | None] = {}  # read once per site per run
 
-    def _wait_for(self, host: str) -> None:
-        """Sleep until the wait has passed since our last request to this host."""
+    def ready_in(self, host: str) -> float:
+        """Seconds until the next request to this host may be sent (0 when it may go now)."""
         last = store.last_request_at(self.conn, host)
         if last is None:
-            return
+            return 0.0
         wait = self.host_wait.get(host, self.wait_seconds)
-        remaining = wait - (self.now() - last).total_seconds()
+        return max(wait - (self.now() - last).total_seconds(), 0.0)
+
+    def _wait_for(self, host: str) -> None:
+        """Sleep until the wait has passed since our last request to this host."""
+        remaining = self.ready_in(host)
         if remaining > 0:
             self.sleep(remaining)
 

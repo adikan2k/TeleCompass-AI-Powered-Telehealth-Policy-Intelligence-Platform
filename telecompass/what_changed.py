@@ -16,14 +16,13 @@ from typing import Any
 from telecompass import change_agent, preflight, rule_store, scope
 from telecompass.db import Connection
 from telecompass.diff import SUBSTANTIVE
-from telecompass.fetch import CCHP_STATE_URLS
+from telecompass.fetch import CCHP_STATE_URLS, STATE_NAMES
 from telecompass.models import Rule
 
 LOOK_BACK = timedelta(days=90)
 LOOK_AHEAD = timedelta(days=730)  # two years: the span a compliance team plans a rollout over
 FEDERAL_CODE = "US"
 FEDERAL_NAME = "Federal (Medicare)"
-STATE_NAMES = {"FL": "Florida"}
 
 
 def _applies_to(rule: Rule, care: str) -> bool:
@@ -226,7 +225,8 @@ def _place(conn: Connection, code: str, name: str, jurisdiction: str, care: str,
 
 def what_changed(conn: Connection, states: list[str], care: str, today: date) -> dict[str, Any]:
     """Everything that moved or is due for these states and this line of care."""
-    held = [code for code in states if code in scope.STATE_JURISDICTIONS]
+    available = set(preflight.held_states(conn))
+    held = [code for code in states if code in available]
     places = [
         _place(
             conn, code, STATE_NAMES.get(code, code), scope.STATE_JURISDICTIONS[code], care, today
@@ -241,6 +241,6 @@ def what_changed(conn: Connection, states: list[str], care: str, today: date) ->
             "from": (today - LOOK_BACK).isoformat(),
             "to": (today + LOOK_AHEAD).isoformat(),
         },
-        "not_held": [code for code in states if code not in scope.STATE_JURISDICTIONS],
+        "not_held": [code for code in states if code not in available],
         "places": places,
     }

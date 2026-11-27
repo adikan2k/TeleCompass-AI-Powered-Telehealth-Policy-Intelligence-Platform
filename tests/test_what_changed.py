@@ -113,6 +113,8 @@ def test_a_rule_for_one_line_of_care_is_not_shown_for_another() -> None:
 
 
 def test_states_we_do_not_hold_are_named_not_guessed(conn: Connection) -> None:
+    assert what_changed.what_changed(conn, ["FL"], "other", TODAY)["not_held"] == ["FL"]
+    seed_rules(conn)  # Florida now has rules; Texas still has none
     body = what_changed.what_changed(conn, ["FL", "TX"], "other", TODAY)
     assert body["not_held"] == ["TX"]
     assert [place["code"] for place in body["places"]] == ["FL", "US"]

@@ -54,14 +54,15 @@ def diff_states(context: OpExecutionContext) -> None:
 
 @op(ins={"after": In(Nothing)})
 def recheck_law(context: OpExecutionContext) -> None:
-    """Ask again for the law each state's entries cite; keep only documents that changed."""
-    for state in sorted(CCHP_STATE_URLS):
-        _run(context, "sources", state, "--refresh")
+    """Ask again for the law every state's entries cite, taking turns between sites; keep only
+    documents that changed."""
+    _run(context, "sources", "all", "--refresh")
 
 
 @op(ins={"after": In(Nothing)})
 def propose_changes(context: OpExecutionContext) -> None:
-    """Start the change agent on each new diff. It stops and waits for a person."""
+    """Start the change agent on each state's new diff. It stops and waits for a person.
+    A diff that already has a review is skipped."""
     for state in sorted(CCHP_STATE_URLS):
         _run(context, "changes", state)
 

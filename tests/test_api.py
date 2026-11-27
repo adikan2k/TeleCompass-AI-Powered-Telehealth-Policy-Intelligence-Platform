@@ -6,7 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from fakes import AT
-from telecompass import api, scope
+from telecompass import api, rule_store, scope
 from telecompass.db import Connection, connect
 from test_preflight import seed_rules
 
@@ -46,7 +46,19 @@ def test_options_offer_only_patient_states_we_hold_rules_for(client: TestClient)
     assert options["patient_states"] == [{"code": "FL", "name": "Florida"}]
     assert len(options["states"]) == 51
     assert "psychiatrist" in options["professions"]
-    assert set(scope.STATE_JURISDICTIONS) == {"FL"}
+    assert len(scope.STATE_JURISDICTIONS) == 51  # all are processed; only FL has rules here
+
+
+def test_with_approval_required_a_state_is_held_only_once_a_rule_is_approved(
+    client: TestClient, conn: Connection, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("TELECOMPASS_REQUIRE_APPROVAL", "1")
+    assert client.get("/options").json()["patient_states"] == []
+
+    rule_id = conn.execute("SELECT id FROM rule WHERE jurisdiction = 'florida'").fetchone()["id"]
+    rule_store.save_rule_review(conn, rule_id, "approved", None, "Aditya Kanbargi", AT)
+
+    assert client.get("/options").json()["patient_states"] == [{"code": "FL", "name": "Florida"}]
 
 
 def test_preflight_answers_and_the_share_link_returns_the_same_answer(client: TestClient) -> None:

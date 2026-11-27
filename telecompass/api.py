@@ -14,7 +14,7 @@ from fastapi import FastAPI, Query, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from telecompass import config, db, preflight, scope, what_changed
+from telecompass import config, db, preflight, what_changed
 from telecompass.db import Connection
 from telecompass.engine import Modality, Prescription, Visit
 from telecompass.fetch import utc_now
@@ -164,8 +164,8 @@ def create_app(
     @app.get("/options")
     def options() -> JSONResponse:
         """What the form may offer. Only states we hold rules for can be the patient's state."""
-        held = sorted(scope.STATE_JURISDICTIONS)
         with open_database() as conn:
+            held = preflight.held_states(conn)
             body = {
                 "patient_states": [{"code": code, "name": STATES[code]} for code in held],
                 "states": [{"code": code, "name": name} for code, name in STATES.items()],

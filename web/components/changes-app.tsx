@@ -168,6 +168,25 @@ function RuleChanges({ code, items }: { code: string; items: Place["rule_changes
   );
 }
 
+type Dated = Place["dates"][number];
+type DateGroup = { key: string; on: string; event: Dated["event"]; past: boolean; items: Dated[] };
+
+/** Dates ahead, one stop per day and kind of event, so a busy day reads as one entry. */
+function groupDates(dates: Dated[]): DateGroup[] {
+  const groups: DateGroup[] = [];
+  for (const item of dates) {
+    const key = `${item.on}-${item.event}-${item.past}`;
+    const last = groups.at(-1);
+    if (last && last.key === key) last.items.push(item);
+    else groups.push({ key, on: item.on, event: item.event, past: item.past, items: [item] });
+  }
+  return groups;
+}
+
+function count(n: number, word: string): string {
+  return `${n} ${word}${n === 1 ? "" : "s"}`;
+}
+
 function DatesAhead({ place, today }: { place: Place; today: string }) {
   return (
     <div className="space-y-4">
@@ -177,27 +196,43 @@ function DatesAhead({ place, today }: { place: Place; today: string }) {
       {place.dates.length === 0 ? (
         <p className="text-[15px] text-ink-soft">No live rule starts or ends in this window.</p>
       ) : (
-        <ol className="relative space-y-5 border-l border-rule-strong pl-5">
-          {place.dates.map((item) => (
-            <li key={`${item.event}-${item.rule.id}`} data-row className="relative space-y-2">
+        <ol className="relative space-y-6 border-l border-rule-strong pl-5">
+          {groupDates(place.dates).map((group) => (
+            <li key={group.key} data-row className="relative space-y-2.5">
               <span
                 aria-hidden="true"
-                className={`absolute top-[7px] -left-[25px] size-[9px] rotate-45 ${item.past ? "border border-ink bg-paper" : "bg-signal"}`}
+                className={`absolute top-[7px] -left-[25px] size-[9px] rotate-45 ${group.past ? "border border-ink bg-paper" : "bg-signal"}`}
               />
               <p className="flex flex-wrap items-baseline gap-x-2">
-                <span className="font-mono text-[15px]">{formatDate(item.on)}</span>
+                <span className="font-mono text-[15px]">{formatDate(group.on)}</span>
                 <span className="text-[13px] text-ink-soft">
-                  {item.past ? (item.event === "ends" ? "ended" : "started") : item.event} ·{" "}
-                  {inDays(today, item.on)}
+                  {group.past ? (group.event === "ends" ? "ended" : "started") : group.event} ·{" "}
+                  {inDays(today, group.on)}
+                  {group.items.length > 1 ? ` · ${group.items.length} rules` : ""}
                 </span>
               </p>
-              <p className="text-[15px]">{item.rule.summary}</p>
-              <details className="group text-[14px]">
-                <summary className="cursor-pointer underline decoration-rule-strong">The law</summary>
-                <div className="pt-2">
-                  <Quote rule={item.rule} />
-                </div>
-              </details>
+              <ul className="space-y-2">
+                {group.items.map((item) => (
+                  <li key={`${item.event}-${item.rule.id}`} className="space-y-1 border border-rule bg-sheet px-3 py-2.5">
+                    <p className="text-[15px]">{item.rule.summary}</p>
+                    <details className="group text-[14px]">
+                      <summary className="press inline-flex min-h-8 cursor-pointer list-none items-center gap-1.5 font-medium underline decoration-rule-strong underline-offset-4 hover:decoration-ink [&::-webkit-details-marker]:hidden">
+                        <svg
+                          viewBox="0 0 16 16"
+                          className="size-3 transition-transform duration-200 ease-[var(--ease-out)] group-open:rotate-90 motion-reduce:transition-none"
+                          aria-hidden="true"
+                        >
+                          <path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" />
+                        </svg>
+                        The law
+                      </summary>
+                      <div className="pt-2">
+                        <Quote rule={item.rule} />
+                      </div>
+                    </details>
+                  </li>
+                ))}
+              </ul>
             </li>
           ))}
         </ol>
@@ -209,11 +244,17 @@ function DatesAhead({ place, today }: { place: Place; today: string }) {
 function PlaceBlock({ place, today }: { place: Place; today: string }) {
   return (
     <article aria-labelledby={`place-${place.code}`} className="space-y-5 border-t-2 border-ink pt-5">
-      <header className="flex flex-wrap items-baseline gap-x-3">
-        <h2 id={`place-${place.code}`} className="text-[28px] font-medium tracking-[-0.03em]">
-          {place.name}
-        </h2>
-        <span className="font-mono text-[13px] text-ink-soft">{place.code}</span>
+      <header className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <div className="flex items-baseline gap-x-3">
+          <h2 id={`place-${place.code}`} className="text-[28px] leading-tight font-medium tracking-[-0.03em]">
+            {place.name}
+          </h2>
+          <span className="font-mono text-[13px] text-ink-soft">{place.code}</span>
+        </div>
+        <p className="font-mono text-[13px] text-ink-soft">
+          {count(place.page?.changes.length ?? 0, "page change")} ·{" "}
+          {count(place.rule_changes.length, "rule change")} · {count(place.dates.length, "date")} ahead
+        </p>
       </header>
       {place.law_changed.length > 0 ? (
         <p className="notch bg-signal-soft px-3 py-2 text-[14px] text-signal-ink">
@@ -306,18 +347,18 @@ export function ChangesApp() {
     <div ref={root} className="space-y-10">
       <form
         aria-label="Choose what to watch"
-        className="flex flex-wrap items-end gap-x-8 gap-y-4 border border-rule bg-sheet p-4"
+        className="flex flex-wrap items-end gap-x-10 gap-y-5 border border-rule bg-sheet p-4 sm:p-5"
         onSubmit={(event) => event.preventDefault()}
       >
         <fieldset className="space-y-2">
-          <legend className="text-[13px] font-semibold tracking-wide text-ink-soft uppercase">
+          <legend className="text-[14px] font-semibold">
             States you serve
           </legend>
           <div className="flex flex-wrap gap-2">
             {heldStates.map((state) => (
               <label
                 key={state.code}
-                className="press flex min-h-11 cursor-pointer items-center gap-2 border border-rule-strong px-3 text-[15px] has-checked:border-ink has-checked:bg-ink has-checked:text-white"
+                className="press flex min-h-11 cursor-pointer items-center gap-2 border border-rule-strong px-3 text-[15px] hover:border-ink has-checked:border-ink has-checked:bg-ink has-checked:text-white"
               >
                 <input
                   type="checkbox"
@@ -331,14 +372,14 @@ export function ChangesApp() {
           </div>
         </fieldset>
         <fieldset className="space-y-2">
-          <legend className="text-[13px] font-semibold tracking-wide text-ink-soft uppercase">
+          <legend className="text-[14px] font-semibold">
             Line of care
           </legend>
           <div className="flex flex-wrap gap-2">
             {CARE.map((option) => (
               <label
                 key={option.value}
-                className="press flex min-h-11 cursor-pointer items-center gap-2 border border-rule-strong px-3 text-[15px] has-checked:border-ink has-checked:bg-ink has-checked:text-white"
+                className="press flex min-h-11 cursor-pointer items-center gap-2 border border-rule-strong px-3 text-[15px] hover:border-ink has-checked:border-ink has-checked:bg-ink has-checked:text-white"
               >
                 <input
                   type="radio"
@@ -353,24 +394,44 @@ export function ChangesApp() {
             ))}
           </div>
         </fieldset>
-        <p className="max-w-[38ch] text-[13px] text-ink-soft">
-          Medicare rules are federal, so they are always listed. More states will be added as their law is
-          read.
+        <p className="max-w-[40ch] text-[13px] text-ink-soft lg:ml-auto">
+          Medicare rules are federal, so they are always listed.{" "}
+          {states !== null && states.length === 0
+            ? "No state is chosen, so only Medicare is shown."
+            : "More states will be added as their law is read."}
         </p>
       </form>
 
       {error ? (
-        <p role="alert" className="border border-stop bg-stop-soft px-4 py-3 text-[15px] text-stop">
-          {error}
-        </p>
+        <div role="alert" className="border-2 border-stop bg-stop-soft p-4 text-[15px]">
+          <p className="font-semibold">That did not work.</p>
+          <p className="mt-1">{error}</p>
+        </div>
       ) : null}
       {!data && !error ? (
-        <p role="status" className="text-[15px] text-ink-soft">
-          Loading what changed…
-        </p>
+        <div className="space-y-5">
+          <p role="status" className="text-[15px] text-ink-soft">
+            Loading what changed…
+          </p>
+          <div aria-hidden="true" className="space-y-5 border-t-2 border-ink pt-5">
+            <span className="block h-8 w-48 animate-pulse bg-rule motion-reduce:animate-none" />
+            <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_24rem]">
+              <div className="space-y-2">
+                {Array.from({ length: 4 }, (_, i) => (
+                  <span key={i} className="block h-12 animate-pulse bg-rule/70 motion-reduce:animate-none" />
+                ))}
+              </div>
+              <div className="space-y-2">
+                {Array.from({ length: 3 }, (_, i) => (
+                  <span key={i} className="block h-16 animate-pulse bg-rule/70 motion-reduce:animate-none" />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
       ) : null}
       {data ? (
-        <div className="space-y-12" aria-live="polite">
+        <div className="space-y-14" aria-live="polite">
           <p className="text-[14px] text-ink-soft">
             As of <span className="font-mono text-ink">{formatDate(data.today)}</span>. Dates shown from{" "}
             <span className="font-mono">{formatDate(data.window.from)}</span> to{" "}

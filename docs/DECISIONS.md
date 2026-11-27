@@ -745,6 +745,25 @@ read before.
   reaches any date the API accepts.
 - The worked example on the home page is not stored; every check a visitor runs is.
 
+**Polish pass (later, same direction).** Once the evals, findings and changes pages existed, the
+five pages were brought onto one system: one page intro (headline, paragraph, and a mono line of
+record naming the date and the results file, replacing the kicker labels D16 rules out), one
+header nav that marks the current page with an ink rule and `aria-current` and keeps all four
+links on a phone, framed white sheets for every chart and table, the diamond as the one point
+mark (the evals intervals now use it, with capped whiskers), sticky table heads for 51 states,
+the changes page's dates grouped by day, and alert and loading states matching the home page.
+Considered: a phone menu behind a button (rejected: four short links fit on one row, and a
+hidden menu costs a tap). Trade-off: the nav is now a small client component, to know the page.
+
+**Site audit.** `web/e2e/audit.spec.ts` audits every route at 375, 768, 1024 and 1440px (sideways
+scroll, off-screen, clipped or overlapping text), runs axe at WCAG 2.2 AA in open and error
+states, walks each page with Tab, and checks console and network errors, reduced motion, links,
+metadata and load metrics. Server-rendered pages read an invented stand-in API
+(`e2e/mock-api.mjs`) that the Playwright config starts. Considered: Next.js's experimental test
+proxy for mocking server fetches (rejected: an experimental flag on every run). Trade-off: a
+dev server that is already running is reused as it is, so it must point `API_URL` at the stand-in
+for the stored-answer checks.
+
 ## D17. A person approves each rule before it goes live
 
 **What.** `python -m telecompass approve` opens a local page that walks through every distinct

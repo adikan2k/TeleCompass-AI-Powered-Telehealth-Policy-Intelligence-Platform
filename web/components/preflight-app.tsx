@@ -475,7 +475,7 @@ export function PreflightApp() {
             />
           </>
         ) : problem ? null : (
-          <div aria-hidden="true" className="border border-rule bg-sheet">
+          <div aria-hidden="true" className="animate-pulse border border-rule bg-sheet motion-reduce:animate-none">
             {Array.from({ length: 5 }, (_, i) => (
               <div key={i} className="grid grid-cols-[2rem_1fr] gap-3 border-b border-rule px-5 py-5 last:border-0">
                 <span className="size-6 rounded-full bg-paper" />

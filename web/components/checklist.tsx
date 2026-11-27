@@ -208,18 +208,23 @@ export function Checklist({
       mediaQueries: { reduceMotion: "(prefers-reduced-motion: reduce)" },
     }).add((self) => {
       if (self?.matches.reduceMotion) return;
-      animate(svg.createDrawable('[data-animate="true"] [data-draw]'), {
-        draw: ["0 0", "0 1"],
-        duration: 240,
-        delay: stagger(38, { ease: "out(2)" }),
-        ease: "out(3)",
-      });
-      animate('[data-changed="true"] [data-row-body]', {
-        opacity: [0.35, 1],
-        filter: ["blur(2px)", "blur(0px)"],
-        duration: 200,
-        ease: "out(3)",
-      });
+      const has = (selector: string) => root.current?.querySelector(selector) != null;
+      if (has('[data-animate="true"] [data-draw]')) {
+        animate(svg.createDrawable('[data-animate="true"] [data-draw]'), {
+          draw: ["0 0", "0 1"],
+          duration: 240,
+          delay: stagger(38, { ease: "out(2)" }),
+          ease: "out(3)",
+        });
+      }
+      if (has('[data-changed="true"] [data-row-body]')) {
+        animate('[data-changed="true"] [data-row-body]', {
+          opacity: [0.35, 1],
+          filter: ["blur(2px)", "blur(0px)"],
+          duration: 200,
+          ease: "out(3)",
+        });
+      }
     });
     return () => scope.revert();
   }, [runKey]);

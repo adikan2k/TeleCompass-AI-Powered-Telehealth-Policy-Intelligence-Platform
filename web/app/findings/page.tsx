@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
+import { Dot, NextPage, PageIntro } from "@/components/page-intro";
 import { StateMap, StateTable } from "@/components/state-map";
 import { formatDate } from "@/lib/format";
+import { pageMetadata } from "@/lib/meta";
 import { answerFor, comparison, QUESTIONS, tally } from "@/lib/results";
 
 const description =
   "The same invented telehealth visits, decided in every state TeleCompass has read, from the law itself.";
 
-export const metadata: Metadata = {
-  title: "Findings: the same visit in every state",
+export const metadata: Metadata = pageMetadata(
+  "Findings: the same visit in every state",
+  "TeleCompass: the same visit in every state",
   description,
-  openGraph: { title: "TeleCompass: the same visit in every state", description },
-};
+);
 
 function plural(count: number, one: string, many: string = `${one}s`): string {
   return `${count} ${count === 1 ? one : many}`;
@@ -58,20 +59,23 @@ export default function Page() {
   const approved = comparison.states.reduce((sum, state) => sum + state.approved_by_a_person, 0);
   const rules = comparison.states.reduce((sum, state) => sum + state.rules, 0);
   return (
-    <div className="space-y-12">
-      <div className="max-w-[62rem] space-y-4">
-        <p className="font-mono text-[13px] text-signal-ink">
-          Findings · {formatDate(comparison.generated_at)}
-        </p>
-        <h1 className="max-w-[20ch] text-[40px] leading-[1.02] font-medium tracking-[-0.035em] sm:text-[54px]">
-          The same visit, in every state
-        </h1>
-        <p className="max-w-[64ch] text-[17px] text-ink-soft">
-          Three invented visits, decided by the same plain code in each of the {read} states read so far, from
-          the rules in each state&rsquo;s own law. Pick a question; hover or tap a state for the reason and
-          what the law offers instead.
-        </p>
-      </div>
+    <div className="space-y-14">
+      <PageIntro
+        title="The same visit, in every state"
+        meta={
+          <>
+            <span>Results of {formatDate(comparison.generated_at)}</span>
+            <Dot />
+            <span>Visits dated {formatDate(comparison.visit_date)}</span>
+            <Dot />
+            <span>evals/results/states.json</span>
+          </>
+        }
+      >
+        Three invented visits, decided by the same plain code in {read === 1 ? "the one state" : `each of the ${read} states`}{" "}
+        read so far, from the rules in each state&rsquo;s own law. Pick a question; hover or tap a state for the
+        reason and what the law offers instead.
+      </PageIntro>
 
       <section aria-labelledby="map-heading" className="space-y-4">
         <h2 id="map-heading" className="sr-only">
@@ -84,19 +88,26 @@ export default function Page() {
         <h2 id="findings-heading" className="text-[28px] font-medium tracking-[-0.025em]">
           Three things the law shows
         </h2>
-        <ol className="grid gap-6 lg:grid-cols-3">
+        <ol className="grid gap-3 lg:grid-cols-3">
           {findings().map((finding, index) => (
-            <li key={finding.title} className="space-y-2 border-t-2 border-ink pt-4">
+            <li key={finding.title} className="space-y-2 border border-rule bg-sheet p-4 sm:p-5">
               <p className="font-mono text-[13px] text-ink-soft">0{index + 1}</p>
-              <h3 className="text-[19px] font-semibold">{finding.title}</h3>
+              <h3 className="text-[19px] leading-snug font-semibold tracking-[-0.01em]">{finding.title}</h3>
               <p className="text-[15px] text-ink-soft">{finding.body}</p>
             </li>
           ))}
         </ol>
       </section>
 
-      <details className="group space-y-3">
-        <summary className="cursor-pointer text-[15px] font-medium underline decoration-rule-strong">
+      <details className="group">
+        <summary className="press inline-flex min-h-11 cursor-pointer list-none items-center gap-2 text-[15px] font-medium underline decoration-rule-strong underline-offset-4 hover:decoration-ink [&::-webkit-details-marker]:hidden">
+          <svg
+            viewBox="0 0 16 16"
+            className="size-3.5 transition-transform duration-200 ease-[var(--ease-out)] group-open:rotate-90 motion-reduce:transition-none"
+            aria-hidden="true"
+          >
+            <path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" />
+          </svg>
           See every answer as a table
         </summary>
         <div className="pt-3">
@@ -104,21 +115,18 @@ export default function Page() {
         </div>
       </details>
 
-      <section className="space-y-2 border-t border-rule pt-6 text-[14px] text-ink-soft">
-        <p>
-          How to read this: each answer comes from quote-checked rules; {approved} of the {rules} rules behind
-          these states have been approved by a person so far, and the live checker uses approved rules only.
-          Where the law could not be fetched or says nothing, the answer is &ldquo;silent&rdquo;, not a guess.
-          Visits dated {formatDate(comparison.visit_date)}. Numbers from{" "}
-          <span className="font-mono">evals/results/states.json</span>.
-        </p>
-        <p>
-          <Link className="underline" href="/evals">
-            How accurate is the reading?
-          </Link>{" "}
-          · Not legal advice.
+      <section aria-labelledby="how-to-read" className="space-y-2 border-t border-rule pt-8">
+        <h2 id="how-to-read" className="text-[17px] font-semibold">
+          How to read this
+        </h2>
+        <p className="max-w-[80ch] text-[14px] text-ink-soft">
+          Each answer comes from quote-checked rules; {approved} of the {rules} rules behind these states have been
+          approved by a person so far, and the live checker uses approved rules only. Where the law could not be
+          fetched or says nothing, the answer is &ldquo;silent&rdquo;, not a guess.
         </p>
       </section>
+
+      <NextPage href="/evals">How accurate is the reading?</NextPage>
     </div>
   );
 }

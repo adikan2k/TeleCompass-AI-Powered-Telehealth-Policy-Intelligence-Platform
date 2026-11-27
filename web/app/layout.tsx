@@ -4,6 +4,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
+import { NavLinks, SiteNav } from "@/components/site-nav";
 import { apiUrl } from "@/lib/api";
 import { formatDate } from "@/lib/format";
 
@@ -57,7 +58,7 @@ async function SourcesDate() {
 
 function Mark() {
   return (
-    <svg viewBox="0 0 24 24" className="size-6" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="size-6 shrink-0" aria-hidden="true">
       <circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" strokeWidth="1.5" />
       <path d="M12 4.5 14.2 12h-4.4z" fill="var(--signal)" />
       <path d="M9.8 12h4.4L12 19.5z" fill="none" stroke="currentColor" strokeWidth="1.3" />
@@ -71,7 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-sheet focus:px-3 focus:py-2"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-sheet focus:px-3 focus:py-2 focus:font-medium"
         >
           Skip to the check
         </a>
@@ -90,57 +91,66 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </div>
         <header className="border-b border-rule">
-          <div className="mx-auto flex w-full max-w-[84rem] items-center justify-between gap-4 px-4 py-4 sm:px-6">
-            <Link href="/" className="flex items-center gap-2.5 text-[19px] font-semibold tracking-[-0.02em]">
+          <div className="mx-auto flex w-full max-w-[84rem] flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 pt-3 pb-1 sm:flex-nowrap sm:px-6 sm:py-3">
+            <Link
+              href="/"
+              className="press flex min-h-11 items-center gap-2.5 text-[19px] font-semibold tracking-[-0.02em]"
+            >
               <Mark />
               TeleCompass
             </Link>
-            <nav aria-label="Pages" className="flex items-center gap-4 text-[14px] font-medium sm:gap-5">
-              <Link href="/changes" className="underline decoration-rule-strong hover:decoration-ink">
-                What changed
-              </Link>
-              <Link href="/findings" className="underline decoration-rule-strong hover:decoration-ink">
-                Findings
-              </Link>
-              <Link href="/evals" className="hidden underline decoration-rule-strong hover:decoration-ink sm:inline">
-                Evals
-              </Link>
-              <Link href="/#how" className="underline decoration-rule-strong hover:decoration-ink">
-                How it works
-              </Link>
-            </nav>
+            <Suspense fallback={<NavLinks path="" />}>
+              <SiteNav />
+            </Suspense>
           </div>
         </header>
-        <main id="main" className="mx-auto w-full max-w-[84rem] flex-1 px-4 py-8 sm:px-6 sm:py-10">
+        <main id="main" className="mx-auto w-full max-w-[84rem] flex-1 px-4 pt-8 pb-16 sm:px-6 sm:pt-12 sm:pb-20">
           {children}
         </main>
         <footer className="border-t border-rule bg-sheet">
-          <div className="mx-auto grid w-full max-w-[84rem] gap-4 px-4 py-6 text-[14px] text-ink-soft sm:grid-cols-[minmax(0,1fr)_auto] sm:px-6">
-            <div className="max-w-[70ch] space-y-1.5">
+          <div className="mx-auto grid w-full max-w-[84rem] gap-6 px-4 py-8 text-[14px] text-ink-soft sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-10 sm:px-6">
+            <div className="max-w-[70ch] space-y-2">
+              <p className="flex items-center gap-2 text-[15px] font-semibold text-ink">
+                <Mark />
+                TeleCompass
+              </p>
               <p>
-                <strong className="text-ink">Not legal advice.</strong> TeleCompass shows what the law
-                it has read says, and says so when it holds no rule. Every example visit is invented; no
+                <strong className="text-ink">Not legal advice.</strong> TeleCompass shows what the law it
+                has read says, and says so when it holds no rule. Every example visit is invented; no
                 patient data is used or stored.
               </p>
               <p>
                 Policy index: the{" "}
-                <a className="underline" href="https://www.cchpca.org/" target="_blank" rel="noreferrer">
+                <a
+                  className="underline decoration-rule-strong hover:text-ink hover:decoration-ink"
+                  href="https://www.cchpca.org/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   Center for Connected Health Policy
                 </a>
                 , used as a map to the law and not republished.
               </p>
             </div>
-            <div className="space-y-1.5 sm:text-right">
-              <p>Built by Aditya Kanbargi.</p>
+            <div className="space-y-2 sm:text-right">
+              <p>
+                Built by <span className="font-medium text-ink">Aditya Kanbargi</span>.
+              </p>
               <p>
                 <a
-                  className="underline"
+                  className="underline decoration-rule-strong hover:text-ink hover:decoration-ink"
                   href="https://github.com/adikan2k/TeleCompass-AI-Powered-Telehealth-Policy-Intelligence-Platform"
                   target="_blank"
                   rel="noreferrer"
                 >
                   Source code
                 </a>
+              </p>
+              <p>
+                Sources last fetched{" "}
+                <Suspense fallback={<span>…</span>}>
+                  <SourcesDate />
+                </Suspense>
               </p>
             </div>
           </div>

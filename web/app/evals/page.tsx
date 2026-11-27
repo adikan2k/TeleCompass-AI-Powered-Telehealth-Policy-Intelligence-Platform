@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import type { ReactNode } from "react";
 
+import { Dot, NextPage, PageIntro } from "@/components/page-intro";
 import { formatDate } from "@/lib/format";
+import { pageMetadata } from "@/lib/meta";
 import { percent, placeName, type Share, summary } from "@/lib/results";
 
 const description =
   "How well TeleCompass reads the law: answer-key accuracy with intervals, the quote check, how often it says silent, and what failed.";
 
-export const metadata: Metadata = {
-  title: "Evals: how well it reads the law",
+export const metadata: Metadata = pageMetadata(
+  "Evals: how well it reads the law",
+  "TeleCompass evals",
   description,
-  openGraph: { title: "TeleCompass evals", description },
-};
+);
 
 const OUTCOME_WORDS: Record<string, string> = {
   rules: "Read into rules",
@@ -25,88 +27,124 @@ const OUTCOME_WORDS: Record<string, string> = {
   cap_reached: "Stopped by the cost cap",
 };
 
+const at = (value: number | null) => `${((value ?? 0) * 100).toFixed(2)}%`;
+
+/**
+ * One share drawn on a 0–100% scale: the 95% interval as a band with end caps, the share
+ * itself as a diamond. Purely visual; the numbers are always written out beside it.
+ */
+function IntervalBar({ share, compact = false }: { share: Share; compact?: boolean }) {
+  return (
+    <span aria-hidden="true" className={`relative block ${compact ? "h-4" : "h-8"}`}>
+      {(compact ? [0, 1] : [0, 0.25, 0.5, 0.75, 1]).map((tick) => (
+        <span
+          key={tick}
+          className={`absolute inset-y-0 w-px ${tick === 0.5 || tick === 0 || tick === 1 ? "bg-rule-strong" : "bg-rule"}`}
+          style={{ left: at(tick) }}
+        />
+      ))}
+      <span className="absolute inset-x-0 top-1/2 h-px bg-rule-strong" />
+      {share.share !== null ? (
+        <>
+          <span
+            className={`absolute top-1/2 -translate-y-1/2 border-x-2 border-ink/55 bg-ink/15 ${compact ? "h-2" : "h-3"}`}
+            style={{ left: at(share.low), width: `calc(${at(share.high)} - ${at(share.low)})` }}
+          />
+          <span
+            className={`absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-ink ring-2 ring-sheet ${compact ? "size-2" : "size-2.5"}`}
+            style={{ left: at(share.share) }}
+          />
+        </>
+      ) : null}
+    </span>
+  );
+}
+
 function Stat({ label, share, note }: { label: string; share: Share; note: string }) {
   return (
-    <div className="space-y-1 border-t-2 border-ink pt-3">
-      <p className="text-[14px] text-ink-soft">{label}</p>
-      <p className="text-[40px] leading-none font-medium tracking-[-0.03em]">{percent(share.share)}</p>
+    <div className="flex flex-col gap-3 border border-rule bg-sheet p-4 sm:p-5">
+      <p className="text-[14px] font-medium">{label}</p>
+      <p className="text-[44px] leading-none font-medium tracking-[-0.035em] tabular">{percent(share.share)}</p>
+      <IntervalBar share={share} compact />
       <p className="font-mono text-[13px] text-ink-soft">
         {share.count} of {share.total}
         {share.low !== null ? ` · 95% ${percent(share.low)}–${percent(share.high)}` : ""}
       </p>
-      <p className="text-[13px] text-ink-soft">{note}</p>
+      <p className="mt-auto border-t border-rule pt-3 text-[13px] text-ink-soft">{note}</p>
     </div>
   );
 }
 
-/** One share as a dot on a 0–100% line, with its 95% interval as a bar behind it. */
+/** One share as a row: its name, the drawn interval, and the figures in words a reader can check. */
 function IntervalRow({ label, share }: { label: string; share: Share }) {
-  const at = (value: number | null) => `${((value ?? 0) * 100).toFixed(2)}%`;
   const text =
     share.share === null
       ? `${label}: no lines`
       : `${label}: ${share.count} of ${share.total} matched, ${percent(share.share)}, 95% interval ${percent(share.low)} to ${percent(share.high)}`;
   return (
     <li
-      className="grid gap-x-4 gap-y-1 py-3 sm:grid-cols-[14rem_minmax(0,1fr)_9rem] sm:items-center"
+      className="grid gap-x-6 gap-y-2 px-4 py-3 sm:grid-cols-[15rem_minmax(0,1fr)_10rem] sm:items-center sm:px-5"
       aria-label={text}
     >
       <span className="text-[15px] font-medium">{label}</span>
-      <span aria-hidden="true" className="relative h-5">
-        <span className="absolute top-1/2 h-px w-full bg-rule-strong" />
-        {[0, 0.5, 1].map((tick) => (
-          <span
-            key={tick}
-            className="absolute top-1/2 h-2 w-px -translate-y-1/2 bg-rule-strong"
-            style={{ left: at(tick) }}
-          />
-        ))}
-        {share.share !== null ? (
+      <IntervalBar share={share} />
+      <span className="font-mono text-[13px] text-ink-soft tabular sm:text-right">
+        {share.share === null ? (
+          "no lines"
+        ) : (
           <>
-            <span
-              className="absolute top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-ink/25"
-              style={{ left: at(share.low), width: `calc(${at(share.high)} - ${at(share.low)})` }}
-            />
-            <span
-              className="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink ring-2 ring-sheet"
-              style={{ left: at(share.share) }}
-            />
+            <span className="text-ink">
+              {share.count}/{share.total}
+            </span>{" "}
+            · {percent(share.low)}–{percent(share.high)}
           </>
-        ) : null}
-      </span>
-      <span className="font-mono text-[13px] text-ink-soft sm:text-right">
-        {share.share === null
-          ? "no lines"
-          : `${share.count}/${share.total} · ${percent(share.low)}–${percent(share.high)}`}
+        )}
       </span>
     </li>
   );
 }
 
+function SectionHead({ id, title, children }: { id: string; title: string; children?: ReactNode }) {
+  return (
+    <div className="space-y-2">
+      <h2 id={id} className="text-[28px] leading-tight font-medium tracking-[-0.025em]">
+        {title}
+      </h2>
+      {children ? <p className="max-w-[70ch] text-[15px] text-ink-soft">{children}</p> : null}
+    </div>
+  );
+}
+
+const th = "px-4 py-2.5 font-medium";
+const td = "px-4 py-2.5";
+
 export default function Page() {
   const all = summary.answer_key.all;
   const types = Object.entries(summary.answer_key.by_rule_type);
   const outcomes = Object.entries(summary.entries.by_outcome);
+  const outcomeTotal = outcomes.reduce((sum, [, count]) => sum + count, 0);
   return (
-    <div className="space-y-12">
-      <div className="max-w-[62rem] space-y-4">
-        <p className="font-mono text-[13px] text-signal-ink">Evals · {formatDate(summary.generated_at)}</p>
-        <h1 className="max-w-[20ch] text-[40px] leading-[1.02] font-medium tracking-[-0.035em] sm:text-[54px]">
-          How well it reads the law
-        </h1>
-        <p className="max-w-[64ch] text-[17px] text-ink-soft">
-          Measured over {summary.states} {summary.states === 1 ? "state" : "states"}. Every number below is
-          read from <span className="font-mono">evals/results/summary.json</span>, written by{" "}
-          <span className="font-mono">make evals</span>. Ranges are 95% Wilson intervals: with few lines they
-          are wide, and they say so.
-        </p>
-      </div>
+    <div className="space-y-14">
+      <PageIntro
+        title="How well it reads the law"
+        meta={
+          <>
+            <span>Results of {formatDate(summary.generated_at)}</span>
+            <Dot />
+            <span>evals/results/summary.json</span>
+          </>
+        }
+      >
+        Measured over {summary.states} {summary.states === 1 ? "state" : "states"}. Every number below is read
+        from the results file written by <span className="font-mono text-[15px]">make evals</span>. Ranges are
+        95% Wilson intervals: with few lines they are wide, and they say so.
+      </PageIntro>
 
       <section aria-labelledby="headline" className="space-y-4">
         <h2 id="headline" className="sr-only">
           Headline numbers
         </h2>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Stat
             label="Quotes found word for word"
             share={summary.quote_check}
@@ -128,143 +166,175 @@ export default function Page() {
             note="An automated check of each rule against the law. Not a human review."
           />
         </div>
-        <p className="text-[14px] text-ink-soft">
+        <p className="max-w-[90ch] text-[14px] text-ink-soft">
           Wrong against the answer key: {all.wrong.count} of {all.wrong.total} lines. Human labels so far:{" "}
           {summary.human_labels.labelled}. {summary.human_labels.note} Model cost for these states: $
           {summary.cost_usd.toFixed(2)}.
         </p>
       </section>
 
-      <section aria-labelledby="by-type" className="space-y-4 border-t border-rule pt-10">
-        <div className="space-y-1">
-          <h2 id="by-type" className="text-[28px] font-medium tracking-[-0.025em]">
-            Answer-key match, by kind of rule
-          </h2>
-          <p className="max-w-[70ch] text-[15px] text-ink-soft">{summary.answer_key.what_it_is}</p>
-        </div>
-        <ul className="divide-y divide-rule border-y border-rule">
-          <li className="hidden py-2 font-mono text-[12px] text-ink-soft sm:grid sm:grid-cols-[14rem_minmax(0,1fr)_9rem]">
-            <span />
-            <span className="flex justify-between">
-              <span>0%</span>
-              <span>50%</span>
-              <span>100%</span>
+      <section aria-labelledby="by-type" className="space-y-5 border-t border-rule pt-10">
+        <SectionHead id="by-type" title="Answer-key match, by kind of rule">
+          {summary.answer_key.what_it_is}
+        </SectionHead>
+        <div className="border border-rule bg-sheet">
+          <div
+            aria-hidden="true"
+            className="grid gap-x-6 border-b border-rule px-4 py-2 font-mono text-[12px] text-ink-soft sm:grid-cols-[15rem_minmax(0,1fr)_10rem] sm:px-5"
+          >
+            <span className="hidden sm:block">Kind of rule</span>
+            <span className="relative h-4">
+              {[0, 0.5, 1].map((tick) => (
+                <span
+                  key={tick}
+                  className={`absolute ${tick === 0 ? "" : tick === 1 ? "-translate-x-full" : "-translate-x-1/2"}`}
+                  style={{ left: at(tick) }}
+                >
+                  {tick * 100}%
+                </span>
+              ))}
             </span>
-            <span className="text-right">matched · 95%</span>
-          </li>
-          {types.map(([key, value]) => (
-            <IntervalRow key={key} label={value.label} share={value.matched} />
-          ))}
-        </ul>
+            <span className="hidden text-right sm:block">matched · 95%</span>
+          </div>
+          <ul className="divide-y divide-rule">
+            {types.map(([key, value]) => (
+              <IntervalRow key={key} label={value.label} share={value.matched} />
+            ))}
+          </ul>
+          <p className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-rule px-4 py-2.5 text-[13px] text-ink-soft sm:px-5">
+            <span className="flex items-center gap-2">
+              <span aria-hidden="true" className="inline-block size-2.5 rotate-45 bg-ink" />
+              Share matched
+            </span>
+            <span className="flex items-center gap-2">
+              <span aria-hidden="true" className="inline-block h-3 w-6 border-x-2 border-ink/55 bg-ink/15" />
+              95% interval
+            </span>
+          </p>
+        </div>
       </section>
 
-      <section aria-labelledby="entries" className="grid gap-10 border-t border-rule pt-10 lg:grid-cols-2">
-        <div className="space-y-3">
-          <h2 id="entries" className="text-[22px] font-medium tracking-[-0.02em]">
-            What happened to each policy entry
-          </h2>
-          <p className="text-[14px] text-ink-soft">
-            {summary.entries.in_scope} entries fall in the five kinds of rule. Each ends one way:
-          </p>
-          <table className="w-full text-[14px]">
+      <section aria-labelledby="entries" className="space-y-5 border-t border-rule pt-10">
+        <SectionHead id="entries" title="What happened to each policy entry">
+          {summary.entries.in_scope} entries fall in the five kinds of rule. Each ends one way:
+        </SectionHead>
+        <table className="w-full max-w-[52rem] border border-rule bg-sheet text-[14px]">
+          <tbody className="divide-y divide-rule">
+            {outcomes.map(([key, count]) => (
+              <tr key={key}>
+                <th scope="row" className={`${td} w-[45%] text-left font-normal`}>
+                  {OUTCOME_WORDS[key] ?? key}
+                </th>
+                <td className={`${td} hidden sm:table-cell`} aria-hidden="true">
+                  <span className="block h-2 bg-paper">
+                    <span
+                      className={`block h-full ${key === "rules" ? "bg-ink" : "bg-ink/35"}`}
+                      style={{ width: `${outcomeTotal ? (count / outcomeTotal) * 100 : 0}%` }}
+                    />
+                  </span>
+                </td>
+                <td className={`${td} w-16 text-right font-mono tabular`}>{count}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="by-state" className="space-y-5 border-t border-rule pt-10">
+        <SectionHead id="by-state" title="By state" />
+        <div
+          className="max-h-[30rem] max-w-[52rem] overflow-auto border border-rule bg-sheet"
+          role="region"
+          aria-label="Results by state"
+          tabIndex={0}
+        >
+          <table className="w-full min-w-[30rem] text-[14px]">
+            <thead className="sticky top-0 z-10 border-b border-rule bg-sheet text-left text-[13px] text-ink-soft">
+              <tr>
+                <th scope="col" className={th}>
+                  State
+                </th>
+                <th scope="col" className={`${th} text-right`}>
+                  Matched
+                </th>
+                <th scope="col" className={`${th} text-right`}>
+                  Wrong
+                </th>
+                <th scope="col" className={`${th} text-right`}>
+                  Entries with no rules
+                </th>
+              </tr>
+            </thead>
             <tbody className="divide-y divide-rule">
-              {outcomes.map(([key, count]) => (
-                <tr key={key}>
-                  <th scope="row" className="py-1.5 text-left font-normal">
-                    {OUTCOME_WORDS[key] ?? key}
+              {summary.failures.per_state.map((row) => (
+                <tr key={row.jurisdiction} className="hover:bg-paper/60">
+                  <th scope="row" className={`${td} text-left font-normal`}>
+                    {placeName(row.jurisdiction)}
                   </th>
-                  <td className="py-1.5 text-right font-mono tabular">{count}</td>
+                  <td className={`${td} text-right font-mono tabular`}>
+                    {row.matched}/{row.total}
+                  </td>
+                  <td className={`${td} text-right font-mono tabular`}>{row.wrong}</td>
+                  <td className={`${td} text-right font-mono tabular`}>{row.entries_without_rules}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <div className="space-y-3">
-          <h2 className="text-[22px] font-medium tracking-[-0.02em]">By state</h2>
-          <div className="overflow-x-auto" role="region" aria-label="Results by state" tabIndex={0}>
-            <table className="w-full min-w-[24rem] text-[14px]">
-              <thead className="text-left text-[13px] text-ink-soft">
-                <tr>
-                  <th scope="col" className="py-1.5 font-medium">
-                    State
-                  </th>
-                  <th scope="col" className="py-1.5 text-right font-medium">
-                    Matched
-                  </th>
-                  <th scope="col" className="py-1.5 text-right font-medium">
-                    Wrong
-                  </th>
-                  <th scope="col" className="py-1.5 text-right font-medium">
-                    Entries with no rules
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-rule">
-                {summary.failures.per_state.map((row) => (
-                  <tr key={row.jurisdiction}>
-                    <th scope="row" className="py-1.5 text-left font-normal">
-                      {placeName(row.jurisdiction)}
-                    </th>
-                    <td className="py-1.5 text-right font-mono tabular">
-                      {row.matched}/{row.total}
-                    </td>
-                    <td className="py-1.5 text-right font-mono tabular">{row.wrong}</td>
-                    <td className="py-1.5 text-right font-mono tabular">{row.entries_without_rules}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
       </section>
 
-      <section aria-labelledby="failed" className="space-y-3 border-t border-rule pt-10">
-        <h2 id="failed" className="text-[22px] font-medium tracking-[-0.02em]">
-          What failed
-        </h2>
-        <p className="max-w-[70ch] text-[14px] text-ink-soft">
+      <section aria-labelledby="failed" className="space-y-5 border-t border-rule pt-10">
+        <SectionHead id="failed" title="What failed">
           Every answer-key line where TeleCompass disagreed (wrong) or found nothing while the index says yes
           (missed). Most misses trace to law a site would not let us fetch.
-        </p>
+        </SectionHead>
         {summary.failures.answer_key.length === 0 ? (
-          <p className="text-[15px]">None.</p>
+          <p className="border border-rule bg-sheet px-4 py-3 text-[15px]">None.</p>
         ) : (
           <div
-            className="overflow-x-auto border border-rule bg-sheet"
+            className="max-h-[36rem] overflow-auto border border-rule bg-sheet"
             role="region"
             aria-label="Answer-key lines that failed"
             tabIndex={0}
           >
-            <table className="w-full min-w-[36rem] text-[14px]">
-              <thead className="border-b border-rule text-left text-[13px] text-ink-soft">
+            <table className="w-full min-w-[40rem] text-[14px]">
+              <thead className="sticky top-0 z-10 border-b border-rule bg-sheet text-left text-[13px] text-ink-soft">
                 <tr>
-                  <th scope="col" className="px-3 py-2 font-medium">
+                  <th scope="col" className={th}>
                     State
                   </th>
-                  <th scope="col" className="px-3 py-2 font-medium">
+                  <th scope="col" className={th}>
                     Question
                   </th>
-                  <th scope="col" className="px-3 py-2 font-medium">
+                  <th scope="col" className={th}>
                     Index says
                   </th>
-                  <th scope="col" className="px-3 py-2 font-medium">
+                  <th scope="col" className={th}>
                     TeleCompass
                   </th>
-                  <th scope="col" className="px-3 py-2 font-medium">
+                  <th scope="col" className={th}>
                     Outcome
                   </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-rule">
                 {summary.failures.answer_key.map((line, index) => (
-                  <tr key={index}>
-                    <td className="px-3 py-2">{placeName(line.jurisdiction)}</td>
-                    <td className="px-3 py-2">
-                      {line.section.toLowerCase()}: {line.question}
+                  <tr key={index} className="align-top hover:bg-paper/60">
+                    <td className={`${td} whitespace-nowrap`}>{placeName(line.jurisdiction)}</td>
+                    <td className={td}>
+                      <span className="text-ink-soft">{line.section.toLowerCase()}:</span> {line.question}
                     </td>
-                    <td className="px-3 py-2 font-mono">{line.cchp}</td>
-                    <td className="px-3 py-2 font-mono">{line.ours}</td>
-                    <td className="px-3 py-2">{line.outcome === "wrong" ? "Wrong" : "Missed"}</td>
+                    <td className={`${td} max-w-[14rem] font-mono [overflow-wrap:anywhere]`}>{line.cchp}</td>
+                    <td className={`${td} max-w-[14rem] font-mono [overflow-wrap:anywhere]`}>{line.ours}</td>
+                    <td className={td}>
+                      <span className="inline-flex items-center gap-1.5 font-medium">
+                        <span
+                          aria-hidden="true"
+                          className={`inline-block size-2 rotate-45 ${line.outcome === "wrong" ? "bg-stop" : "border border-ink-soft"}`}
+                        />
+                        {line.outcome === "wrong" ? "Wrong" : "Missed"}
+                      </span>
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -273,12 +343,7 @@ export default function Page() {
         )}
       </section>
 
-      <p className="border-t border-rule pt-6 text-[14px] text-ink-soft">
-        <Link className="underline" href="/findings">
-          What the law shows across states
-        </Link>{" "}
-        · Not legal advice.
-      </p>
+      <NextPage href="/findings">What the law shows across states</NextPage>
     </div>
   );
 }

@@ -245,10 +245,13 @@ def cmd_sources(args: argparse.Namespace) -> int:
     """Fetch the law that in-scope entries cite, from sites whose robots.txt allows it."""
     with _open_database() as conn, fetch.new_client() as client:
         urls: list[str] = []
-        for jurisdiction in _jurisdictions(args.jurisdiction):
+        names = _jurisdictions(args.jurisdiction)
+        for jurisdiction in names:
             _, run = _latest_parse(conn, jurisdiction)
             if run is None:
-                return 1
+                if len(names) == 1:
+                    return 1
+                continue  # named above; the other states go ahead
             urls += sources.cited_urls(store.stored_entries_for(conn, run.id))
         urls = list(dict.fromkeys(urls))
         overrides = sources.load_overrides(conn=conn)

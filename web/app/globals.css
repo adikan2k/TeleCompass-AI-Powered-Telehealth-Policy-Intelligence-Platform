@@ -49,6 +49,9 @@
   --color-stop-soft: var(--stop-soft);
   --color-quiet: var(--quiet);
   --color-quiet-soft: var(--quiet-soft);
+  --color-map-ok: var(--map-ok);
+  --color-map-warn: var(--map-warn);
+  --color-map-stop: var(--map-stop);
 
   --font-sans: var(--font-schibsted);
   --font-heading: var(--font-schibsted);
@@ -89,6 +92,13 @@
   --stop-soft: #fbe4e1;
   --quiet: #4b5a62;
   --quiet-soft: #e6ebed;
+
+  /* Map fills: lighter green, amber and deep red, separated in lightness as well as hue so they
+     stay apart for colour-blind readers (checked with the dataviz validator, all pairs). Ink
+     labels on green and amber (4.7:1, 7.6:1), white on red (7.4:1). */
+  --map-ok: #2f9a5f;
+  --map-warn: #dfa52c;
+  --map-stop: #a3241d;
 
   /* shadcn's names, mapped onto the tokens above. */
   --background: var(--paper);

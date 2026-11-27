@@ -202,6 +202,12 @@ def compare_states(conn: Connection, on: date, now: datetime) -> dict[str, Any]:
                     "verdict": by_key[line_key].verdict.value,
                     "reason": by_key[line_key].reason,
                     "rule_ids": [item.rule_id for item in by_key[line_key].evidence],
+                    # what the law offers that would change the answer (a registration route,
+                    # another modality), each with the rule it comes from
+                    "routes": [
+                        {"rule_id": item.rule_id, "summary": item.summary}
+                        for item in by_key[line_key].would_allow
+                    ],
                 }
                 for line_key in spec["lines"]
                 if line_key in by_key

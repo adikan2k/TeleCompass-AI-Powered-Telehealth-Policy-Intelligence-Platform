@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27T08:44:54+00:00",
+  "generated_at": "2026-11-27T08:46:37+00:00",
   "not_legal_advice": "Not legal advice.",
   "visit_date": "2026-11-27",
   "uses_only_approved_rules": false,
@@ -37,7 +37,21 @@
           "cross_state_licensure": {
             "verdict": "not_allowed",
             "reason": "The clinician has no FL licence and no FL telehealth registration. The law gives the routes below; none is met as the visit is described.",
-            "rule_ids": []
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 151,
+                "summary": "A health care professional who is not licensed in Florida may provide telehealth services to a patient located in Florida if the professional registers with the applicable board, or with the department if there is no board, and practices within the scope established by Florida law or rule."
+              },
+              {
+                "rule_id": 160,
+                "summary": "A health care professional who is not licensed in Florida but holds an active health care license in another state or jurisdiction may provide telehealth to a patient located in Florida without registering if the services respond to an emergency medical condition as defined in section 395.002."
+              },
+              {
+                "rule_id": 162,
+                "summary": "Florida’s out-of-state telehealth registration is available only to health care practitioners licensed outside Florida whose out-of-state license or certification falls under section 456.47(1)(b), F.S., and who meet the listed registration requirements."
+              }
+            ]
           },
           "medicaid_modality": {
             "verdict": "allowed_with_conditions",
@@ -46,7 +60,8 @@
               131,
               133,
               135
-            ]
+            ],
+            "routes": []
           }
         },
         "audio_only_therapy": {
@@ -55,12 +70,19 @@
             "reason": "Not payable: a rule excludes audio only.",
             "rule_ids": [
               127
+            ],
+            "routes": [
+              {
+                "rule_id": 131,
+                "summary": "Florida Medicaid reimburses telemedicine for evaluation, diagnosis, or treatment when a practitioner licensed to perform the service is at a different site from the recipient and uses interactive equipment that supports two-way, real-time audio and video."
+              }
             ]
           },
           "consent": {
             "verdict": "silent",
             "reason": "We hold no FL rule that requires consent for a telehealth visit.",
-            "rule_ids": []
+            "rule_ids": [],
+            "routes": []
           }
         },
         "stimulant_renewal": {
@@ -69,12 +91,31 @@
             "reason": "Prescribing a stimulant by telehealth is barred unless an exception applies.",
             "rule_ids": [
               170
+            ],
+            "routes": [
+              {
+                "rule_id": 171,
+                "summary": "The telehealth prescribing ban on Schedule II controlled substances listed in section 893.03 does not apply when a telehealth provider prescribes one to treat a psychiatric disorder."
+              },
+              {
+                "rule_id": 172,
+                "summary": "The telehealth prescribing ban on Schedule II controlled substances listed in section 893.03 does not apply when a telehealth provider prescribes one for inpatient treatment at a hospital licensed under chapter 395."
+              },
+              {
+                "rule_id": 173,
+                "summary": "The telehealth prescribing ban on Schedule II controlled substances listed in section 893.03 does not apply when a telehealth provider prescribes one to treat a patient receiving hospice services as defined in section 400.601."
+              },
+              {
+                "rule_id": 174,
+                "summary": "The telehealth prescribing ban on Schedule II controlled substances listed in section 893.03 does not apply when a telehealth provider prescribes one to treat a resident of a nursing home facility as defined in section 400.021."
+              }
             ]
           },
           "private_payer_parity": {
             "verdict": "silent",
             "reason": "We hold no rule that makes a private plan cover or pay for telehealth at parity. The law does set the contract duties below.",
-            "rule_ids": []
+            "rule_ids": [],
+            "routes": []
           }
         }
       }

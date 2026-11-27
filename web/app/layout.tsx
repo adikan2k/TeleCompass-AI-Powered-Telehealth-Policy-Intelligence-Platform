@@ -99,6 +99,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/changes" className="underline decoration-rule-strong hover:decoration-ink">
                 What changed
               </Link>
+              <Link href="/findings" className="underline decoration-rule-strong hover:decoration-ink">
+                Findings
+              </Link>
+              <Link href="/evals" className="hidden underline decoration-rule-strong hover:decoration-ink sm:inline">
+                Evals
+              </Link>
               <Link href="/#how" className="underline decoration-rule-strong hover:decoration-ink">
                 How it works
               </Link>

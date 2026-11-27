@@ -21,6 +21,7 @@ M5_TABLES = {
     "rule_retirement",
     "override_confirmation",
 }
+M6_TABLES = {"model_batch", "batch_request"}
 
 
 def test_migrate_creates_every_table(conn: Connection) -> None:
@@ -28,7 +29,8 @@ def test_migrate_creates_every_table(conn: Connection) -> None:
         "SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' "
         "AND table_name NOT LIKE 'checkpoint%%'"
     ).fetchall()
-    assert {row["table_name"] for row in rows} == M1_TABLES | M2_TABLES | M3_TABLES | M5_TABLES
+    tables = {row["table_name"] for row in rows}
+    assert tables == M1_TABLES | M2_TABLES | M3_TABLES | M5_TABLES | M6_TABLES
 
 
 def test_migrate_twice_applies_nothing_new(conn: Connection) -> None:

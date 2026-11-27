@@ -18,6 +18,8 @@ TABLES = [
     "entry_change",
     "source_change",
     "extraction_run",
+    "model_batch",
+    "batch_request",
     "model_call",
     "extraction_item",
     "rule",

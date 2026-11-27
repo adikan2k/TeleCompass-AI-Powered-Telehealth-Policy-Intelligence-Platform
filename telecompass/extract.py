@@ -7,6 +7,7 @@ quote word for word against the stored source text and decides `draft` or `unver
 
 import re
 from collections.abc import Callable
+from dataclasses import dataclass
 from datetime import date, datetime
 from typing import Literal
 
@@ -294,6 +295,18 @@ def parse_date(value: str | None) -> date | None:
         return None
 
 
+@dataclass
+class PreparedCall:
+    """One model call an entry needs: the prompt and what is needed to store its answer."""
+
+    entry: StoredEntry
+    rule_type: str
+    sources: list[SourceText]
+    note: str | None
+    cut: bool
+    prompt: str
+
+
 class Extractor:
     """Runs one extraction over the in-scope entries of a jurisdiction."""
 
@@ -322,34 +335,43 @@ class Extractor:
         rule_store.save_item(self.conn, self.run_id, entry.id, rule_type, outcome, note, cut)
 
     def extract_entry(self, entry: StoredEntry, rule_type: str) -> None:
+        call = self.prepare(entry, rule_type)
+        if call is not None:
+            self._read_law(call)
+
+    def prepare(self, entry: StoredEntry, rule_type: str) -> "PreparedCall | None":
+        """Settle an entry that needs no model (silent, no source), or return the call to make.
+
+        Both the direct path and batch mode (D25) start here, so they treat entries the same.
+        """
         if entry.no_reference_found:
             self._silent_rule(entry, rule_type, "CCHP marks this topic No Reference Found.")
             self._item(entry, rule_type, SILENT_NO_REFERENCE)
-            return
+            return None
         if not entry.source_links:
             self._item(entry, rule_type, NO_SOURCE_LINE, "The entry has text but no SOURCE line.")
-            return
+            return None
         attempts = [store.latest_source_text(self.conn, link.url) for link in entry.source_links]
         usable = [a for a in attempts if a is not None and a.outcome == FETCHED and a.text]
         if not usable:
             forbidden = all(a is not None and a.outcome == FORBIDDEN for a in attempts)
             outcome = SOURCE_NOT_FETCHABLE if forbidden else SOURCE_NOT_FETCHED
             self._item(entry, rule_type, outcome, _attempt_note(attempts))
-            return
-        self._read_law(entry, rule_type, usable, _attempt_note(attempts, only_missing=True))
+            return None
+        prompt, cut = build_prompt(entry, rule_type, usable, self.jurisdiction)
+        note = _attempt_note(attempts, only_missing=True)
+        return PreparedCall(entry, rule_type, usable, note, cut, prompt)
 
-    def _read_law(
-        self, entry: StoredEntry, rule_type: str, sources: list[SourceText], note: str | None
-    ) -> None:
+    def _read_law(self, call: "PreparedCall") -> None:
+        entry, rule_type = call.entry, call.rule_type
         if self.capped:  # once the cap is hit, no further model call is tried in this run
             self._item(entry, rule_type, CAP_REACHED, "Not attempted: the cost cap was reached.")
             return
-        prompt, cut = build_prompt(entry, rule_type, sources, self.jurisdiction)
         try:
             reply = self.gate.call(
                 model=EXTRACTION_MODEL,
                 system=SYSTEM_PROMPT,
-                user=prompt,
+                user=call.prompt,
                 schema=Extraction,
                 purpose="extract_rules",
                 entry_id=entry.id,
@@ -358,20 +380,27 @@ class Extractor:
             self.capped = True
             self._item(entry, rule_type, CAP_REACHED, str(error))
             return
-        if reply.failure or not isinstance(reply.parsed, Extraction):
-            self._item(entry, rule_type, MODEL_FAILED, reply.failure or "Unexpected reply.", cut)
+        self.apply_reply(call, reply.parsed, reply.failure)
+
+    def apply_reply(
+        self, call: "PreparedCall", parsed: BaseModel | None, failure: str | None
+    ) -> None:
+        """Store what the model read from the law: rules (quote-checked here), or why none."""
+        entry, rule_type, cut, note = call.entry, call.rule_type, call.cut, call.note
+        if failure or not isinstance(parsed, Extraction):
+            self._item(entry, rule_type, MODEL_FAILED, failure or "Unexpected reply.", cut)
             return
-        for extracted in reply.parsed.rules:
-            self._save_extracted(entry, rule_type, extracted, sources)
-        if reply.parsed.rules:
+        for extracted in parsed.rules:
+            self._save_extracted(entry, rule_type, extracted, call.sources)
+        if parsed.rules:
             self._item(entry, rule_type, RULES, note, cut)
-        elif reply.parsed.law_is_silent:
+        elif parsed.law_is_silent:
             self._silent_rule(
                 entry, rule_type, "The model found nothing on this point in the fetched law."
             )
             self._item(entry, rule_type, SILENT_MODEL, note, cut)
         else:
-            why = reply.parsed.note or "The model returned no rules."
+            why = parsed.note or "The model returned no rules."
             self._item(entry, rule_type, NO_RULES, why[:500], cut)
 
     def _save_extracted(

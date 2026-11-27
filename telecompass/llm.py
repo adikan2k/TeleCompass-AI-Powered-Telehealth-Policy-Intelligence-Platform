@@ -45,6 +45,9 @@ PRICES = {
 # Prompts above this many input tokens are billed at 2x input and 1.5x output.
 LONG_PROMPT_TOKENS = 272_000
 MILLION = Decimal(1_000_000)
+# The Batch API costs half the synchronous price ("50% cost discount compared to synchronous
+# APIs", OpenAI batch guide, checked 2026-11-27).
+BATCH_FACTOR = Decimal("0.5")
 
 
 class Usage(BaseModel):
@@ -66,8 +69,10 @@ class CostCapReached(RuntimeError):
     """The next call could take the run past its cap, so it was not made."""
 
 
-def cost_usd(model: str, usage: Usage) -> Decimal:
+def cost_usd(model: str, usage: Usage, batch: bool = False) -> Decimal:
     """What a call cost, from the price table. An unknown model is an error, not zero."""
+    if batch:
+        return (cost_usd(model, usage) * BATCH_FACTOR).quantize(Decimal("0.000001"))
     price = PRICES[model]
     long_prompt = usage.input_tokens > LONG_PROMPT_TOKENS
     input_factor = Decimal(2) if long_prompt else Decimal(1)
@@ -82,10 +87,13 @@ def cost_usd(model: str, usage: Usage) -> Decimal:
     return ((input_cost + output_cost) / MILLION).quantize(Decimal("0.000001"))
 
 
-def worst_case_cost(model: str, prompt_chars: int, max_output_tokens: int) -> Decimal:
+def worst_case_cost(
+    model: str, prompt_chars: int, max_output_tokens: int, batch: bool = False
+) -> Decimal:
     """An upper estimate of a call's cost, used to reserve budget before it is made."""
     tokens = prompt_chars // CHARS_PER_TOKEN_FLOOR + 1
-    return cost_usd(model, Usage(input_tokens=tokens, output_tokens=max_output_tokens))
+    usage = Usage(input_tokens=tokens, output_tokens=max_output_tokens)
+    return cost_usd(model, usage, batch)
 
 
 class ModelClient(Protocol):
@@ -267,6 +275,36 @@ class ModelGate:
         finish(output, reply.usage, cost, reply.failure)
         return reply
 
+    def record_batch_reply(
+        self,
+        *,
+        model: str,
+        purpose: str,
+        entry_id: int | None,
+        reply: ModelReply,
+        batch_id: int,
+        submitted_at: datetime,
+        trace_input: tuple[str, str] | None = None,
+    ) -> Decimal:
+        """Record one answer from a batch at the batch price, and trace it if asked (D25).
+
+        Batch calls were reserved against the cap when the batch was sent, so there is no cap
+        check here: the money is already committed. `trace_input` is (system, user) for the
+        sampled calls that are traced in Langfuse.
+        """
+        cost = cost_usd(model, reply.usage, batch=True)
+        seconds = (self.now() - submitted_at).total_seconds()
+        self._record(purpose, entry_id, model, reply, cost, submitted_at, seconds, batch_id)
+        if trace_input is not None:
+            system, user = trace_input
+            metadata = {"run_id": self.run_id, "entry_id": entry_id, "purpose": purpose}
+            finish = self.tracer.start(
+                name=f"{purpose} (batch)", model=model, system=system, user=user, metadata=metadata
+            )
+            output = reply.parsed.model_dump(mode="json") if reply.parsed else None
+            finish(output, reply.usage, cost, reply.failure)
+        return cost
+
     def _record(
         self,
         purpose: str,
@@ -276,11 +314,13 @@ class ModelGate:
         cost: Decimal,
         started_at: datetime,
         seconds: float,
+        batch_id: int | None = None,
     ) -> None:
         self.conn.execute(
             "INSERT INTO model_call (run_id, purpose, entry_id, model, input_tokens, "
             "cached_tokens, cache_write_tokens, output_tokens, cost_usd, started_at, seconds, "
-            "failure, response_id) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
+            "failure, response_id, batch_id) "
+            "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
             (
                 self.run_id,
                 purpose,
@@ -295,6 +335,7 @@ class ModelGate:
                 seconds,
                 reply.failure,
                 reply.response_id,
+                batch_id,
             ),
         )
         self.conn.commit()

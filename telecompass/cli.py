@@ -10,6 +10,7 @@ from typing import get_args
 
 from telecompass import (
     approve_app,
+    batch,
     change_agent,
     change_report,
     config,
@@ -307,6 +308,47 @@ def cmd_extract(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_extract_batch(args: argparse.Namespace) -> int:
+    """Extraction through the Batch API at half price: send what fits, or collect answers."""
+    with _open_database() as conn:
+        conn.commit()
+        conn.autocommit = True  # no transaction left open while waiting on OpenAI
+        client = batch.OpenAIBatchClient()
+        if args.action == "submit":
+            config.require("OPENAI_API_KEY")
+            sent = batch.submit(
+                conn,
+                client,
+                _jurisdictions(args.jurisdiction),
+                Decimal(args.total_cap),
+                fetch.utc_now,
+                args.limit,
+            )
+            print(
+                f"Sent {sent.requests} request(s) in batch {sent.batch_id}, reserved up to "
+                f"${sent.worst_case_usd:.2f}."
+            )
+            print(
+                f"  {sent.settled_without_model} entries needed no model; "
+                f"{sent.waiting} wait for the next submit (caps)."
+            )
+            return 0
+        tracer = llm.LangfuseTracer()
+        try:
+            results = batch.collect(conn, client, tracer, fetch.utc_now)
+        finally:
+            tracer.flush()
+        for result in results:
+            print(
+                f"Batch {result.batch_id}: {result.status}; {result.answers} answers stored "
+                f"({result.failures} failed), {result.requeued} to send again, "
+                f"${result.cost_usd:.4f}"
+            )
+        spent = batch._batch_spent(conn)
+        print(f"Batch spend so far: ${spent:.4f}; still reserved: ${batch._reserved(conn):.4f}")
+    return 0
+
+
 def cmd_copy_db(args: argparse.Namespace) -> int:
     """Copy every row from the DATABASE_URL database into the one another setting names.
 
@@ -482,6 +524,19 @@ def build_parser() -> argparse.ArgumentParser:
         "--refresh", action="store_true", help="Monthly check: fetch again, keep what changed."
     )
     sources_cmd.set_defaults(run=cmd_sources)
+
+    batch_cmd = commands.add_parser(
+        "extract-batch", help="Extraction through the Batch API, at half price."
+    )
+    batch_cmd.add_argument("action", choices=["submit", "collect"])
+    batch_cmd.add_argument(
+        "jurisdiction", type=str.lower, nargs="*", default=["all"], help="States, or 'all'."
+    )
+    batch_cmd.add_argument(
+        "--total-cap", default="20.00", help="Hard cap in US dollars over all batch spend."
+    )
+    batch_cmd.add_argument("--limit", type=int, help="Send at most this many requests.")
+    batch_cmd.set_defaults(run=cmd_extract_batch)
 
     extract_cmd = commands.add_parser("extract", help="Read the fetched law into rules.")
     extract_cmd.add_argument("jurisdiction", type=str.lower)

@@ -70,8 +70,12 @@ def distinct_quoted_rules(rules: list[Rule]) -> list[Rule]:
     return kept
 
 
-def build_prompt(rule: Rule, source_text: str) -> str:
-    passages, _ = select_passages(source_text, f"{rule.quote} {rule.summary}", REVIEW_SOURCE_CHARS)
+def build_prompt(rule: Rule, source_text: str, focus: str | None = None) -> str:
+    """The rule and the passages of its law that bear on it. The passages are picked by the
+    rule's quote and summary, or by `focus` when given (the reviewer check shows a changed copy
+    the same passages its original was reviewed with)."""
+    focus = focus or f"{rule.quote} {rule.summary}"
+    passages, _ = select_passages(source_text, focus, REVIEW_SOURCE_CHARS)
     fields = {
         "Rule type": scope.RULE_TYPE_LABELS.get(rule.rule_type, rule.rule_type),
         "Effect": rule.effect,

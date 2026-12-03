@@ -9,7 +9,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, get_args
 
 from telecompass import extract, rule_store, scope, store
 from telecompass.db import Connection
@@ -28,11 +28,41 @@ WRONG = "wrong"
 # CCHP's short names for compacts -> ours.
 CCHP_COMPACTS = {
     "ASLP": "ASLP",
+    "ASLP-IC": "ASLP",
     "CC": "CC",
     "IMLC": "IMLC",
     "NLC": "NLC",
     "PSY": "PSYPACT",
     "PTC": "PT",
+}
+# The compacts the extraction can name (D29). CCHP lists more (social work, PA, dentists...);
+# a rule can only call those "other", so they are reported apart, not graded as misses.
+TRACKED_COMPACTS = set(get_args(extract.Compact)) - {"other"}
+
+# CCHP's topics behind each answer-key line: the entries whose reading answers it.
+LINE_TOPICS = {
+    "Live Video": {"Live Video"},
+    "Store-and-Forward": {"Store and Forward"},
+    "Remote Patient Monitoring": {"Remote Patient Monitoring"},
+    "Audio Only": {"Email, Phone & Fax"},
+    "Law Exists": {"Requirements", "Parity"},
+    "Payment Parity": {"Parity", "Requirements"},
+    "Limited Licensure Exceptions": {"Cross State Licensing"},
+    "Telehealth Specific License/Registration Process": {"Cross State Licensing"},
+    "Consent Requirements": {"Consent Requirements"},
+    "Licensure Compacts": {"Licensure Compacts"},
+}
+
+# Why an answer-key line was missed or wrong, worked out by code from the entries behind it.
+CAUSES = {
+    "rules_disagree": "A rule we hold says the opposite of the index.",
+    "rules_do_not_answer": "The law was read and gave rules, but none answers this question.",
+    "law_says_nothing": "The law was read and says nothing on this point.",
+    "law_not_fetched": "The cited law could not be fetched (a dead or unreachable link).",
+    "site_forbids": "The cited law is on a site that forbids automated fetching.",
+    "not_read": "The entry could not be read (no source given, or the model call failed).",
+    "index_has_no_reference": "The index marks the topic No Reference Found, yet answers yes.",
+    "no_entry": "The index has no entry on this point to follow to the law.",
 }
 
 Test = Callable[[Rule], bool]
@@ -145,8 +175,37 @@ def yes_or_no(answer: str) -> str | None:
     return None
 
 
-def grade_lines(answers: list[GlanceAnswer], rules: list[Rule]) -> list[dict[str, Any]]:
-    """One graded row per answer-key line that the five rule types cover."""
+def failure_cause(
+    question: str, rule_type: str, outcome: str, items: list[dict[str, Any]]
+) -> str | None:
+    """Why a line was missed or wrong, from how the entries behind it were read. None when the
+    line matched. Checked in order: the first reason that applies is the one given."""
+    if outcome == WRONG:
+        return "rules_disagree"
+    if outcome != MISS:
+        return None
+    topics = LINE_TOPICS.get(question, set())
+    behind = {i["outcome"] for i in items if i["rule_type"] == rule_type and i["topic"] in topics}
+    if not behind:
+        return "no_entry"
+    if extract.RULES in behind:
+        return "rules_do_not_answer"
+    if behind & {extract.SILENT_MODEL, extract.NO_RULES}:
+        return "law_says_nothing"
+    if extract.SOURCE_NOT_FETCHED in behind:
+        return "law_not_fetched"
+    if extract.SOURCE_NOT_FETCHABLE in behind:
+        return "site_forbids"
+    if behind & {extract.NO_SOURCE_LINE, extract.MODEL_FAILED, extract.CAP_REACHED}:
+        return "not_read"
+    return "index_has_no_reference"
+
+
+def grade_lines(
+    answers: list[GlanceAnswer], rules: list[Rule], items: list[dict[str, Any]] | None = None
+) -> list[dict[str, Any]]:
+    """One graded row per answer-key line that the five rule types cover. With the run's
+    entry outcomes (items), each missed or wrong line also says why."""
     by_question = {(a.section, a.question): a.answer for a in answers}
     graded = []
     for line in KEY_LINES:
@@ -167,19 +226,32 @@ def grade_lines(answers: list[GlanceAnswer], rules: list[Rule]) -> list[dict[str
             }
         )
     compacts = by_question.get(COMPACTS_QUESTION)
-    if compacts:
-        graded.append(_grade_compacts(compacts, rules))
+    compacts_line = _grade_compacts(compacts, rules) if compacts else None
+    if compacts_line is not None:
+        graded.append(compacts_line)
+    if items is not None:
+        for line in graded:
+            line["cause"] = failure_cause(
+                line["question"], line["rule_type"], line["outcome"], items
+            )
     return graded
 
 
-def _grade_compacts(cchp_text: str, rules: list[Rule]) -> dict[str, Any]:
+def _grade_compacts(cchp_text: str, rules: list[Rule]) -> dict[str, Any] | None:
+    """The compacts line, judged only on compacts the extraction can name. None when CCHP
+    names compacts but none of them is one we track: there is nothing fair to grade."""
     listed = [part.strip() for part in cchp_text.split("(")[0].split(",") if part.strip()]
-    theirs = {CCHP_COMPACTS.get(name, name) for name in listed}
+    named = {CCHP_COMPACTS.get(name, name) for name in listed}
+    if yes_or_no(cchp_text) == "no":
+        named = set()  # "No": the state is in none
+    theirs = named & TRACKED_COMPACTS
+    if named and not theirs:
+        return None
     ours = {
         rule.compact
         for rule in verified(rules)
         if rule.aspect == "compact_membership" and rule.effect != "deny" and rule.compact
-    }
+    } & TRACKED_COMPACTS
     if ours == theirs:
         outcome = AGREE
     elif ours <= theirs:
@@ -193,7 +265,11 @@ def _grade_compacts(cchp_text: str, rules: list[Rule]) -> dict[str, Any]:
         "cchp": sorted(theirs),
         "ours": sorted(ours),
         "outcome": outcome,
-        "how": "agree: our verified compact_membership rules name exactly CCHP's compacts.",
+        "untracked": sorted(named - TRACKED_COMPACTS),
+        "how": (
+            "agree: our verified compact_membership rules name exactly CCHP's compacts, among the "
+            "ones the extraction can name. Compacts it cannot name are listed under untracked."
+        ),
     }
 
 
@@ -305,7 +381,8 @@ def review_summary(conn: Connection, run_id: int, rules: list[Rule]) -> dict[str
 def run_headline(conn: Connection, run: dict[str, Any]) -> dict[str, Any]:
     """The few numbers that sum up one run, so runs can be set side by side."""
     rules = rule_store.rules_for(conn, run["id"])
-    lines = grade_lines(store.answers_for(conn, run["parse_run_id"]), rules)
+    items = rule_store.items_for(conn, run["id"])
+    lines = grade_lines(store.answers_for(conn, run["parse_run_id"]), rules, items)
     outcomes = Counter(line["outcome"] for line in lines)
     check = rule_counts(rules)["quote_check"]
     auto = review_summary(conn, run["id"], rules)
@@ -357,7 +434,8 @@ def build_results(conn: Connection, jurisdiction: str, now: datetime) -> dict[st
         raise LookupError(f"No extraction run for {jurisdiction} yet. Run: extract {jurisdiction}")
     snapshot = store.latest_snapshot(conn, jurisdiction)
     rules = rule_store.rules_for(conn, run["id"])
-    lines = grade_lines(store.answers_for(conn, run["parse_run_id"]), rules)
+    items = rule_store.items_for(conn, run["id"])
+    lines = grade_lines(store.answers_for(conn, run["parse_run_id"]), rules, items)
     outcomes = Counter(line["outcome"] for line in lines)
     totals = rule_store.call_totals(conn, run["id"])
     fetched = f"{snapshot.fetched_at:%Y-%m-%d}" if snapshot else "unknown"
@@ -381,7 +459,7 @@ def build_results(conn: Connection, jurisdiction: str, now: datetime) -> dict[st
             "output_tokens": int(totals["output_tokens"]),
             "cost_usd": float(totals["cost_usd"]),
         },
-        "entries": entry_counts(rule_store.items_for(conn, run["id"])),
+        "entries": entry_counts(items),
         "rules": rule_counts(rules),
         "answer_key": {
             "lines": lines,

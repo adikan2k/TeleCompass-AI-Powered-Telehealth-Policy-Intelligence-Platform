@@ -94,3 +94,18 @@ def test_the_site_holds_exactly_the_results_files() -> None:
     ours = {p.name: p.read_bytes() for p in RESULTS_DIR.glob("*.json")}
     theirs = {p.name: p.read_bytes() for p in site.glob("*.json")}
     assert theirs == ours
+
+
+def test_summary_counts_why_lines_did_not_match() -> None:
+    results = [
+        state("avalon", [("consent", "silent", "miss"), ("consent", "silent", "miss")]),
+        state("borduria", [("consent", "no", "wrong"), ("consent", "yes", "agree")]),
+    ]
+    results[0]["answer_key"]["lines"][0]["cause"] = "site_forbids"
+    results[0]["answer_key"]["lines"][1]["cause"] = "site_forbids"
+    results[1]["answer_key"]["lines"][0]["cause"] = "rules_disagree"
+
+    why = evals.summarise(results, AT)["answer_key"]["why_not_matched"]
+
+    assert [(w["cause"], w["count"]) for w in why] == [("site_forbids", 2), ("rules_disagree", 1)]
+    assert all(w["text"] for w in why)

@@ -55,7 +55,8 @@ def test_results_list_every_run_with_its_instructions_version(conn: Connection) 
     assert (before["quotes_found_word_for_word"], after["quotes_found_word_for_word"]) == (0, 1)
     # Live Video is "Yes" on the page: unverified does not count, verified does.
     assert (before["answer_key_matched"], after["answer_key_matched"]) == (2, 3)
-    assert before["answer_key_total"] == after["answer_key_total"] == 4
+    # 3, not 4: the invented page names only compacts we do not track, so that line is not graded
+    assert before["answer_key_total"] == after["answer_key_total"] == 3
 
 
 def test_instructions_cover_the_weak_points_the_first_review_found() -> None:

@@ -29,6 +29,7 @@ from telecompass import (
     pointers,
     preflight,
     review,
+    reviewer_check,
     rule_store,
     scope,
     show,
@@ -546,6 +547,7 @@ def cmd_evals(args: argparse.Namespace) -> int:
             grade.write_results(grade.build_results(conn, jurisdiction, now))
             graded.append(jurisdiction)
         summary = evals.summarise(evals.state_results(), now)
+        summary["reviewer_check"] = reviewer_check.results(conn)
         comparison = evals.compare_states(conn, now.date(), now)
     paths = [evals.write("summary.json", summary), evals.write("states.json", comparison)]
     copied = evals.copy_for_site()
@@ -560,11 +562,49 @@ def cmd_evals(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_reviewer_check(args: argparse.Namespace) -> int:
+    """Plant mistakes in copies of rules and see whether the second model catches them (D29)."""
+    config.require("OPENAI_API_KEY")
+    with _open_database() as conn:
+        conn.commit()
+        conn.autocommit = True
+        states = [j for j in sorted(fetch.CCHP_STATE_URLS) if batch.run_is_finished(conn, j)]
+        tracer = llm.LangfuseTracer()
+        try:
+            counts = reviewer_check.run_check(
+                conn, llm.OpenAIClient(), tracer, states, per_plant=args.per_plant,
+                cap_usd=Decimal(args.cap),
+            )  # fmt: skip
+        finally:
+            tracer.flush()
+        found = reviewer_check.results(conn)
+    print(f"Second-model check over {len(states)} states: {dict(sorted(counts.items()))}")
+    if found:
+        caught, kept = found["caught"], found["kept"]
+        print(
+            f"  caught {caught['count']} of {caught['total']} planted mistakes; "
+            f"kept {kept['count']} of {kept['total']} unchanged rules; "
+            f"${found['cost_usd']:.4f}"
+        )
+    print("Run `make evals` to put it in the results files.")
+    return 0
+
+
 def cmd_label(args: argparse.Namespace) -> int:
     """Start the local labelling page."""
     import uvicorn
 
     conn = _open_database()
+    if args.jurisdiction == "all":
+        states = [j for j in sorted(fetch.CCHP_STATE_URLS) if batch.run_is_finished(conn, j)]
+        run_ids = [rule_store.latest_run(conn, j)["id"] for j in states]
+        fetched = conn.execute("SELECT max(fetched_at) AS at FROM source_text").fetchone()["at"]
+        app = label_app.create_pooled_app(
+            conn, run_ids, args.labeller, f"{fetched:%Y-%m-%d}" if fetched else "unknown"
+        )
+        print(f"Labelling page for {len(states)} states: http://127.0.0.1:{args.port}/")
+        uvicorn.run(app, host="127.0.0.1", port=args.port, log_level="warning")
+        return 0
     run = rule_store.latest_run(conn, args.jurisdiction)
     if run is None:
         print(f"No extraction run for {args.jurisdiction} yet. Run: extract {args.jurisdiction}")
@@ -708,6 +748,13 @@ def build_parser() -> argparse.ArgumentParser:
         "jurisdiction", type=str.lower, nargs="+", help="One or more states, or 'all'."
     )
     review_cmd.set_defaults(run=cmd_review)
+
+    check_cmd = commands.add_parser(
+        "reviewer-check", help="Plant mistakes and see if the second model catches them."
+    )
+    check_cmd.add_argument("--per-plant", type=int, default=25, help="Copies of each kind.")
+    check_cmd.add_argument("--cap", default="1.00", help="Hard cost cap in US dollars.")
+    check_cmd.set_defaults(run=cmd_reviewer_check)
 
     grade_cmd = commands.add_parser("grade", help="Grade rules and write the results file.")
     grade_cmd.add_argument("jurisdiction", type=str.lower)

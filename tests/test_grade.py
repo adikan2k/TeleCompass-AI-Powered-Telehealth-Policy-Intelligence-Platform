@@ -117,6 +117,41 @@ def test_compacts_are_compared_as_sets() -> None:
     assert extra["outcome"] == grade.WRONG
 
 
+def test_compacts_are_graded_only_on_the_ones_we_can_name() -> None:
+    answers = [answer("PROFESSIONAL REQUIREMENTS", "Licensure Compacts", "ASLP-IC, IMLC, SW, PA")]
+    other = rule(scope.CROSS_STATE_LICENSURE, aspect="compact_membership", compact="other")
+    both = [rule(scope.CROSS_STATE_LICENSURE, aspect="compact_membership", compact=name)
+            for name in ("ASLP", "IMLC")]  # fmt: skip
+
+    line = grade.grade_lines(answers, both + [other])[0]
+
+    assert (line["cchp"], line["outcome"]) == (["ASLP", "IMLC"], grade.AGREE)
+    assert line["untracked"] == ["PA", "SW"]
+    only_untracked = [answer("PROFESSIONAL REQUIREMENTS", "Licensure Compacts", "SW, PA")]
+    assert grade.grade_lines(only_untracked, both) == []
+
+
+def test_each_miss_says_why_from_the_entries_behind_it() -> None:
+    def item(topic: str, outcome: str, rule_type: str = scope.MEDICAID_MODALITY) -> dict:
+        return {"topic": topic, "outcome": outcome, "rule_type": rule_type}
+
+    def cause(outcome: str, items: list[dict], question: str = "Live Video") -> str | None:
+        return grade.failure_cause(question, scope.MEDICAID_MODALITY, outcome, items)
+
+    assert cause(grade.AGREE, [item("Live Video", "rules")]) is None
+    assert cause(grade.WRONG, []) == "rules_disagree"
+    assert cause(grade.MISS, []) == "no_entry"
+    assert cause(grade.MISS, [item("Live Video", "rules")]) == "rules_do_not_answer"
+    assert cause(grade.MISS, [item("Live Video", "silent_model")]) == "law_says_nothing"
+    forbidden = [item("Live Video", "source_not_fetchable")]
+    assert cause(grade.MISS, forbidden) == "site_forbids"
+    dead = forbidden + [item("Live Video", "source_not_fetched")]
+    assert cause(grade.MISS, dead) == "law_not_fetched"
+    phone = [item("Email, Phone & Fax", "source_not_fetchable"), item("Live Video", "rules")]
+    assert cause(grade.MISS, phone, "Audio Only") == "site_forbids"  # only its own topic counts
+    assert set(grade.CAUSES) >= {"rules_disagree", "site_forbids", "law_not_fetched"}
+
+
 def test_results_file_holds_the_grade_the_counts_and_no_labels_yet(
     conn: Connection, tmp_path: Path
 ) -> None:
@@ -169,13 +204,13 @@ def test_results_file_holds_the_grade_the_counts_and_no_labels_yet(
     assert saved["entries"]["by_outcome"] == {"rules": 1, "source_not_fetchable": 1}
     assert saved["entries"]["without_rules"][0]["topic"] == "Live Video"
     lines = {g["question"]: g["outcome"] for g in saved["answer_key"]["lines"]}
+    # The page lists only compacts the extraction cannot name, so that line is not graded.
     assert lines == {
         "Live Video": grade.AGREE,
         "Audio Only": grade.AGREE_NOTHING_FOUND,
         "Consent Requirements": grade.AGREE_NOTHING_FOUND,
-        "Licensure Compacts": grade.MISS,
     }
-    assert (saved["answer_key"]["matched"], saved["answer_key"]["total"]) == (3, 4)
+    assert (saved["answer_key"]["matched"], saved["answer_key"]["total"]) == (3, 3)
     assert saved["labels"]["labelled"] == 0 and saved["labels"]["items"] == []
 
 

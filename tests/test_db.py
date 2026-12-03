@@ -21,7 +21,7 @@ M5_TABLES = {
     "rule_retirement",
     "override_confirmation",
 }
-M6_TABLES = {"model_batch", "batch_request"}
+M6_TABLES = {"model_batch", "batch_request", "reviewer_check"}
 
 
 def test_migrate_creates_every_table(conn: Connection) -> None:

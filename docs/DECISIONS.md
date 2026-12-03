@@ -50,8 +50,8 @@ Open items:
 - Moved home on 2026-12-03 (D28): 28,067 rows copied from the first Neon project, counts
   matched; the pre-M6 local copy is kept as `telecompass_before_m6`. The serving project was
   republished with `publish --fresh --share-links` (5 older share links restored).
-- 17 states are read in full under the $20 cap; 34 are partly read. Minnesota, Ohio and
-  Oregon are one entry short each.
+- 20 states are read in full; 31 are partly read. Aditya raised the cap to $20.25 on
+  2026-12-03 to finish Minnesota, Ohio and Oregon (3 calls, $0.0084). Batch spend: $19.99.
 - The working database lives on one laptop (D28). Keep a dump somewhere else.
 - Extraction stops at the $20 batch cap (Aditya, 2026-11-27): $19.98 spent, about 2,300
   entries unread. M6 covers only states whose every entry was read; a partly read state is

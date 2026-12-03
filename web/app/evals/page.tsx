@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Dot, NextPage, PageIntro } from "@/components/page-intro";
 import { formatDate } from "@/lib/format";
 import { pageMetadata } from "@/lib/meta";
-import { percent, placeName, type Share, summary } from "@/lib/results";
+import { answerText, percent, placeName, type Share, summary } from "@/lib/results";
 
 const description =
   "How well TeleCompass reads the law: answer-key accuracy with intervals, the quote check, how often it says silent, and what failed.";
@@ -324,8 +324,8 @@ export default function Page() {
                     <td className={td}>
                       <span className="text-ink-soft">{line.section.toLowerCase()}:</span> {line.question}
                     </td>
-                    <td className={`${td} max-w-[14rem] font-mono [overflow-wrap:anywhere]`}>{line.cchp}</td>
-                    <td className={`${td} max-w-[14rem] font-mono [overflow-wrap:anywhere]`}>{line.ours}</td>
+                    <td className={`${td} max-w-[14rem] font-mono [overflow-wrap:anywhere]`}>{answerText(line.cchp)}</td>
+                    <td className={`${td} max-w-[14rem] font-mono [overflow-wrap:anywhere]`}>{answerText(line.ours)}</td>
                     <td className={td}>
                       <span className="inline-flex items-center gap-1.5 font-medium">
                         <span

@@ -1,0 +1,1147 @@
+{
+  "jurisdiction": "colorado",
+  "generated_at": "2026-12-03T19:00:10.961294+00:00",
+  "not_legal_advice": "Not legal advice. Sources last fetched 2026-11-27.",
+  "run": {
+    "id": 18,
+    "model": "gpt-6.2-sol",
+    "prompt_version": "v4",
+    "started_at": "2026-11-27T10:20:06.907073+00:00",
+    "cap_usd": 5.0,
+    "parse_run_id": 11
+  },
+  "cost": {
+    "model_calls": 104,
+    "failed_calls": 0,
+    "input_tokens": 772648,
+    "cached_tokens": 92204,
+    "output_tokens": 25511,
+    "cost_usd": 0.590859
+  },
+  "entries": {
+    "in_scope": 169,
+    "by_outcome": {
+      "source_not_fetched": 79,
+      "source_not_fetchable": 12,
+      "silent_no_reference": 2,
+      "no_source_line": 2,
+      "silent_model": 57,
+      "rules": 16,
+      "no_rules": 1
+    },
+    "sources_cut_to_fit": 11,
+    "without_rules": [
+      {
+        "category": "Private Payer",
+        "topic": "Parity",
+        "subtopic": "SERVICE PARITY",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=b3842d0c-8e09-4a08-a7ca-4a13c5a84f88&nodeid=AAKAARAABAACACS&nodepath=%2FROOT%2FAAK%2FAAKAAR%2FAAKAARAAB%2FAAKAARAABAAC%2FAAKAARAABAACACS&level=5&haschildren=&populated=false&title=10-16-123.+Telehealth+-+definitions.&config=014FJAAyNGJkY2Y4Zi1mNjgyLTRkN2YtYmE4OS03NTYzNzYzOTg0OGEKAFBvZENhdGFsb2d592qv2Kywlf8caKqYROP5&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A62NR-H6J3-GXJ9-32GK-00008-00&ecomp=6gf59kk&prid=29bfbfc0-9dec-4064-b3ad-fe8c6e64bd20"
+      },
+      {
+        "category": "Private Payer",
+        "topic": "Parity",
+        "subtopic": "PAYMENT PARITY",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=b3842d0c-8e09-4a08-a7ca-4a13c5a84f88&nodeid=AAKAARAABAACACS&nodepath=%2FROOT%2FAAK%2FAAKAAR%2FAAKAARAAB%2FAAKAARAABAAC%2FAAKAARAABAACACS&level=5&haschildren=&populated=false&title=10-16-123.+Telehealth+-+definitions.&config=014FJAAyNGJkY2Y4Zi1mNjgyLTRkN2YtYmE4OS03NTYzNzYzOTg0OGEKAFBvZENhdGFsb2d592qv2Kywlf8caKqYROP5&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A62NR-H6J3-GXJ9-32GK-00008-00&ecomp=6gf59kk&prid=29bfbfc0-9dec-4064-b3ad-fe8c6e64bd20"
+      },
+      {
+        "category": "Private Payer",
+        "topic": "Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=249aabf3-6774-4721-8cc8-20fb2c945801&nodeid=AAKAARAABAACACS&nodepath=%2FROOT%2FAAK%2FAAKAAR%2FAAKAARAAB%2FAAKAARAABAAC%2FAAKAARAABAACACS&level=5&haschildren=&populated=false&title=10-16-123.+Telehealth+-+definitions.&config=014FJAAyNGJkY2Y4Zi1mNjgyLTRkN2YtYmE4OS03NTYzNzYzOTg0OGEKAFBvZENhdGFsb2d592qv2Kywlf8caKqYROP5&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A62NR-H6J3-GXJ9-32GK-00008-00&ecomp=6gf59kk&prid=29bfbfc0-9dec-4064-b3ad-fe8c6e64bd20"
+      },
+      {
+        "category": "Private Payer",
+        "topic": "Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=682d759d-f2b8-4b3a-88e6-2c6588b489b0&nodeid=AAKAARAABAACAAI&nodepath=%2FROOT%2FAAK%2FAAKAAR%2FAAKAARAAB%2FAAKAARAABAAC%2FAAKAARAABAACAAI&level=5&haschildren=&populated=false&title=10-16-104.+Mandatory+coverage+provisions+-+applicability+-+rules+-+definitions.&config=014FJAAyNGJkY2Y4Zi1mNjgyLTRkN2YtYmE4OS03NTYzNzYzOTg0OGEKAFBvZENhdGFsb2d592qv2Kywlf8caKqYROP5&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A6FYJ-J3K3-RRSS-60D8-00008-00&ecomp=6gf59kk&prid=29bfbfc0-9dec-4064-b3ad-fe8c6e64bd20; forbidden: https://track.govhawk.com/public/bills/1984120"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Consent Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=343743f7-5070-473b-a1c1-aad53a46b0a8&nodeid=ABAAAFAACAAEAAU&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAE%2FABAAAFAACAAEAAU&level=5&haschildren=&populated=false&title=25.5-5-320.+Telemedicine+-+reimbursement+-+disclosure+statement+-+rules+-+definition.&config=014FJAAyNGJkY2Y4Zi1mNjgyLTRkN2YtYmE4OS03NTYzNzYzOTg0OGEKAFBvZENhdGFsb2d592qv2Kywlf8caKqYROP5&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A62NR-H6R3-CH1B-T251-00008-00&ecomp=6gf59kk&prid=a0184820-7867-40d6-8084-d5ff52e8a3c3"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Consent Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/telemedicine-manual"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Consent Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/sites/hcpf/files/Bulletin_0623_B2300495.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=343743f7-5070-473b-a1c1-aad53a46b0a8&nodeid=ABAAAFAACAAEAAU&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAE%2FABAAAFAACAAEAAU&level=5&haschildren=&populated=false&title=25.5-5-320.+Telemedicine+-+reimbursement+-+disclosure+statement+-+rules+-+definition.&config=014FJAAyNGJkY2Y4Zi1mNjgyLTRkN2YtYmE4OS03NTYzNzYzOTg0OGEKAFBvZENhdGFsb2d592qv2Kywlf8caKqYROP5&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A62NR-H6R3-CH1B-T251-00008-00&ecomp=6gf59kk&prid=a0184820-7867-40d6-8084-d5ff52e8a3c3"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/telemedicine-manual"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://www.colorado.gov/pacific/hcpf/sbirt-manual"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/prenatalPlus-ffs#Telemed"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/med-surg-manual"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/hcbs-idd-manual"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/telemedicine-manual"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=343743f7-5070-473b-a1c1-aad53a46b0a8&nodeid=ABAAAFAACAAEAAU&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAE%2FABAAAFAACAAEAAU&level=5&haschildren=&populated=false&title=25.5-5-320.+Telemedicine+-+reimbursement+-+disclosure+statement+-+rules+-+definition.&config=014FJAAyNGJkY2Y4Zi1mNjgyLTRkN2YtYmE4OS03NTYzNzYzOTg0OGEKAFBvZENhdGFsb2d592qv2Kywlf8caKqYROP5&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A62NR-H6R3-CH1B-T251-00008-00&ecomp=6gf59kk&prid=a0184820-7867-40d6-8084-d5ff52e8a3c3"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=996ebaa9-4af5-4eee-89a4-af6597112c50&nodeid=ABAAAFAACAAEAAW&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAE%2FABAAAFAACAAEAAW&level=5&haschildren=&populated=false&title=25.5-5-321.5.+Telehealth+-+interim+therapeutic+restorations+-+reimbursement+-+definitions.&config=014FJAAyNGJkY2Y4Zi1mNjgyLTRkN2YtYmE4OS03NTYzNzYzOTg0OGEKAFBvZENhdGFsb2d592qv2Kywlf8caKqYROP5&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A62JF-1883-GXJ9-31HS-00008-00&ecomp=6gf59kk&prid=656c165d-5c25-4240-b4e0-cf26478abf07"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=343743f7-5070-473b-a1c1-aad53a46b0a8&nodeid=ABAAAFAACAAEAAU&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAE%2FABAAAFAACAAEAAU&level=5&haschildren=&populated=false&title=25.5-5-320.+Telemedicine+-+reimbursement+-+disclosure+statement+-+rules+-+definition.&config=014FJAAyNGJkY2Y4Zi1mNjgyLTRkN2YtYmE4OS03NTYzNzYzOTg0OGEKAFBvZENhdGFsb2d592qv2Kywlf8caKqYROP5&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A62NR-H6R3-CH1B-T251-00008-00&ecomp=6gf59kk&prid=a0184820-7867-40d6-8084-d5ff52e8a3c3"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/telemedicine-manual"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/sites/hcpf/files/Bulletin%200525_B2500253.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://www.colorado.gov/pacific/hcpf/DMEPOS-manual"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://www.colorado.gov/pacific/hcpf/pbt-manual"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/sites/hcpf/files/Bulletin_0523_B2300494.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://www.colorado.gov/pacific/hcpf/sbirt-manual"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/sites/hcpf/files/Bulletin_0819_B1900434.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/sites/hcpf/files/Bulletin_0122_B2200472.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/sites/hcpf/files/Bulletin%201225_B2500532_0.pdf; failed: https://hcpf.colorado.gov/sites/hcpf/files/Bulletin%200126_B2600533-2.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/sites/hcpf/files/Bulletin%200126_B2600533-2.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://www.colorado.gov/pacific/hcpf/fqhc-rhc"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/hcbs-idd-manual"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=3d24fc62-c68b-4fe2-97ee-418761a5d534&nodeid=AAZAAKAABAAFAAC&nodepath=%2FROOT%2FAAZ%2FAAZAAK%2FAAZAAKAAB%2FAAZAAKAABAAF%2FAAZAAKAABAAFAAC&level=5&haschildren=&populated=false&title=25-20.5-502.+Definitions.&config=014FJAAyNGJkY2Y4Zi1mNjgyLTRkN2YtYmE4OS03NTYzNzYzOTg0OGEKAFBvZENhdGFsb2d592qv2Kywlf8caKqYROP5&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A61P5-WW41-DYDC-J305-00008-00&ecomp=6gf59kk&prid=9ed6ec74-60a9-45d8-8fee-3d0dfdfcd134"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/shs-man"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/doula-manual"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/prenatalPlus-ffs#Telemed"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/pharm-serv"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/lactserv-manual"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/telemedicine-manual"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/sites/hcpf/files/Bulletin_0623_B2300495.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=343743f7-5070-473b-a1c1-aad53a46b0a8&nodeid=ABAAAFAACAAEAAU&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAE%2FABAAAFAACAAEAAU&level=5&haschildren=&populated=false&title=25.5-5-320.+Telemedicine+-+reimbursement+-+disclosure+statement+-+rules+-+definition.&config=014FJAAyNGJkY2Y4Zi1mNjgyLTRkN2YtYmE4OS03NTYzNzYzOTg0OGEKAFBvZENhdGFsb2d592qv2Kywlf8caKqYROP5&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A62NR-H6R3-CH1B-T251-00008-00&ecomp=6gf59kk&prid=a0184820-7867-40d6-8084-d5ff52e8a3c3"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/fqhc-rhc"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/sites/hcpf/files/Bulletin%201122_B2200485_0.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/asc-manual; failed: https://hcpf.colorado.gov/immunizations-billing-manual"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=040fddb0-d6fc-4c43-a70d-2eda06ae236e&nodeid=ABAAAFAABAAFABT&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAB%2FABAAAFAABAAF%2FABAAAFAABAAFABT&level=5&haschildren=&populated=false&title=25.5-4-436.+Transportation+by+ambulance+or+other+vehicle+-+treatment+on+scene+of+a+medical+emergency+-+evaluation+by+telemedicine+-+definitions.&config=014FJAAyNGJkY2Y4Zi1mNjgyLTRkN2YtYmE4OS03NTYzNzYzOTg0OGEKAFBvZENhdGFsb2d592qv2Kywlf8caKqYROP5&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A6JYB-CNM3-RT68-H447-00008-00&ecomp=6gf59kk&prid=426f2142-f105-4600-8014-46e87308bd86; forbidden: https://track.govhawk.com/public/bills/2294362"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SITES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/telemedicine-manual"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SITES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.colorado.gov/hcpf/telemedicine"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SITES",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://www.colorado.gov/pacific/hcpf/speech-therapy-manual"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SITES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/sites/hcpf/files/Bulletin%200722_B2200480_0.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SITES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/ptot-manual"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SITES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/fqhc-rhc"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SITES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/doula-manual"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SITES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/pbt-manual"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SITES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/pharm-serv"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "GEOGRAPHIC LIMITS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.colorado.gov/hcpf/telemedicine"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "FACILITY/TRANSMISSION FEE",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/telemedicine-manual"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "FACILITY/TRANSMISSION FEE",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/asc-manual; failed: https://hcpf.colorado.gov/immunizations-billing-manual"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/sites/hcpf/files/Bulletin%200725_B2500525.pdf; failed: https://hcpf.colorado.gov/telemedicine-manual#RemotePtMon"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/sites/hcpf/files/Bulletin%200426_B2600537_0.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/telemedicine-manual#monitor"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=248bc5ea-cd30-4197-9b26-f43a25829476&pdistocdocslideraccess=true&config=014FJAAyNGJkY2Y4Zi1mNjgyLTRkN2YtYmE4OS03NTYzNzYzOTg0OGEKAFBvZENhdGFsb2d592qv2Kywlf8caKqYROP5&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A635X-PS53-CH1B-T387-00008-00&pdcomponentid=234177&pdtocnodeidentifier=ABAAAFAACAAEAAV&ecomp=h2vckkk&prid=343743f7-5070-473b-a1c1-aad53a46b0a8"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://www.colorado.gov/pacific/hcpf/hh-billing_manual"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://www.colorado.gov/pacific/hcpf/home-health-telehealth"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=d390bbb9-9e4e-48cc-9d2c-fc5d95e9bb3a&nodeid=ABAAAFAACAAEABM&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAE%2FABAAAFAACAAEABM&level=5&haschildren=&populated=false&title=25.5-5-337.+Telehealth+remote+monitoring+services+for+outpatient+clinical+services+-+grant+program+-+federal+authorization+-+rules+-+definitions.&config=014FJAAyNGJkY2Y4Zi1mNjgyLTRkN2YtYmE4OS03NTYzNzYzOTg0OGEKAFBvZENhdGFsb2d592qv2Kywlf8caKqYROP5&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A6CCX-NW83-RW54-3287-00008-00&ecomp=6gf59kk&prid=a76f09a3-fe8f-4ad0-9c38-15f4bf18d595"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=bc6f49d8-f65a-42f3-8d45-af1c89fe5420&pdistocdocslideraccess=true&config=014FJAAyNGJkY2Y4Zi1mNjgyLTRkN2YtYmE4OS03NTYzNzYzOTg0OGEKAFBvZENhdGFsb2d592qv2Kywlf8caKqYROP5&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A6CDJ-G5T3-RRVS-G190-00008-00&pdcomponentid=234177&pdtocnodeidentifier=ABAAAFAACAAEABN&ecomp=h2vckkk&prid=d390bbb9-9e4e-48cc-9d2c-fc5d95e9bb3a"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/sites/hcpf/files/Bulletin_0524_B2400508.pdf; failed: https://hcpf.colorado.gov/DMEPOS-manual"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/hcbs-idd-manual"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/sites/hcpf/files/Bulletin%200729_B2600541.pdf; failed: https://hcpf.colorado.gov/sites/hcpf/files/Bulletin%200726_B2600540.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "CONDITIONS",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://www.colorado.gov/pacific/hcpf/home-health-telehealth"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "CONDITIONS",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=d390bbb9-9e4e-48cc-9d2c-fc5d95e9bb3a&nodeid=ABAAAFAACAAEABM&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAE%2FABAAAFAACAAEABM&level=5&haschildren=&populated=false&title=25.5-5-337.+Telehealth+remote+monitoring+services+for+outpatient+clinical+services+-+grant+program+-+federal+authorization+-+rules+-+definitions.&config=014FJAAyNGJkY2Y4Zi1mNjgyLTRkN2YtYmE4OS03NTYzNzYzOTg0OGEKAFBvZENhdGFsb2d592qv2Kywlf8caKqYROP5&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A6CCX-NW83-RW54-3287-00008-00&ecomp=6gf59kk&prid=a76f09a3-fe8f-4ad0-9c38-15f4bf18d595"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "CONDITIONS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/telemedicine-manual#RemotePtMon"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "CONDITIONS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/sites/hcpf/files/Bulletin%200426_B2600537_0.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "CONDITIONS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/DMEPOS-manual"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "PROVIDER LIMITATIONS",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://www.colorado.gov/pacific/hcpf/home-health-telehealth"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "PROVIDER LIMITATIONS",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://www.colorado.gov/pacific/hcpf/hh-billing_manual"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "PROVIDER LIMITATIONS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/DMEPOS-manual"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "PROVIDER LIMITATIONS",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=d390bbb9-9e4e-48cc-9d2c-fc5d95e9bb3a&nodeid=ABAAAFAACAAEABM&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAE%2FABAAAFAACAAEABM&level=5&haschildren=&populated=false&title=25.5-5-337.+Telehealth+remote+monitoring+services+for+outpatient+clinical+services+-+grant+program+-+federal+authorization+-+rules+-+definitions.&config=014FJAAyNGJkY2Y4Zi1mNjgyLTRkN2YtYmE4OS03NTYzNzYzOTg0OGEKAFBvZENhdGFsb2d592qv2Kywlf8caKqYROP5&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A6CCX-NW83-RW54-3287-00008-00&ecomp=6gf59kk&prid=a76f09a3-fe8f-4ad0-9c38-15f4bf18d595; failed: https://hcpf.colorado.gov/telemedicine-manual#RemotePtMon"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "PROVIDER LIMITATIONS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/sites/hcpf/files/Bulletin%200729_B2600541.pdf; failed: https://hcpf.colorado.gov/sites/hcpf/files/Bulletin%200726_B2600540.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "OTHER RESTRICTIONS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/sites/hcpf/files/Bulletin_0524_B2400508.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "OTHER RESTRICTIONS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/sites/hcpf/files/SB24-168%20FAQ_Remote%20Patient%20Monitoring.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "OTHER RESTRICTIONS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/telemedicine-manual#RemotePtMon"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "OTHER RESTRICTIONS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/sites/hcpf/files/SB24-168%20FAQ_Remote%20Patient%20Monitoring.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Store and Forward",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/telemedicine-manual"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Store and Forward",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=343743f7-5070-473b-a1c1-aad53a46b0a8&nodeid=ABAAAFAACAAEAAU&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAE%2FABAAAFAACAAEAAU&level=5&haschildren=&populated=false&title=25.5-5-320.+Telemedicine+-+reimbursement+-+disclosure+statement+-+rules+-+definition.&config=014FJAAyNGJkY2Y4Zi1mNjgyLTRkN2YtYmE4OS03NTYzNzYzOTg0OGEKAFBvZENhdGFsb2d592qv2Kywlf8caKqYROP5&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A62NR-H6R3-CH1B-T251-00008-00&ecomp=6gf59kk&prid=a0184820-7867-40d6-8084-d5ff52e8a3c3"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Store and Forward",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=996ebaa9-4af5-4eee-89a4-af6597112c50&nodeid=ABAAAFAACAAEAAW&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAE%2FABAAAFAACAAEAAW&level=5&haschildren=&populated=false&title=25.5-5-321.5.+Telehealth+-+interim+therapeutic+restorations+-+reimbursement+-+definitions.&config=014FJAAyNGJkY2Y4Zi1mNjgyLTRkN2YtYmE4OS03NTYzNzYzOTg0OGEKAFBvZENhdGFsb2d592qv2Kywlf8caKqYROP5&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A62JF-1883-GXJ9-31HS-00008-00&ecomp=6gf59kk&prid=656c165d-5c25-4240-b4e0-cf26478abf07"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Store and Forward",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/telemedicine-manual#eConsults"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Store and Forward",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/telemedicine-manual#eConsults; failed: https://hcpf.colorado.gov/fqhc-rhc"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Store and Forward",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/sites/hcpf/files/Bulletin%200225_B2500519.pdf; failed: https://hcpf.colorado.gov/sites/hcpf/files/Bulletin%200126_B2600533-2.pdf; failed: https://hcpf.colorado.gov/sites/hcpf/files/Bulletin%201225_B2500532_0.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Store and Forward",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/sites/hcpf/files/Bulletin%200729_B2600541.pdf; failed: https://hcpf.colorado.gov/sites/hcpf/files/Bulletin%200726_B2600540.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Store and Forward",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://hcpf.colorado.gov/sites/hcpf/files/Health%20First%20Colorado%20Provider%20Bulletin%20B2500530.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Store and Forward",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=996ebaa9-4af5-4eee-89a4-af6597112c50&nodeid=ABAAAFAACAAEAAW&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAE%2FABAAAFAACAAEAAW&level=5&haschildren=&populated=false&title=25.5-5-321.5.+Telehealth+-+interim+therapeutic+restorations+-+reimbursement+-+definitions.&config=014FJAAyNGJkY2Y4Zi1mNjgyLTRkN2YtYmE4OS03NTYzNzYzOTg0OGEKAFBvZENhdGFsb2d592qv2Kywlf8caKqYROP5&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A62JF-1883-GXJ9-31HS-00008-00&ecomp=6gf59kk&prid=656c165d-5c25-4240-b4e0-cf26478abf07"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Consent Requirements",
+        "subtopic": null,
+        "outcome": "no_source_line",
+        "note": "The entry has text but no SOURCE line."
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Licensure Compacts",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.emscompact.gov/the-commission/member-states/"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Licensure Compacts",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.asppb.net/mpage/legislative"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Licensure Compacts",
+        "subtopic": null,
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://schoolpsychcompact.org/compact-map/?location=CO"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Licensure Compacts",
+        "subtopic": null,
+        "outcome": "no_source_line",
+        "note": "The entry has text but no SOURCE line."
+      }
+    ]
+  },
+  "rules": {
+    "total": 89,
+    "silent": 59,
+    "by_status": {
+      "draft": 88,
+      "unverified": 1
+    },
+    "by_rule_type": {
+      "medicaid_modality": 39,
+      "private_payer_parity": 7,
+      "consent": 10,
+      "cross_state_licensure": 18,
+      "online_prescribing": 15
+    },
+    "quote_check": {
+      "checked": 30,
+      "passed": 29,
+      "pass_rate": 0.9667
+    }
+  },
+  "answer_key": {
+    "lines": [
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Live Video",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: an allow rule for live_video. no: a deny rule for it."
+      },
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Store-and-Forward",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: an allow rule for store_and_forward. no: a deny rule for it."
+      },
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Remote Patient Monitoring",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: an allow rule for remote_patient_monitoring. no: a deny rule for it."
+      },
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Audio Only",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: an allow rule for audio_only. no: a deny rule for it."
+      },
+      {
+        "section": "PRIVATE PAYER LAW",
+        "question": "Law Exists",
+        "rule_type": "private_payer_parity",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: any private payer rule that passed the quote check."
+      },
+      {
+        "section": "PRIVATE PAYER LAW",
+        "question": "Payment Parity",
+        "rule_type": "private_payer_parity",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: a rule that requires payment parity. no: a rule that rules it out."
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Limited Licensure Exceptions",
+        "rule_type": "cross_state_licensure",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: an allow rule with aspect licensure_exception."
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Telehealth Specific License/Registration Process",
+        "rule_type": "cross_state_licensure",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: an allow or require rule with aspect telehealth_registration."
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Consent Requirements",
+        "rule_type": "consent",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: a rule that requires consent."
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Licensure Compacts",
+        "rule_type": "cross_state_licensure",
+        "cchp": [
+          "ASLP-IC",
+          "CC",
+          "DDH",
+          "EMS",
+          "IMLC",
+          "NLC",
+          "OT",
+          "PA",
+          "PSYPACT",
+          "PT",
+          "SPC",
+          "SW"
+        ],
+        "ours": [
+          "CC",
+          "PT",
+          "other"
+        ],
+        "outcome": "wrong",
+        "how": "agree: our verified compact_membership rules name exactly CCHP's compacts."
+      }
+    ],
+    "counts": {
+      "agree": 2,
+      "agree_nothing_found": 0,
+      "miss": 7,
+      "wrong": 1
+    },
+    "matched": 2,
+    "total": 10,
+    "caveat": "One state and at most ten lines: too few for an interval. 'agree_nothing_found' means CCHP says No and we found no rule, which is agreement by absence. Online prescribing has no answer-key line; see the automated review and the labels."
+  },
+  "labels": {
+    "sample_size": 0,
+    "labelled": 0,
+    "right": 0,
+    "wrong": 0,
+    "cannot_tell": 0,
+    "labellers": [],
+    "items": [],
+    "note": "Labels are written only by a person using the labelling page."
+  },
+  "automated_review": {
+    "kind": "automated",
+    "models": [
+      "gpt-6-luna"
+    ],
+    "distinct_rules": 30,
+    "reviewed": 30,
+    "right": 23,
+    "wrong": 5,
+    "cannot_tell": 2,
+    "by_rule_type": {
+      "private_payer_parity": {
+        "right": 2,
+        "wrong": 1,
+        "cannot_tell": 2
+      },
+      "consent": {
+        "right": 7,
+        "wrong": 0,
+        "cannot_tell": 0
+      },
+      "medicaid_modality": {
+        "right": 3,
+        "wrong": 1,
+        "cannot_tell": 0
+      },
+      "cross_state_licensure": {
+        "right": 6,
+        "wrong": 1,
+        "cannot_tell": 0
+      },
+      "online_prescribing": {
+        "right": 5,
+        "wrong": 2,
+        "cannot_tell": 0
+      }
+    },
+    "items": [
+      {
+        "rule_id": 2547,
+        "rule_type": "private_payer_parity",
+        "verdict": "cannot_tell",
+        "quote_in_source": false,
+        "rule_matches_source": false,
+        "reason": "The relevant network access plan requirements are omitted, so the quote and the rule’s scope and effect cannot be verified from the source shown."
+      },
+      {
+        "rule_id": 2548,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately states the requirement and the plans and networks it applies to."
+      },
+      {
+        "rule_id": 2549,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the carrier’s required telehealth description for each network offered for the listed non-medical plans."
+      },
+      {
+        "rule_id": 2550,
+        "rule_type": "private_payer_parity",
+        "verdict": "cannot_tell",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quoted telehealth example appears verbatim and the source supports it as a possible action when addressing access differences, but the truncated applicability text does not establish whether limited benefit plans are excluded as the rule claims."
+      },
+      {
+        "rule_id": 2551,
+        "rule_type": "private_payer_parity",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but it requires describing policies and strategies for enrollee access to OTPs and does not state a requirement to ensure sufficient capacity for medication-assisted treatment."
+      },
+      {
+        "rule_id": 2553,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately states that covered telemedicine services may be provided only after the member’s verbal or written consent is documented."
+      },
+      {
+        "rule_id": 2554,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states that providers must ensure the Member’s use of HCBS Telehealth is their choice."
+      },
+      {
+        "rule_id": 2555,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and it requires the HCBS waiver provider to maintain a consent form for HCBS Telehealth in the Member’s record."
+      },
+      {
+        "rule_id": 2556,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states that the CMA must record the Member’s choice of HCBS Telehealth in the Department-prescribed IT system through the Support Planning process."
+      },
+      {
+        "rule_id": 2557,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and the rule accurately states the consent requirements and who must retain copies."
+      },
+      {
+        "rule_id": 2558,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source requires written parental consent before IFSP services are provided, defines consent as informed written agreement, and defines telehealth as a method of delivering early intervention services."
+      },
+      {
+        "rule_id": 2562,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source permits telemedicine under Section 8.095 while requiring the stated home health eligibility and service conditions."
+      },
+      {
+        "rule_id": 2563,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately combines the telemedicine provision with the source’s provider, client, coverage, and reimbursement conditions."
+      },
+      {
+        "rule_id": 2585,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and subsection (2.1) allows supervision of home care agency services through telemedicine or telehealth for reimbursement under the medical assistance program."
+      },
+      {
+        "rule_id": 2592,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": false,
+        "rule_matches_source": true,
+        "reason": "The rule accurately summarizes the listed coverage conditions, but the quote includes a code heading at the page break that does not appear in that position in the source."
+      },
+      {
+        "rule_id": 2599,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the informed-consent requirement and accompanying compliance requirements for treatment provided through telemedicine."
+      },
+      {
+        "rule_id": 2603,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and the rule accurately combines the licensing, certification, standards-of-care, and Colorado-location requirements for telemedicine prescribing to a patient whose originating site is in Colorado."
+      },
+      {
+        "rule_id": 2604,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the Colorado-location and Colorado-originating-site requirements for telemedicine services."
+      },
+      {
+        "rule_id": 2606,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and it requires physicians entering into collaborating agreements to be physically present in Colorado and excludes practice based primarily on telecommunication or telehealth technologies."
+      },
+      {
+        "rule_id": 2607,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word in the source, and the rule accurately states the physician’s availability, telehealth, and covering-physician requirements."
+      },
+      {
+        "rule_id": 2610,
+        "rule_type": "cross_state_licensure",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears in the source, but the source limits its current statements to who can apply and does not say who can receive a practice privilege."
+      },
+      {
+        "rule_id": 2615,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, which lists Colorado as a member state and says member states are actively issuing and accepting compact privileges."
+      },
+      {
+        "rule_id": 2616,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, which lists Colorado as a member and supports the stated privilege and state-law requirements."
+      },
+      {
+        "rule_id": 2621,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule captures the requirement to make every reasonable effort to ensure any order was issued for a legitimate medical purpose by an authorized practitioner, regardless of transmission method."
+      },
+      {
+        "rule_id": 2622,
+        "rule_type": "online_prescribing",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule omits that the source also permits a pharmacist to prescribe an opiate antagonist in good faith under the stated conditions."
+      },
+      {
+        "rule_id": 2623,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word in the source, and the rule preserves its permission, conditions, and scope."
+      },
+      {
+        "rule_id": 2624,
+        "rule_type": "online_prescribing",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule omits the additional requirement that a Colorado-licensed prescribing psychologist be in Colorado when providing telemedicine services."
+      },
+      {
+        "rule_id": 2625,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and it requires Colorado-licensed prescribing psychologists to be in Colorado when providing services and to serve only clients whose originating site is in Colorado."
+      },
+      {
+        "rule_id": 2626,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and it limits Colorado-licensed prescribing psychologists to telemedicine clients whose originating site is in Colorado."
+      },
+      {
+        "rule_id": 2627,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the telemedicine subsection, and the rule accurately describes its requirement for prescribing psychologists to follow federal and state laws regarding controlled substances and other medications."
+      }
+    ],
+    "note": "A second model, different from the one that wrote the rules, checked each distinct rule against the stored law. This is an automated check, not a human review."
+  },
+  "human_approval": {
+    "distinct_rules": 30,
+    "approved": 0,
+    "approved_in_one_step": 0,
+    "rejected": 0,
+    "not_reviewed": 30,
+    "reviewers": [],
+    "note": "Approvals are written only by a person using the rule review page."
+  },
+  "runs": [
+    {
+      "run_id": 18,
+      "started_at": "2026-11-27T10:20:06.907073+00:00",
+      "model": "gpt-6.2-sol",
+      "prompt_version": "v4",
+      "rules": 89,
+      "distinct_quoted_rules": 30,
+      "quotes_checked": 30,
+      "quotes_found_word_for_word": 29,
+      "answer_key_matched": 2,
+      "answer_key_wrong": 1,
+      "answer_key_total": 10,
+      "review_reviewed": 30,
+      "review_right": 23,
+      "review_wrong": 5,
+      "review_cannot_tell": 2,
+      "cost_usd": 0.590859
+    }
+  ]
+}

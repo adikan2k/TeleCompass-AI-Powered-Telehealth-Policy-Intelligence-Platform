@@ -41,8 +41,8 @@ export type Summary = {
       jurisdiction: string;
       section: string;
       question: string;
-      cchp: string;
-      ours: string;
+      cchp: KeyAnswer;
+      ours: KeyAnswer;
       outcome: string;
     }[];
     per_state: {
@@ -83,7 +83,21 @@ export const comparison = statesFile as unknown as Comparison;
 
 /** "80%" from 0.8; a dash when there is nothing to report. */
 export function percent(value: number | null, digits = 0): string {
-  return value === null ? "–" : `${(value * 100).toFixed(digits)}%`;
+  if (value === null) return "–";
+  // Never round a share that is not exact to 0% or 100%: 2885 of 2889 reads 99.9%, not 100%.
+  let shown = digits;
+  const rounded = () => Number((value * 100).toFixed(shown));
+  while (shown < 2 && value > 0 && value < 1 && (rounded() === 0 || rounded() === 100)) shown += 1;
+  return `${(value * 100).toFixed(shown)}%`;
+}
+
+/** An answer-key value: yes, no, silent, or a list of compacts. */
+export type KeyAnswer = string | string[];
+
+/** An answer as words: a list of compacts is joined with commas; an empty list says "none". */
+export function answerText(value: KeyAnswer): string {
+  if (!Array.isArray(value)) return value;
+  return value.length ? value.join(", ") : "none";
 }
 
 /** A jurisdiction key as a name: "new-york" becomes "New York". */

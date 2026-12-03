@@ -1,185 +1,204 @@
 {
-  "generated_at": "2026-11-27T08:46:37+00:00",
+  "generated_at": "2026-12-03T19:00:10+00:00",
   "not_legal_advice": "Not legal advice.",
-  "states": 1,
+  "states": 20,
   "state_list": [
-    "florida"
+    "alabama",
+    "alaska",
+    "arizona",
+    "arkansas",
+    "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "district-of-columbia",
+    "florida",
+    "georgia",
+    "hawaii",
+    "idaho",
+    "illinois",
+    "indiana",
+    "iowa",
+    "kansas",
+    "minnesota",
+    "ohio",
+    "oregon"
   ],
   "answer_key": {
     "all": {
       "matched": {
-        "count": 8,
-        "total": 10,
-        "share": 0.8,
-        "low": 0.4902,
-        "high": 0.9433
+        "count": 135,
+        "total": 186,
+        "share": 0.7258,
+        "low": 0.6576,
+        "high": 0.7849
       },
       "wrong": {
-        "count": 0,
-        "total": 10,
-        "share": 0.0,
-        "low": 0.0,
-        "high": 0.2775
+        "count": 15,
+        "total": 186,
+        "share": 0.0806,
+        "low": 0.0495,
+        "high": 0.1288
       },
       "silent": {
-        "count": 3,
-        "total": 10,
-        "share": 0.3,
-        "low": 0.1078,
-        "high": 0.6032
+        "count": 48,
+        "total": 186,
+        "share": 0.2581,
+        "low": 0.2005,
+        "high": 0.3254
       },
       "outcomes": {
-        "agree": 6,
-        "agree_nothing_found": 2,
-        "miss": 2,
-        "wrong": 0
+        "agree": 113,
+        "agree_nothing_found": 22,
+        "miss": 36,
+        "wrong": 15
       }
     },
     "by_rule_type": {
       "consent": {
         "label": "Consent",
         "matched": {
-          "count": 1,
-          "total": 1,
-          "share": 1.0,
-          "low": 0.2065,
-          "high": 1.0
+          "count": 19,
+          "total": 20,
+          "share": 0.95,
+          "low": 0.7639,
+          "high": 0.9911
         },
         "wrong": {
           "count": 0,
-          "total": 1,
+          "total": 20,
           "share": 0.0,
           "low": 0.0,
-          "high": 0.7935
+          "high": 0.1611
         },
         "silent": {
-          "count": 1,
-          "total": 1,
-          "share": 1.0,
-          "low": 0.2065,
-          "high": 1.0
+          "count": 4,
+          "total": 20,
+          "share": 0.2,
+          "low": 0.0807,
+          "high": 0.416
         },
         "outcomes": {
-          "agree": 0,
-          "agree_nothing_found": 1,
-          "miss": 0,
+          "agree": 16,
+          "agree_nothing_found": 3,
+          "miss": 1,
           "wrong": 0
         }
       },
       "cross_state_licensure": {
         "label": "Cross-state licensure and registration",
         "matched": {
-          "count": 2,
-          "total": 3,
-          "share": 0.6667,
-          "low": 0.2077,
-          "high": 0.9385
+          "count": 19,
+          "total": 47,
+          "share": 0.4043,
+          "low": 0.2764,
+          "high": 0.5466
         },
         "wrong": {
-          "count": 0,
-          "total": 3,
-          "share": 0.0,
-          "low": 0.0,
-          "high": 0.5615
+          "count": 12,
+          "total": 47,
+          "share": 0.2553,
+          "low": 0.1525,
+          "high": 0.3951
         },
         "silent": {
-          "count": 0,
-          "total": 3,
-          "share": 0.0,
-          "low": 0.0,
-          "high": 0.5615
+          "count": 11,
+          "total": 47,
+          "share": 0.234,
+          "low": 0.136,
+          "high": 0.3722
         },
         "outcomes": {
-          "agree": 2,
-          "agree_nothing_found": 0,
-          "miss": 1,
-          "wrong": 0
+          "agree": 14,
+          "agree_nothing_found": 5,
+          "miss": 16,
+          "wrong": 12
         }
       },
       "medicaid_modality": {
         "label": "Medicaid coverage by modality",
         "matched": {
-          "count": 3,
-          "total": 4,
-          "share": 0.75,
-          "low": 0.3006,
-          "high": 0.9544
+          "count": 64,
+          "total": 79,
+          "share": 0.8101,
+          "low": 0.7101,
+          "high": 0.8814
         },
         "wrong": {
-          "count": 0,
-          "total": 4,
-          "share": 0.0,
-          "low": 0.0,
-          "high": 0.4899
+          "count": 2,
+          "total": 79,
+          "share": 0.0253,
+          "low": 0.007,
+          "high": 0.0877
         },
         "silent": {
-          "count": 1,
-          "total": 4,
-          "share": 0.25,
-          "low": 0.0456,
-          "high": 0.6994
+          "count": 18,
+          "total": 79,
+          "share": 0.2278,
+          "low": 0.1493,
+          "high": 0.3317
         },
         "outcomes": {
-          "agree": 3,
-          "agree_nothing_found": 0,
-          "miss": 1,
-          "wrong": 0
+          "agree": 59,
+          "agree_nothing_found": 5,
+          "miss": 13,
+          "wrong": 2
         }
       },
       "private_payer_parity": {
         "label": "Private payer parity",
         "matched": {
-          "count": 2,
-          "total": 2,
-          "share": 1.0,
-          "low": 0.3424,
-          "high": 1.0
+          "count": 33,
+          "total": 40,
+          "share": 0.825,
+          "low": 0.6805,
+          "high": 0.9125
         },
         "wrong": {
-          "count": 0,
-          "total": 2,
-          "share": 0.0,
-          "low": 0.0,
-          "high": 0.6576
+          "count": 1,
+          "total": 40,
+          "share": 0.025,
+          "low": 0.0044,
+          "high": 0.1288
         },
         "silent": {
-          "count": 1,
-          "total": 2,
-          "share": 0.5,
-          "low": 0.0945,
-          "high": 0.9055
+          "count": 15,
+          "total": 40,
+          "share": 0.375,
+          "low": 0.2422,
+          "high": 0.5297
         },
         "outcomes": {
-          "agree": 1,
-          "agree_nothing_found": 1,
-          "miss": 0,
-          "wrong": 0
+          "agree": 24,
+          "agree_nothing_found": 9,
+          "miss": 6,
+          "wrong": 1
         }
       }
     },
     "what_it_is": "CCHP's own yes or no answers for each state ('At a Glance'), set against what TeleCompass derives from the law it read. 'Matched' counts agreement, including both sides finding nothing; 'silent' counts lines where TeleCompass holds no rule."
   },
   "quote_check": {
-    "count": 62,
-    "total": 62,
-    "share": 1.0,
-    "low": 0.9417,
-    "high": 1.0
+    "count": 2885,
+    "total": 2889,
+    "share": 0.9986,
+    "low": 0.9964,
+    "high": 0.9995
   },
   "automated_review": {
     "right": {
-      "count": 30,
-      "total": 39,
-      "share": 0.7692,
-      "low": 0.6166,
-      "high": 0.8735
+      "count": 1627,
+      "total": 2319,
+      "share": 0.7016,
+      "low": 0.6827,
+      "high": 0.7199
     },
     "wrong": {
-      "count": 9,
-      "total": 39,
-      "share": 0.2308,
-      "low": 0.1265,
-      "high": 0.3834
+      "count": 619,
+      "total": 2319,
+      "share": 0.2669,
+      "low": 0.2493,
+      "high": 0.2853
     },
     "note": "A second model's check of each rule against the law. Not a human review."
   },
@@ -190,20 +209,384 @@
     "note": "Written only by a person on the labelling page. None is made up."
   },
   "entries": {
-    "in_scope": 47,
+    "in_scope": 2022,
     "by_outcome": {
-      "rules": 18,
-      "source_not_fetchable": 11,
-      "silent_no_reference": 9,
-      "silent_model": 4,
-      "source_not_fetched": 2,
-      "no_rules": 2,
-      "no_source_line": 1
+      "rules": 979,
+      "silent_model": 577,
+      "source_not_fetched": 218,
+      "silent_no_reference": 100,
+      "source_not_fetchable": 99,
+      "no_source_line": 25,
+      "no_rules": 15,
+      "model_failed": 9
     }
   },
-  "cost_usd": 0.5308,
+  "cost_usd": 20.6121,
   "failures": {
     "answer_key": [
+      {
+        "jurisdiction": "alabama",
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Licensure Compacts",
+        "cchp": [
+          "ASLP-IC",
+          "AT",
+          "CC",
+          "DLC",
+          "EMS",
+          "IMLC",
+          "NLC",
+          "OT",
+          "PA",
+          "PSYPACT",
+          "PT",
+          "RCIC",
+          "SPC",
+          "SW"
+        ],
+        "ours": [],
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "alaska",
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Live Video",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "alaska",
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Store-and-Forward",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "alaska",
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Audio Only",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "alaska",
+        "section": "PRIVATE PAYER LAW",
+        "question": "Law Exists",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "alaska",
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Limited Licensure Exceptions",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "alaska",
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Consent Requirements",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "alaska",
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Licensure Compacts",
+        "cchp": [
+          "ASLP",
+          "IMLC",
+          "PA",
+          "PSYPACT",
+          "PT",
+          "SW"
+        ],
+        "ours": [
+          "IMLC",
+          "PT",
+          "other"
+        ],
+        "outcome": "wrong"
+      },
+      {
+        "jurisdiction": "arizona",
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Licensure Compacts",
+        "cchp": [
+          "ASLP-IC",
+          "CC",
+          "IMLC",
+          "NLC",
+          "OT",
+          "PSYPACT",
+          "PT",
+          "SW"
+        ],
+        "ours": [
+          "CC",
+          "PT"
+        ],
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "arkansas",
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Live Video",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "arkansas",
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Store-and-Forward",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "arkansas",
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Remote Patient Monitoring",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "arkansas",
+        "section": "PRIVATE PAYER LAW",
+        "question": "Payment Parity",
+        "cchp": "no",
+        "ours": "yes",
+        "outcome": "wrong"
+      },
+      {
+        "jurisdiction": "arkansas",
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Licensure Compacts",
+        "cchp": [
+          "ASLP-IC",
+          "CC",
+          "DC",
+          "DDH",
+          "EMS",
+          "IMLC",
+          "IMpact",
+          "NLC",
+          "OT",
+          "PA",
+          "PSYPACT",
+          "PT",
+          "SW"
+        ],
+        "ours": [
+          "CC",
+          "EMS",
+          "IMLC",
+          "PT",
+          "other"
+        ],
+        "outcome": "wrong"
+      },
+      {
+        "jurisdiction": "california",
+        "section": "PRIVATE PAYER LAW",
+        "question": "Law Exists",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "california",
+        "section": "PRIVATE PAYER LAW",
+        "question": "Payment Parity",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "california",
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Licensure Compacts",
+        "cchp": [
+          "No"
+        ],
+        "ours": [],
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "colorado",
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Live Video",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "colorado",
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Store-and-Forward",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "colorado",
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Remote Patient Monitoring",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "colorado",
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Audio Only",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "colorado",
+        "section": "PRIVATE PAYER LAW",
+        "question": "Payment Parity",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "colorado",
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Limited Licensure Exceptions",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "colorado",
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Telehealth Specific License/Registration Process",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "colorado",
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Licensure Compacts",
+        "cchp": [
+          "ASLP-IC",
+          "CC",
+          "DDH",
+          "EMS",
+          "IMLC",
+          "NLC",
+          "OT",
+          "PA",
+          "PSYPACT",
+          "PT",
+          "SPC",
+          "SW"
+        ],
+        "ours": [
+          "CC",
+          "PT",
+          "other"
+        ],
+        "outcome": "wrong"
+      },
+      {
+        "jurisdiction": "connecticut",
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Telehealth Specific License/Registration Process",
+        "cchp": "no",
+        "ours": "yes",
+        "outcome": "wrong"
+      },
+      {
+        "jurisdiction": "connecticut",
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Licensure Compacts",
+        "cchp": [
+          "CC",
+          "IMLC",
+          "NLC",
+          "PA",
+          "PSYPACT",
+          "PT",
+          "SW"
+        ],
+        "ours": [
+          "CC",
+          "IMLC",
+          "PSYPACT",
+          "PT",
+          "other"
+        ],
+        "outcome": "wrong"
+      },
+      {
+        "jurisdiction": "delaware",
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Licensure Compacts",
+        "cchp": [
+          "APRN",
+          "ASLP-IC",
+          "CC",
+          "EMS",
+          "IMLC",
+          "NLC",
+          "OTC",
+          "PA",
+          "PSYPACT",
+          "PT",
+          "SW"
+        ],
+        "ours": [
+          "CC",
+          "PT",
+          "other"
+        ],
+        "outcome": "wrong"
+      },
+      {
+        "jurisdiction": "district-of-columbia",
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Store-and-Forward",
+        "cchp": "yes",
+        "ours": "no",
+        "outcome": "wrong"
+      },
+      {
+        "jurisdiction": "district-of-columbia",
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Limited Licensure Exceptions",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "district-of-columbia",
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Licensure Compacts",
+        "cchp": [
+          "CC",
+          "IMLC",
+          "PSYPACT",
+          "PT"
+        ],
+        "ours": [
+          "CC",
+          "IMLC"
+        ],
+        "outcome": "miss"
+      },
       {
         "jurisdiction": "florida",
         "section": "MEDICAID REIMBURSEMENT",
@@ -228,15 +611,399 @@
           "CC"
         ],
         "outcome": "miss"
+      },
+      {
+        "jurisdiction": "georgia",
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Telehealth Specific License/Registration Process",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "georgia",
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Licensure Compacts",
+        "cchp": [
+          "ASLP-IC",
+          "CC",
+          "DLC",
+          "EMS",
+          "IMLC",
+          "NLC",
+          "OT",
+          "PSYPACT",
+          "PT",
+          "SPC",
+          "SW"
+        ],
+        "ours": [
+          "CC",
+          "EMS",
+          "PT",
+          "other"
+        ],
+        "outcome": "wrong"
+      },
+      {
+        "jurisdiction": "hawaii",
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Audio Only",
+        "cchp": "yes",
+        "ours": "no",
+        "outcome": "wrong"
+      },
+      {
+        "jurisdiction": "hawaii",
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Licensure Compacts",
+        "cchp": [
+          "IMLC"
+        ],
+        "ours": [],
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "idaho",
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Licensure Compacts",
+        "cchp": [
+          "ASLP-IC",
+          "EMS",
+          "IMLC",
+          "NLC",
+          "PSYPACT"
+        ],
+        "ours": [
+          "IMLC"
+        ],
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "illinois",
+        "section": "PRIVATE PAYER LAW",
+        "question": "Payment Parity",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "illinois",
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Limited Licensure Exceptions",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "illinois",
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Licensure Compacts",
+        "cchp": [
+          "IMLC",
+          "PSYPACT"
+        ],
+        "ours": [],
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "indiana",
+        "section": "PRIVATE PAYER LAW",
+        "question": "Law Exists",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "indiana",
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Telehealth Specific License/Registration Process",
+        "cchp": "no",
+        "ours": "yes",
+        "outcome": "wrong"
+      },
+      {
+        "jurisdiction": "indiana",
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Licensure Compacts",
+        "cchp": [
+          "ASLP-IC",
+          "CC",
+          "EMS",
+          "IMLC",
+          "NLC",
+          "OT",
+          "PSYPACT",
+          "PT"
+        ],
+        "ours": [
+          "CC",
+          "PT"
+        ],
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "iowa",
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Store-and-Forward",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "iowa",
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Remote Patient Monitoring",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss"
+      },
+      {
+        "jurisdiction": "iowa",
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Licensure Compacts",
+        "cchp": [
+          "ASLP-IC",
+          "AT",
+          "CC",
+          "DDH",
+          "DTC",
+          "EMS",
+          "IMLC",
+          "NLC",
+          "OT",
+          "PA",
+          "PT",
+          "RCIC",
+          "SW"
+        ],
+        "ours": [
+          "CC",
+          "PT",
+          "other"
+        ],
+        "outcome": "wrong"
+      },
+      {
+        "jurisdiction": "kansas",
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Limited Licensure Exceptions",
+        "cchp": "no",
+        "ours": "yes",
+        "outcome": "wrong"
+      },
+      {
+        "jurisdiction": "kansas",
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Licensure Compacts",
+        "cchp": [
+          "ASLP-IC",
+          "AT",
+          "CC",
+          "DDH",
+          "DTC",
+          "EMS",
+          "IMLC",
+          "NLC",
+          "OT",
+          "PA",
+          "PSYPACT",
+          "PT",
+          "RCIC",
+          "SPC",
+          "SW"
+        ],
+        "ours": [
+          "CC",
+          "PT",
+          "other"
+        ],
+        "outcome": "wrong"
+      },
+      {
+        "jurisdiction": "minnesota",
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Licensure Compacts",
+        "cchp": [
+          "ASLP-IC",
+          "CC",
+          "DDH",
+          "IMLC",
+          "OT",
+          "PA",
+          "PSYPACT",
+          "SW"
+        ],
+        "ours": [
+          "ASLP",
+          "CC",
+          "OT",
+          "other"
+        ],
+        "outcome": "wrong"
+      },
+      {
+        "jurisdiction": "ohio",
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Licensure Compacts",
+        "cchp": [
+          "ASLP-IC",
+          "CC",
+          "DTC",
+          "Dental Compact",
+          "IMLC",
+          "IMPact",
+          "NLC",
+          "OT",
+          "PA",
+          "PSYPACT",
+          "PT",
+          "SW"
+        ],
+        "ours": [],
+        "outcome": "miss"
       }
     ],
     "per_state": [
+      {
+        "jurisdiction": "alabama",
+        "matched": 8,
+        "total": 9,
+        "wrong": 0,
+        "entries_without_rules": 9
+      },
+      {
+        "jurisdiction": "alaska",
+        "matched": 2,
+        "total": 9,
+        "wrong": 1,
+        "entries_without_rules": 35
+      },
+      {
+        "jurisdiction": "arizona",
+        "matched": 8,
+        "total": 9,
+        "wrong": 0,
+        "entries_without_rules": 4
+      },
+      {
+        "jurisdiction": "arkansas",
+        "matched": 4,
+        "total": 9,
+        "wrong": 2,
+        "entries_without_rules": 22
+      },
+      {
+        "jurisdiction": "california",
+        "matched": 7,
+        "total": 10,
+        "wrong": 0,
+        "entries_without_rules": 47
+      },
+      {
+        "jurisdiction": "colorado",
+        "matched": 2,
+        "total": 10,
+        "wrong": 1,
+        "entries_without_rules": 93
+      },
+      {
+        "jurisdiction": "connecticut",
+        "matched": 8,
+        "total": 10,
+        "wrong": 2,
+        "entries_without_rules": 10
+      },
+      {
+        "jurisdiction": "delaware",
+        "matched": 9,
+        "total": 10,
+        "wrong": 1,
+        "entries_without_rules": 5
+      },
+      {
+        "jurisdiction": "district-of-columbia",
+        "matched": 7,
+        "total": 10,
+        "wrong": 1,
+        "entries_without_rules": 4
+      },
       {
         "jurisdiction": "florida",
         "matched": 8,
         "total": 10,
         "wrong": 0,
-        "entries_without_rules": 14
+        "entries_without_rules": 13
+      },
+      {
+        "jurisdiction": "georgia",
+        "matched": 7,
+        "total": 9,
+        "wrong": 1,
+        "entries_without_rules": 20
+      },
+      {
+        "jurisdiction": "hawaii",
+        "matched": 7,
+        "total": 9,
+        "wrong": 1,
+        "entries_without_rules": 15
+      },
+      {
+        "jurisdiction": "idaho",
+        "matched": 7,
+        "total": 8,
+        "wrong": 0,
+        "entries_without_rules": 3
+      },
+      {
+        "jurisdiction": "illinois",
+        "matched": 7,
+        "total": 10,
+        "wrong": 0,
+        "entries_without_rules": 30
+      },
+      {
+        "jurisdiction": "indiana",
+        "matched": 7,
+        "total": 10,
+        "wrong": 1,
+        "entries_without_rules": 2
+      },
+      {
+        "jurisdiction": "iowa",
+        "matched": 5,
+        "total": 8,
+        "wrong": 1,
+        "entries_without_rules": 9
+      },
+      {
+        "jurisdiction": "kansas",
+        "matched": 7,
+        "total": 9,
+        "wrong": 2,
+        "entries_without_rules": 6
+      },
+      {
+        "jurisdiction": "minnesota",
+        "matched": 8,
+        "total": 9,
+        "wrong": 1,
+        "entries_without_rules": 7
+      },
+      {
+        "jurisdiction": "ohio",
+        "matched": 8,
+        "total": 9,
+        "wrong": 0,
+        "entries_without_rules": 15
+      },
+      {
+        "jurisdiction": "oregon",
+        "matched": 9,
+        "total": 9,
+        "wrong": 0,
+        "entries_without_rules": 2
       }
     ]
   }

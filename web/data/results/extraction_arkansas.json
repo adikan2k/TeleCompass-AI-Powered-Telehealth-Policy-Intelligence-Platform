@@ -1,0 +1,778 @@
+{
+  "jurisdiction": "arkansas",
+  "generated_at": "2026-12-03T19:00:10.961294+00:00",
+  "not_legal_advice": "Not legal advice. Sources last fetched 2026-11-27.",
+  "run": {
+    "id": 17,
+    "model": "gpt-6.2-sol",
+    "prompt_version": "v4",
+    "started_at": "2026-11-27T10:19:59.130346+00:00",
+    "cap_usd": 5.0,
+    "parse_run_id": 10
+  },
+  "cost": {
+    "model_calls": 136,
+    "failed_calls": 0,
+    "input_tokens": 842991,
+    "cached_tokens": 110894,
+    "output_tokens": 39003,
+    "cost_usd": 0.656026
+  },
+  "entries": {
+    "in_scope": 116,
+    "by_outcome": {
+      "source_not_fetched": 20,
+      "silent_no_reference": 5,
+      "source_not_fetchable": 1,
+      "no_source_line": 1,
+      "silent_model": 73,
+      "rules": 16
+    },
+    "sources_cut_to_fit": 5,
+    "without_rules": [
+      {
+        "category": "Private Payer",
+        "topic": "Parity",
+        "subtopic": "PAYMENT PARITY",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=0fa1502c-31a2-4fbc-98d2-bb5611c1eb19&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A5NRX-VNT0-R03K-C2CT-00008-00&pdcontentcomponentid=234170&pdteaserkey=sr0&pditab=allpods&ecomp=_ss_kkk&earg=sr0&prid=623685aa-b9f0-4062-8964-40b4d609dc77"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/container?config=00JAA3ZTU0NTIzYy0zZDEyLTRhYmQtYmRmMS1iMWIxNDgxYWMxZTQKAFBvZENhdGFsb2cubRW4ifTiwi5vLw6cI1uX&crid=57ba6227-22dc-40b1-9477-71b3ae985772&prid=68257dd9-c0e2-4630-b8bb-082de5770f61"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: http://www.lexisnexis.com/hottopics/arcode/"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=13396a35-5fc6-44f8-862e-d8c791e029fa&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A68G1-NDV0-R03K-53D0-00008-00&pdcontentcomponentid=234170&pdteaserkey=sr18&pditab=allpods&ecomp=6s65kkk&earg=sr18&prid=6c60c44f-e9cc-4c9e-8874-d1431dd8d1bb"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SITES",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=3c8ba286-67cd-4f96-8a18-dde30a84d366&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A62S2-V370-R03M-P4WP-00008-00&pdcontentcomponentid=234170&pdteaserkey=sr0&pditab=allpods&ecomp=_ss_kkk&earg=sr0&prid=3d032060-0648-4f78-bc03-36303602bb74"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "FACILITY/TRANSMISSION FEE",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=f68e1430-e910-4a37-81b9-835bcf303732&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A5NRX-VNT0-R03K-C2CT-00008-00&pdcontentcomponentid=234170&pdteaserkey=sr0&pditab=allpods&ecomp=_ss_kkk&earg=sr0&prid=faf4def6-72f1-429b-8906-d875f9521729"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Consent Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=a59616dc-2f3f-4c39-b2dd-9a38e59ca962&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A5NHS-JVS0-R03P-04BK-00008-00&pdcontentcomponentid=234170&pdteaserkey=sr0&pditab=allpods&ecomp=_ss_kkk&earg=sr0&prid=e83e1f39-9dfb-4b4a-b7ba-bf4c5e0587a7"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Cross State Licensing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=70d78fa9-014b-4e07-828f-e633fe5b72d6&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A5VX0-WJW0-R03M-54WX-00008-00&pdcontentcomponentid=234170&pdteaserkey=sr0&pditab=allpods&ecomp=_ss_kkk&earg=sr0&prid=ed2dfd23-a0f4-40dc-b4cf-cced10d6e59a"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Cross State Licensing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=1c7b2a04-4df6-4ee4-b99b-81192120b0a4&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A5NHS-JVS0-R03P-04BK-00008-00&pdcontentcomponentid=234170&pdteaserkey=sr0&pditab=allpods&ecomp=_ss_kkk&earg=sr0&prid=67458a2e-28ad-4f7c-828a-f8812f606e58"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Cross State Licensing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: http://170.94.37.152/REGS/007.33.22-017F-22538.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Licensure Compacts",
+        "subtopic": null,
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://track.govhawk.com/public/bills/2014681; forbidden: https://dietitianscompact.org/?page_id=10"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Licensure Compacts",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://otcompact.gov/compact-map/"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Licensure Compacts",
+        "subtopic": null,
+        "outcome": "no_source_line",
+        "note": "The entry has text but no SOURCE line."
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Online Prescribing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=80fea362-677e-4050-bf11-2a852e29badf&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A62TJ-9NG0-R03K-Y0XW-00008-00&pdcontentcomponentid=234170&pdteaserkey=sr0&pditab=allpods&ecomp=_ss_kkk&earg=sr0&prid=c8b8f989-3008-4776-ac71-7b4a65700faf; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=a78ae9cc-33dc-4614-955c-87af6a1b4ec6&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A5NHS-JVS0-R03P-04BJ-00008-00&pdcontentcomponentid=234170&pdteaserkey=sr1&pditab=allpods&ecomp=_ss_kkk&earg=sr1&prid=8ba2f79a-15a4-415f-b0cc-94e35894e4b0"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Online Prescribing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: http://170.94.37.152/REGS/007.33.22-012F-22735.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Online Prescribing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: http://170.94.37.152/REGS/060.00.18-005F-19024.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Online Prescribing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: http://170.94.37.152/REGS/239.02.22-003F-23067.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Online Prescribing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=2da7fff0-bb02-41db-a29b-0ef18d94c6e9&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A62TJ-9NG0-R03K-Y0XW-00008-00&pdcontentcomponentid=234170&pdteaserkey=sr0&pditab=allpods&ecomp=_ss_kkk&earg=sr0&prid=12549ebb-bf02-4edf-af92-382169e9fa28"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Online Prescribing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=43dd1400-e533-44fc-a320-09b653c02ee6&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A62TS-0BM0-R03J-P42J-00008-00&pdcontentcomponentid=234170&pdteaserkey=sr22&pditab=allpods&ecomp=7s65kkk&earg=sr22&prid=4ec5a884-2163-4ca1-8ed9-76e661128270"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Online Prescribing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: http://170.94.37.152/REGS/007.33.24-002F-24922.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Online Prescribing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: http://170.94.37.152/REGS/007.45.24-001F-23925.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Online Prescribing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: http://170.94.37.152/REGS/007.33.22-017F-22538.pdf"
+      }
+    ]
+  },
+  "rules": {
+    "total": 131,
+    "silent": 78,
+    "by_status": {
+      "draft": 131
+    },
+    "by_rule_type": {
+      "medicaid_modality": 70,
+      "private_payer_parity": 19,
+      "consent": 3,
+      "cross_state_licensure": 16,
+      "online_prescribing": 23
+    },
+    "quote_check": {
+      "checked": 53,
+      "passed": 53,
+      "pass_rate": 1.0
+    }
+  },
+  "answer_key": {
+    "lines": [
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Live Video",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: an allow rule for live_video. no: a deny rule for it."
+      },
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Store-and-Forward",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: an allow rule for store_and_forward. no: a deny rule for it."
+      },
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Remote Patient Monitoring",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: an allow rule for remote_patient_monitoring. no: a deny rule for it."
+      },
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Audio Only",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: an allow rule for audio_only. no: a deny rule for it."
+      },
+      {
+        "section": "PRIVATE PAYER LAW",
+        "question": "Law Exists",
+        "rule_type": "private_payer_parity",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: any private payer rule that passed the quote check."
+      },
+      {
+        "section": "PRIVATE PAYER LAW",
+        "question": "Payment Parity",
+        "rule_type": "private_payer_parity",
+        "cchp": "no",
+        "ours": "yes",
+        "outcome": "wrong",
+        "how": "yes: a rule that requires payment parity. no: a rule that rules it out."
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Limited Licensure Exceptions",
+        "rule_type": "cross_state_licensure",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: an allow rule with aspect licensure_exception."
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Consent Requirements",
+        "rule_type": "consent",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: a rule that requires consent."
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Licensure Compacts",
+        "rule_type": "cross_state_licensure",
+        "cchp": [
+          "ASLP-IC",
+          "CC",
+          "DC",
+          "DDH",
+          "EMS",
+          "IMLC",
+          "IMpact",
+          "NLC",
+          "OT",
+          "PA",
+          "PSYPACT",
+          "PT",
+          "SW"
+        ],
+        "ours": [
+          "CC",
+          "EMS",
+          "IMLC",
+          "PT",
+          "other"
+        ],
+        "outcome": "wrong",
+        "how": "agree: our verified compact_membership rules name exactly CCHP's compacts."
+      }
+    ],
+    "counts": {
+      "agree": 4,
+      "agree_nothing_found": 0,
+      "miss": 3,
+      "wrong": 2
+    },
+    "matched": 4,
+    "total": 9,
+    "caveat": "One state and at most ten lines: too few for an interval. 'agree_nothing_found' means CCHP says No and we found no rule, which is agreement by absence. Online prescribing has no answer-key line; see the automated review and the labels."
+  },
+  "labels": {
+    "sample_size": 0,
+    "labelled": 0,
+    "right": 0,
+    "wrong": 0,
+    "cannot_tell": 0,
+    "labellers": [],
+    "items": [],
+    "note": "Labels are written only by a person using the labelling page."
+  },
+  "automated_review": {
+    "kind": "automated",
+    "models": [
+      "gpt-6-luna"
+    ],
+    "distinct_rules": 47,
+    "reviewed": 47,
+    "right": 31,
+    "wrong": 16,
+    "cannot_tell": 0,
+    "by_rule_type": {
+      "private_payer_parity": {
+        "right": 3,
+        "wrong": 9,
+        "cannot_tell": 0
+      },
+      "medicaid_modality": {
+        "right": 7,
+        "wrong": 1,
+        "cannot_tell": 0
+      },
+      "consent": {
+        "right": 3,
+        "wrong": 0,
+        "cannot_tell": 0
+      },
+      "cross_state_licensure": {
+        "right": 10,
+        "wrong": 0,
+        "cannot_tell": 0
+      },
+      "online_prescribing": {
+        "right": 8,
+        "wrong": 6,
+        "cannot_tell": 0
+      }
+    },
+    "items": [
+      {
+        "rule_id": 2395,
+        "rule_type": "private_payer_parity",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule limits the requirement to private plans while the source also applies it to the Arkansas Medicaid Program."
+      },
+      {
+        "rule_id": 2396,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately describes the same-basis coverage and reimbursement requirement for comparable services, with the stated applicability and payment limit."
+      },
+      {
+        "rule_id": 2397,
+        "rule_type": "private_payer_parity",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source applies the rule to health benefit plans generally and separately to Arkansas Medicaid, while the rule limits its scope to private plans."
+      },
+      {
+        "rule_id": 2398,
+        "rule_type": "private_payer_parity",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears exactly, but the source permits any health benefit plan to reimburse voluntarily and separately applies the subchapter to Arkansas Medicaid, while the rule narrows the permission to private plans and omits that separate applicability."
+      },
+      {
+        "rule_id": 2399,
+        "rule_type": "private_payer_parity",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source requires the fee from a health benefit plan without limiting the obligation to private plans, and it also applies the subchapter to Arkansas Medicaid."
+      },
+      {
+        "rule_id": 2400,
+        "rule_type": "private_payer_parity",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears in the source, but the rule narrows the requirement to private plans while the source also applies it to the Arkansas Medicaid Program."
+      },
+      {
+        "rule_id": 2401,
+        "rule_type": "private_payer_parity",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule limits coverage to private plans while the source also applies the prohibition to the Arkansas Medicaid Program."
+      },
+      {
+        "rule_id": 2402,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and the rule accurately states the equal-treatment requirement for private health benefit plans under the listed applicability conditions."
+      },
+      {
+        "rule_id": 2403,
+        "rule_type": "private_payer_parity",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule limits the obligation to private plans while the source applies it to health benefit plans generally and separately to the Arkansas Medicaid Program."
+      },
+      {
+        "rule_id": 2404,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source says utilization review shall not require prior authorization for emergent telemedicine services under the stated plan applicability conditions."
+      },
+      {
+        "rule_id": 2405,
+        "rule_type": "private_payer_parity",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule limits the prohibition to private plans even though the source also applies this subchapter to Arkansas Medicaid."
+      },
+      {
+        "rule_id": 2406,
+        "rule_type": "private_payer_parity",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule limits the prohibition to private plans while the source applies it to health benefit plans generally, including the Arkansas Medicaid Program."
+      },
+      {
+        "rule_id": 2413,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately reflects that telephone contacts with the beneficiary and/or others are covered to help meet the beneficiary’s needs, subject to the stated requirements."
+      },
+      {
+        "rule_id": 2414,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately summarizes the email coverage conditions, billable sending time, and documentation requirements."
+      },
+      {
+        "rule_id": 2416,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source says receiving emails are not billable TCM services, matching the rule’s stated coverage effect for email."
+      },
+      {
+        "rule_id": 2418,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source covers both fax and email communications with the beneficiary, while the rule covers only email."
+      },
+      {
+        "rule_id": 2420,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the email billing limits and documentation requirements in the source."
+      },
+      {
+        "rule_id": 2433,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately reflects the telemedicine provision and the related encounter, timing, practitioner, and documentation requirements in the source."
+      },
+      {
+        "rule_id": 2451,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and the rule accurately states its coverage, provider, ICD, SAMHSA, and telemedicine conditions."
+      },
+      {
+        "rule_id": 2452,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word in the source, and the rule accurately states that telemedicine providers must follow the cited rules regardless of which of the two billing methods they use."
+      },
+      {
+        "rule_id": 2476,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and in the telepractice section it requires licensees to follow applicable state and federal laws, rules, and regulations for informed consent."
+      },
+      {
+        "rule_id": 2477,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately captures the consent, information, and authorization requirements stated there."
+      },
+      {
+        "rule_id": 2478,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately states the transparency and informed-consent requirements in context, including which providers they apply to."
+      },
+      {
+        "rule_id": 2479,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule states the same Arkansas licensure requirement for APRNs providing telemedicine care to patients located in Arkansas."
+      },
+      {
+        "rule_id": 2480,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the Arkansas-license requirement and the alternative for providers licensed in a PSYPACT member state who follow the compact’s telepsychology requirements."
+      },
+      {
+        "rule_id": 2481,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, which allows a psychologist licensed in a PSYPACT member state to provide Arkansas telepsychology under the compact’s requirements and requires compliance with Arkansas laws and Board rules."
+      },
+      {
+        "rule_id": 2482,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and the rule accurately states that an out-of-jurisdiction licensee may obtain an Arkansas license without a written examination when the other jurisdiction’s requirements meet or exceed Arkansas’s statutory and Board requirements."
+      },
+      {
+        "rule_id": 2483,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states that the qualifying applicants are deemed to meet the education and experience requirements without thereby receiving a license or permission to practice."
+      },
+      {
+        "rule_id": 2485,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quoted text appears in the source, and Arkansas is listed among the Counseling Compact member states."
+      },
+      {
+        "rule_id": 2487,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears exactly in the source, and Arkansas is listed among the commissioners while the source says each participating state is represented, supporting its EMS Compact membership and the stated cross-state practice privilege."
+      },
+      {
+        "rule_id": 2489,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source says Arkansas went live in the expedited licensure pathway while describing that pathway as voluntary and available to qualified physicians seeking to practice in multiple states."
+      },
+      {
+        "rule_id": 2491,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quoted member-state list appears verbatim, and the source identifies the PA Compact as a physician assistant licensure compact and lists Arkansas as a member state."
+      },
+      {
+        "rule_id": 2492,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and Arkansas is listed among the member states, which the source says are actively issuing and accepting compact privileges."
+      },
+      {
+        "rule_id": 2495,
+        "rule_type": "online_prescribing",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source requires the relationship before all telemedicine services, not only before prescribing."
+      },
+      {
+        "rule_id": 2496,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and the rule accurately states the prescribing restriction and its exceptions."
+      },
+      {
+        "rule_id": 2497,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately states the prescribing exceptions and the separate relationship requirement for telemedicine services."
+      },
+      {
+        "rule_id": 2500,
+        "rule_type": "online_prescribing",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule adds a carve-out for issuing prescriptions separately that the source does not establish."
+      },
+      {
+        "rule_id": 2501,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word in the source, and the rule accurately states the same-room, physical-presence requirement for the initial administration of abortion-inducing drugs."
+      },
+      {
+        "rule_id": 2504,
+        "rule_type": "online_prescribing",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source does not establish the rule’s added claim that this provision is Section XV(A)."
+      },
+      {
+        "rule_id": 2505,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately summarizes the ordinary relationship standard while noting the separately recognized situations in which a relationship is deemed to exist."
+      },
+      {
+        "rule_id": 2506,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately summarizes when a proper APRN/patient relationship is deemed to exist."
+      },
+      {
+        "rule_id": 2507,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quoted text appears verbatim, and the source recognizes provider-arranged on-call or cross-coverage situations as establishing the APRN–patient relationship required before care."
+      },
+      {
+        "rule_id": 2508,
+        "rule_type": "online_prescribing",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears in the source, but the source deems an APRN–patient relationship to exist in this situation rather than independently authorizing the described technology use or prescribing."
+      },
+      {
+        "rule_id": 2509,
+        "rule_type": "online_prescribing",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the excerpt does not establish whether the emergency exception affects Section XV’s controlled-substance restriction, so that part of the rule cannot be verified."
+      },
+      {
+        "rule_id": 2510,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, which excludes prescriptions or medications for expedited heterosexual partner therapy for gonorrhea or chlamydia from the relationship requirement while recognizing the duty to meet the applicable standard of care."
+      },
+      {
+        "rule_id": 2511,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately states the telemedicine prescribing restriction and the listed exceptions and conditions."
+      },
+      {
+        "rule_id": 2512,
+        "rule_type": "online_prescribing",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears in the source, but it also allows prescribing in specified consultation/referral and on-call or cross-coverage situations, which the rule leaves out."
+      }
+    ],
+    "note": "A second model, different from the one that wrote the rules, checked each distinct rule against the stored law. This is an automated check, not a human review."
+  },
+  "human_approval": {
+    "distinct_rules": 47,
+    "approved": 0,
+    "approved_in_one_step": 0,
+    "rejected": 0,
+    "not_reviewed": 47,
+    "reviewers": [],
+    "note": "Approvals are written only by a person using the rule review page."
+  },
+  "runs": [
+    {
+      "run_id": 17,
+      "started_at": "2026-11-27T10:19:59.130346+00:00",
+      "model": "gpt-6.2-sol",
+      "prompt_version": "v4",
+      "rules": 131,
+      "distinct_quoted_rules": 47,
+      "quotes_checked": 53,
+      "quotes_found_word_for_word": 53,
+      "answer_key_matched": 4,
+      "answer_key_wrong": 2,
+      "answer_key_total": 9,
+      "review_reviewed": 47,
+      "review_right": 31,
+      "review_wrong": 16,
+      "review_cannot_tell": 0,
+      "cost_usd": 0.656026
+    }
+  ]
+}

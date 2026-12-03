@@ -50,6 +50,9 @@ Open items:
 - Moved home on 2026-12-03 (D28): 28,067 rows copied from the first Neon project, counts
   matched; the pre-M6 local copy is kept as `telecompass_before_m6`. The serving project was
   republished with `publish --fresh --share-links` (5 older share links restored).
+- Second-model review of the 20 states (2026-12-03, gpt-6-luna): 70% right, 95% 68% to 72%
+  (1,627 of 2,319); flagged rules are left out of one-step approval. Answer key: 135 of 186
+  lines matched (73%, 66% to 78%). Model cost for these states: $20.61 (evals/results).
 - 20 states are read in full; 31 are partly read. Aditya raised the cap to $20.25 on
   2026-12-03 to finish Minnesota, Ohio and Oregon (3 calls, $0.0084). Batch spend: $19.99.
 - The working database lives on one laptop (D28). Keep a dump somewhere else.

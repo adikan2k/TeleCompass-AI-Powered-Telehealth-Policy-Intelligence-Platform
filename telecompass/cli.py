@@ -541,7 +541,7 @@ def cmd_evals(args: argparse.Namespace) -> int:
             if rule_store.latest_run(conn, jurisdiction) is None:
                 continue
             if jurisdiction != scope.FEDERAL and not batch.run_is_finished(conn, jurisdiction):
-                print(f"  {jurisdiction}: extraction still waiting on answers; not graded yet")
+                print(f"  {jurisdiction}: not read in full; not graded")
                 continue
             grade.write_results(grade.build_results(conn, jurisdiction, now))
             graded.append(jurisdiction)

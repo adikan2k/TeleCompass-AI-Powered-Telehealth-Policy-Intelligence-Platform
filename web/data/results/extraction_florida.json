@@ -1,6 +1,6 @@
 {
   "jurisdiction": "florida",
-  "generated_at": "2026-11-27T08:46:37.027871+00:00",
+  "generated_at": "2026-12-03T19:00:10.961294+00:00",
   "not_legal_advice": "Not legal advice. Sources last fetched 2026-11-27.",
   "run": {
     "id": 2,
@@ -11,12 +11,12 @@
     "parse_run_id": 1
   },
   "cost": {
-    "model_calls": 63,
+    "model_calls": 64,
     "failed_calls": 0,
-    "input_tokens": 266343,
-    "cached_tokens": 26588,
-    "output_tokens": 33580,
-    "cost_usd": 0.530765
+    "input_tokens": 268206,
+    "cached_tokens": 27834,
+    "output_tokens": 33624,
+    "cost_usd": 0.531665
   },
   "entries": {
     "in_scope": 47,
@@ -24,9 +24,9 @@
       "rules": 18,
       "source_not_fetchable": 11,
       "silent_no_reference": 9,
-      "source_not_fetched": 2,
+      "source_not_fetched": 1,
       "no_rules": 2,
-      "silent_model": 4,
+      "silent_model": 5,
       "no_source_line": 1
     },
     "sources_cut_to_fit": 1,
@@ -119,29 +119,22 @@
         "category": "Professional Requirements",
         "topic": "Licensure Compacts",
         "subtopic": null,
-        "outcome": "source_not_fetched",
-        "note": "failed: https://psypact.org/mpage/psypactmap"
-      },
-      {
-        "category": "Professional Requirements",
-        "topic": "Licensure Compacts",
-        "subtopic": null,
         "outcome": "no_source_line",
         "note": "The entry has text but no SOURCE line."
       }
     ]
   },
   "rules": {
-    "total": 75,
-    "silent": 13,
+    "total": 76,
+    "silent": 14,
     "by_status": {
-      "draft": 75
+      "draft": 76
     },
     "by_rule_type": {
       "private_payer_parity": 18,
       "consent": 2,
       "medicaid_modality": 23,
-      "cross_state_licensure": 17,
+      "cross_state_licensure": 18,
       "online_prescribing": 15
     },
     "quote_check": {
@@ -655,7 +648,7 @@
       "started_at": "2026-11-27T05:40:52.795864+00:00",
       "model": "gpt-6.2-sol",
       "prompt_version": "v2",
-      "rules": 75,
+      "rules": 76,
       "distinct_quoted_rules": 39,
       "quotes_checked": 62,
       "quotes_found_word_for_word": 62,
@@ -666,7 +659,7 @@
       "review_right": 30,
       "review_wrong": 9,
       "review_cannot_tell": 0,
-      "cost_usd": 0.530765
+      "cost_usd": 0.531665
     }
   ]
 }

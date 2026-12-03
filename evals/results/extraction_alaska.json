@@ -1,0 +1,486 @@
+{
+  "jurisdiction": "alaska",
+  "generated_at": "2026-12-03T19:00:10.961294+00:00",
+  "not_legal_advice": "Not legal advice. Sources last fetched 2026-11-27.",
+  "run": {
+    "id": 7,
+    "model": "gpt-6.2-sol",
+    "prompt_version": "v4",
+    "started_at": "2026-11-27T09:33:38.846873+00:00",
+    "cap_usd": 5.0,
+    "parse_run_id": 9
+  },
+  "cost": {
+    "model_calls": 44,
+    "failed_calls": 0,
+    "input_tokens": 85288,
+    "cached_tokens": 48594,
+    "output_tokens": 3425,
+    "cost_usd": 0.050489
+  },
+  "entries": {
+    "in_scope": 83,
+    "by_outcome": {
+      "silent_no_reference": 7,
+      "source_not_fetchable": 32,
+      "source_not_fetched": 3,
+      "silent_model": 38,
+      "rules": 3
+    },
+    "sources_cut_to_fit": 0,
+    "without_rules": [
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/RA/RAMSG20250429_Updated_Telehealth_FS.pdf; forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Newsletters/Newsletter_202505.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Sites/FeeSchedule.html"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Updates/20230919_Telehealth_FAQs.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Updates/20250219_Town_Hall_FAQ.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Updates/20240206_TFQHC_FAQs.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Updates/20260121_Town_Hall_FAQ.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Manuals/Physician.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Updates/20230919_Telehealth_FAQs.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Updates/20250416_Town_Hall.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Manuals/Physician.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Sites/FeeSchedule.html"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Sites/FeeSchedule.html"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Updates/20250219_Town_Hall_FAQ.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Manuals/Tribal.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Updates/NEMT_Escort_Coverage_Flyer_20231129.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Updates/20230919_Telehealth_FAQs.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Updates/Oxygen_Letter_for_DME_Providers_12292023.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Updates/20251119_Town_Hall_FAQ.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Updates/20230919_Telehealth_FAQs.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Manuals/Professional_Claims_Management.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Sites/FeeSchedule.html"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Manuals/Immunizations.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Updates/20240206_TFQHC_FAQs.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Manuals/Tribal.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Updates/20250115_Town_Hall_FAQ.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Updates/20260121_Town_Hall_FAQ.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SITES",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Updates/20230919_Telehealth_FAQs.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Store and Forward",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Manuals/Physician.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Store and Forward",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Updates/20230919_Telehealth_FAQs.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Store and Forward",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Updates/20230919_Telehealth_FAQs.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Store and Forward",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Sites/FeeSchedule.html"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Store and Forward",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://extranet-sp.dhss.alaska.gov/hcs/medicaidalaska/Provider/Manuals/Professional_Claims_Management.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Cross State Licensing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=159639"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Cross State Licensing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.commerce.alaska.gov/web/cbpl/TelehealthInformation.aspx"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Online Prescribing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.commerce.alaska.gov/web/cbpl/TelehealthInformation.aspx"
+      }
+    ]
+  },
+  "rules": {
+    "total": 48,
+    "silent": 45,
+    "by_status": {
+      "draft": 48
+    },
+    "by_rule_type": {
+      "private_payer_parity": 3,
+      "medicaid_modality": 24,
+      "cross_state_licensure": 13,
+      "online_prescribing": 8
+    },
+    "quote_check": {
+      "checked": 3,
+      "passed": 3,
+      "pass_rate": 1.0
+    }
+  },
+  "answer_key": {
+    "lines": [
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Live Video",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: an allow rule for live_video. no: a deny rule for it."
+      },
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Store-and-Forward",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: an allow rule for store_and_forward. no: a deny rule for it."
+      },
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Remote Patient Monitoring",
+        "rule_type": "medicaid_modality",
+        "cchp": "no",
+        "ours": "silent",
+        "outcome": "agree_nothing_found",
+        "how": "yes: an allow rule for remote_patient_monitoring. no: a deny rule for it."
+      },
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Audio Only",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: an allow rule for audio_only. no: a deny rule for it."
+      },
+      {
+        "section": "PRIVATE PAYER LAW",
+        "question": "Law Exists",
+        "rule_type": "private_payer_parity",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: any private payer rule that passed the quote check."
+      },
+      {
+        "section": "PRIVATE PAYER LAW",
+        "question": "Payment Parity",
+        "rule_type": "private_payer_parity",
+        "cchp": "no",
+        "ours": "silent",
+        "outcome": "agree_nothing_found",
+        "how": "yes: a rule that requires payment parity. no: a rule that rules it out."
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Limited Licensure Exceptions",
+        "rule_type": "cross_state_licensure",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: an allow rule with aspect licensure_exception."
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Consent Requirements",
+        "rule_type": "consent",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: a rule that requires consent."
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Licensure Compacts",
+        "rule_type": "cross_state_licensure",
+        "cchp": [
+          "ASLP",
+          "IMLC",
+          "PA",
+          "PSYPACT",
+          "PT",
+          "SW"
+        ],
+        "ours": [
+          "IMLC",
+          "PT",
+          "other"
+        ],
+        "outcome": "wrong",
+        "how": "agree: our verified compact_membership rules name exactly CCHP's compacts."
+      }
+    ],
+    "counts": {
+      "agree": 0,
+      "agree_nothing_found": 2,
+      "miss": 6,
+      "wrong": 1
+    },
+    "matched": 2,
+    "total": 9,
+    "caveat": "One state and at most ten lines: too few for an interval. 'agree_nothing_found' means CCHP says No and we found no rule, which is agreement by absence. Online prescribing has no answer-key line; see the automated review and the labels."
+  },
+  "labels": {
+    "sample_size": 0,
+    "labelled": 0,
+    "right": 0,
+    "wrong": 0,
+    "cannot_tell": 0,
+    "labellers": [],
+    "items": [],
+    "note": "Labels are written only by a person using the labelling page."
+  },
+  "automated_review": {
+    "kind": "automated",
+    "models": [
+      "gpt-6-luna"
+    ],
+    "distinct_rules": 3,
+    "reviewed": 3,
+    "right": 3,
+    "wrong": 0,
+    "cannot_tell": 0,
+    "by_rule_type": {
+      "cross_state_licensure": {
+        "right": 3,
+        "wrong": 0,
+        "cannot_tell": 0
+      }
+    },
+    "items": [
+      {
+        "rule_id": 289,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, which lists Alaska among the PT Compact’s member states."
+      },
+      {
+        "rule_id": 290,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source lists Alaska among states where the IMLC has passed but implementation is in process."
+      },
+      {
+        "rule_id": 291,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quoted member-state list appears verbatim, and it identifies Alaska as a member of the PA Compact for physician assistants."
+      }
+    ],
+    "note": "A second model, different from the one that wrote the rules, checked each distinct rule against the stored law. This is an automated check, not a human review."
+  },
+  "human_approval": {
+    "distinct_rules": 3,
+    "approved": 0,
+    "approved_in_one_step": 0,
+    "rejected": 0,
+    "not_reviewed": 3,
+    "reviewers": [],
+    "note": "Approvals are written only by a person using the rule review page."
+  },
+  "runs": [
+    {
+      "run_id": 7,
+      "started_at": "2026-11-27T09:33:38.846873+00:00",
+      "model": "gpt-6.2-sol",
+      "prompt_version": "v4",
+      "rules": 48,
+      "distinct_quoted_rules": 3,
+      "quotes_checked": 3,
+      "quotes_found_word_for_word": 3,
+      "answer_key_matched": 2,
+      "answer_key_wrong": 1,
+      "answer_key_total": 9,
+      "review_reviewed": 3,
+      "review_right": 3,
+      "review_wrong": 0,
+      "review_cannot_tell": 0,
+      "cost_usd": 0.050489
+    }
+  ]
+}

@@ -131,9 +131,30 @@ function layoutProblems(page: Page): Promise<string[]> {
       if (!parent || !node.data.trim() || skip(parent)) continue;
       const owner = parent.getBoundingClientRect();
       if (owner.width <= 1 || owner.height <= 1 || getComputedStyle(parent).visibility === "hidden") continue;
+      // Only the part a person can see counts: text scrolled out of a box that scrolls or clips
+      // is hidden, so it cannot sit on top of anything.
+      let view = new DOMRect(-1e6, -1e6, 2e6, 2e6);
+      for (let p: Element | null = parent; p && p !== document.body; p = p.parentElement) {
+        const s = getComputedStyle(p);
+        if (s.overflowX === "visible" && s.overflowY === "visible") continue;
+        const r = p.getBoundingClientRect();
+        const left = Math.max(view.left, r.left);
+        const top = Math.max(view.top, r.top);
+        view = new DOMRect(left, top, Math.min(view.right, r.right) - left, Math.min(view.bottom, r.bottom) - top);
+      }
       const range = document.createRange();
       range.selectNodeContents(node);
-      for (const rect of range.getClientRects()) if (rect.width > 1 && rect.height > 1) boxes.push({ rect, node });
+      for (const full of range.getClientRects()) {
+        const left = Math.max(full.left, view.left);
+        const top = Math.max(full.top, view.top);
+        const rect = new DOMRect(
+          left,
+          top,
+          Math.min(full.right, view.right) - left,
+          Math.min(full.bottom, view.bottom) - top,
+        );
+        if (rect.width > 1 && rect.height > 1) boxes.push({ rect, node });
+      }
     }
     for (let i = 0; i < boxes.length; i++) {
       for (let j = i + 1; j < boxes.length; j++) {
@@ -394,6 +415,7 @@ test.describe("reduced motion", () => {
 
 test.describe("links", () => {
   test("internal links resolve, and links that leave the site open safely", async ({ page, request }) => {
+    test.slow(); // visits every page and fetches every internal link
     const internal = new Set<string>();
     const unsafe: string[] = [];
     for (const route of ROUTES) {
@@ -434,6 +456,7 @@ test.describe("metadata and notices", () => {
     page,
     request,
   }) => {
+    test.slow(); // visits every page and fetches each link preview
     const titles = new Map<string, string>();
     const problems: string[] = [];
     for (const route of ROUTES) {

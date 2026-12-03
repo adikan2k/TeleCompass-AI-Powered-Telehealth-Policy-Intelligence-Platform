@@ -817,7 +817,11 @@ above; the rest of D16 stands.
   to it, and the answer panel is the next thing on the page. The 3D map is a second three.js
   scene on the home page (its own chunk, after idle). The site audit now ignores Next's dev-only
   "rendering with server caches disabled" notice, which request mocking in the tests triggers
-  (it failed the same way on the commit before this work).
+  (it failed the same way on the commit before this work). The four-width layout check is marked
+  slow: it loads a page four times in a row, and on a dev server shared with every test worker
+  the home page could pass 30s (alone it takes about 6s against 5s before). Speed keeps its own
+  budgeted checks. Whether a graphics card is present is probed before the 3D code is fetched,
+  so test browsers (software rendering) and machines without a GPU get the flat map.
 
 ## D17. A person approves each rule before it goes live
 

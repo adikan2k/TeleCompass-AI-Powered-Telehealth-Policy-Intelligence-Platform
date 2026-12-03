@@ -81,6 +81,25 @@ function FlatBoard({ tiles }: { tiles: BoardTile[] }) {
   );
 }
 
+/**
+ * Whether WebGL runs on a graphics card. Without one (a software renderer such as SwiftShader),
+ * the 3D map would load the processor for little gain, so the flat map stays and the 3D code is
+ * never fetched. The probe's context is released straight away.
+ */
+function hasGraphicsCard(): boolean {
+  try {
+    const gl = document.createElement("canvas").getContext("webgl");
+    if (!gl) return false;
+    const plain = String(gl.getParameter(gl.RENDERER));
+    const debug = /webkit/i.test(plain) ? gl.getExtension("WEBGL_debug_renderer_info") : null;
+    const name = debug ? String(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL)) : plain;
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return !/swiftshader|llvmpipe|softpipe|software/i.test(name);
+  } catch {
+    return false;
+  }
+}
+
 export function HeroBoard() {
   const [index, setIndex] = useState(2); // opens on the question where states split most
   const [chosen, setChosen] = useState(false);
@@ -111,9 +130,10 @@ export function HeroBoard() {
   useEffect(() => {
     let idle = 0;
     let timer: ReturnType<typeof setTimeout> | undefined;
+    const go = () => (hasGraphicsCard() ? setWake(true) : setFailed(true));
     const start = () => {
-      if ("requestIdleCallback" in window) idle = window.requestIdleCallback(() => setWake(true), { timeout: 1200 });
-      else timer = setTimeout(() => setWake(true), 300);
+      if ("requestIdleCallback" in window) idle = window.requestIdleCallback(go, { timeout: 1200 });
+      else timer = setTimeout(go, 300);
     };
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });

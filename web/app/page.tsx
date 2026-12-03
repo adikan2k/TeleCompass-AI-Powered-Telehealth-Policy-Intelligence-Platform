@@ -30,7 +30,7 @@ const STEPS = [
 /** Faint chart lines behind the hero: a graticule and rhumb lines from the board's compass. */
 function HeroChart() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 transform-gpu overflow-hidden">
       <svg className="absolute inset-0 size-full" preserveAspectRatio="none">
         <defs>
           <pattern id="hero-graticule" width="48" height="48" patternUnits="userSpaceOnUse">
@@ -55,7 +55,7 @@ export default function Home() {
           block on the table, raised by its real answer from evals/results/states.json. */}
       <section
         aria-labelledby="hero-heading"
-        className="relative isolate grid items-center gap-8 bg-ink p-5 text-white sm:p-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10 lg:px-12 lg:py-10"
+        className="relative isolate grid items-center gap-8 bg-ink p-5 [contain:paint] text-white sm:p-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10 lg:px-12 lg:py-10"
       >
         <HeroChart />
         <div className="relative space-y-6">

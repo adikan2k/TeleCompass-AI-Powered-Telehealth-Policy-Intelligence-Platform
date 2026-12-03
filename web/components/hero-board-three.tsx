@@ -153,18 +153,6 @@ export default function HeroBoardThree({
       return;
     }
 
-    // Without a graphics card (a software renderer), the 3D map would load the processor for
-    // little gain: keep the flat map instead.
-    const gl = renderer.getContext();
-    const plain = String(gl.getParameter(gl.RENDERER));
-    const debug = /webkit/i.test(plain) ? gl.getExtension("WEBGL_debug_renderer_info") : null;
-    const name = debug ? String(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL)) : plain;
-    if (/swiftshader|llvmpipe|softpipe|software/i.test(name)) {
-      renderer.dispose();
-      onFail();
-      return;
-    }
-
     const scene = new Scene();
     const camera = new PerspectiveCamera(30, 16 / 10, 0.1, 100);
     camera.position.set(0, 10.4, 11.6);

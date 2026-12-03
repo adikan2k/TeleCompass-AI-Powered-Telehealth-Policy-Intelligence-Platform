@@ -343,6 +343,9 @@ test.describe("console and network", () => {
         if (message.type() === "error" || message.type() === "warning" || /hydrat/i.test(text)) {
           if (route.status === 404 && /404 \(Not Found\)/.test(text)) return; // the page's own 404
           if (/GL Driver Message/.test(text)) return; // the test browser's software GPU, not the site
+          // Next's dev server notes that it skipped its caches: request mocking (page.route) makes
+          // the browser send no-cache. Dev only, and about the test, not the site.
+          if (/rendering with server caches disabled/.test(text)) return;
           problems.push(`console ${message.type()}: ${text.slice(0, 200)}`);
         }
       });

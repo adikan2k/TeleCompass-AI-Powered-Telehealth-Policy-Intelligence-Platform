@@ -249,8 +249,9 @@ export function PreflightApp() {
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[21rem_minmax(0,1fr)] lg:gap-8">
       <form
+        id="visit"
         aria-labelledby="visit-heading"
-        className="order-2 space-y-5 border border-rule bg-sheet p-4 sm:p-5 lg:sticky lg:top-4 lg:order-1"
+        className="scroll-mt-6 order-2 space-y-5 border border-rule bg-sheet p-4 sm:p-5 lg:sticky lg:top-4 lg:order-1"
         onSubmit={(event) => {
           event.preventDefault();
           setUserChecked(true);

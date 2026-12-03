@@ -88,6 +88,7 @@ export function HeroBoard() {
   const [failed, setFailed] = useState(false);
   const [hover, setHover] = useState<{ code: string; x: number; y: number } | null>(null);
   const [visible, setVisible] = useState(true);
+  const [wake, setWake] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const still = useSyncExternalStore(
     subscribeReduced,
@@ -103,6 +104,24 @@ export function HeroBoard() {
   const onFail = useCallback(() => setFailed(true), []);
   const onHover = useCallback((code: string | null, at: { x: number; y: number } | null) => {
     setHover(code && at ? { code, ...at } : null);
+  }, []);
+
+  // The 3D map starts only once the page has loaded and gone idle, so it never competes with
+  // the first paint; the flat map is already showing the same answers.
+  useEffect(() => {
+    let idle = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const start = () => {
+      if ("requestIdleCallback" in window) idle = window.requestIdleCallback(() => setWake(true), { timeout: 1200 });
+      else timer = setTimeout(() => setWake(true), 300);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      window.removeEventListener("load", start);
+      if (idle) window.cancelIdleCallback(idle);
+      if (timer) clearTimeout(timer);
+    };
   }, []);
 
   // Only cycle while the board is on screen and nobody has picked a question.
@@ -127,10 +146,12 @@ export function HeroBoard() {
   return (
     <div className="flex min-w-0 flex-col gap-4">
       <div ref={box} className="relative aspect-[16/10] w-full">
-        <div className={`absolute inset-0 transition-opacity duration-500 ${ready && !failed ? "opacity-0" : ""}`}>
+        <div
+          className={`absolute inset-0 transition-opacity duration-500 motion-reduce:transition-none ${ready && !failed ? "opacity-0" : ""}`}
+        >
           <FlatBoard tiles={tiles} />
         </div>
-        {failed ? null : (
+        {failed || !wake ? null : (
           <div className="absolute inset-0">
             <HeroBoardThree tiles={tiles} still={still} onReady={onReady} onFail={onFail} onHover={onHover} />
           </div>

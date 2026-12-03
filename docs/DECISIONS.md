@@ -21,7 +21,7 @@ The decisions that mattered, newest last. Details are in the entries below.
 | D13 | Rules engine in plain Python decides each line of a visit from quote-checked rules; federal Medicare rules come from the CMS Telehealth FAQ through the same pipeline | 2026-11-27 | Logged |
 | D14 | Audience: mental-health telehealth companies expanding across states. User testing moves to right after launch | 2026-11-27 | Chosen by Aditya, logged |
 | D15 | Live site: FastAPI on Cloud Run over the same engine, Next.js in `web/` on Vercel, share links, daily request caps in the database, no free text and no model on the public path | 2026-11-27 | Logged |
-| D16 | Site design: a preflight checklist on a chart table; one signal colour for what changes; the date tape as the signature move; Anime.js, three.js, React Bits and Playwright used, other resources studied | 2026-11-27 | Asked for by Aditya, logged |
+| D16 | Site design: a preflight checklist on a chart table; one signal colour for what changes; the date tape as the signature move; a 3D map of every state as the home hero; motion that never fades text; Anime.js, three.js, React Bits and Playwright used, other resources studied | 2026-11-27 | Asked for by Aditya, logged |
 | D17 | A person approves or rejects each rule on a local review page; the live site uses approved rules only; reviews are added rows, rules never change | 2026-11-27 | Chosen by Aditya, logged |
 | D18 | API on Cloud Run (us-east4) beside Neon; database address in Secret Manager; approved rules only; scales to zero for now | 2026-11-27 | Logged |
 | D19 | Site on Vercel at telecompass.vercel.app, deployed from this machine; GitHub to be connected after the push | 2026-11-27 | Logged |
@@ -778,6 +778,46 @@ metadata and load metrics. Server-rendered pages read an invented stand-in API
 proxy for mocking server fetches (rejected: an experimental flag on every run). Trade-off: a
 dev server that is already running is reused as it is, so it must point `API_URL` at the stand-in
 for the stored-answer checks.
+
+**Motion pass and the map hero (2026-12-03).** Aditya asked for more motion and a first
+impression with more impact. This revises the "no scroll reveals, no loops, no hover lifts" rule
+above; the rest of D16 stands.
+
+- *Home hero.* A dark chart-table panel: the headline on the left, and on the right a three.js
+  map of the 50 states and DC, each extruded from its real outline. Height and colour both come
+  from that state's answer in `evals/results/states.json` (allowed tallest, with conditions half,
+  not allowed almost flat, silent an outline, not read yet a faint plate), so the map never
+  relies on colour alone, and a legend says it in words. The map re-forms in a west-to-east wave
+  as it cycles the four findings questions (paused when hovered, when a question is picked, when
+  off screen, and never with reduced motion); hovering a state names it and its answer. It
+  carries no figures. Outlines: `us-atlas` 3 (ISC, US Census Bureau boundaries, Albers USA with
+  Alaska and Hawaii inset), simplified once by `web/scripts/build-us-shapes.mjs` into
+  `web/lib/us-shapes.json` (48 kB); `us-atlas` and `topojson-client` are dev dependencies only.
+  A flat SVG map of the same answers is drawn by the server and stands in until the 3D map is
+  ready. The 3D map starts only once the page is idle, renders only while something moves, and
+  is skipped on a software renderer (no graphics card), where it loaded the processor for no
+  gain. Considered: square tiles in 3D (built first; Aditya asked for the map shape), and a
+  compass rose with rhumb lines (built first; too quiet for a first impression).
+- *One motion language: instruments settle, verdicts flip.* Headlines rise word by word from
+  behind their own line; the paragraph after them prints in. Answer lines print in one after
+  another on a first answer. When the date changes a verdict, an orange wash passes under the
+  line and the verdict turns over like a split-flap board; the findings map's tiles turn over in a
+  west-to-east wave between questions. On the date panel the month rolls in, a band glides
+  between today and the chosen month, and landing on a change point opens a ring from it. The
+  "How an answer is made" rail fills with ink as it is read; evals interval bands grow as they
+  come into view (scroll-linked, CSS scroll timelines where supported, still elsewhere). Small
+  hover touches: the logo needle swings, arrows nudge, map tiles lift.
+- *Rules kept.* Text is never faded in: it is revealed with clip-path and transform, so its
+  contrast is the same on every frame and axe passes mid-animation. Nothing animates layout, so
+  nothing shifts (CLS stays near 0). Every keyframe sits inside `prefers-reduced-motion:
+  no-preference`; with reduced motion the page is drawn in its final state and the audit's
+  reduced-motion checks still find nothing moving. Scroll-linked pieces use `fill: none`, so
+  anything off screen or already in view sits in its final place.
+- *Trade-offs.* The hero pushes the form below the fold on a laptop screen; "Check a visit" jumps
+  to it, and the answer panel is the next thing on the page. The 3D map is a second three.js
+  scene on the home page (its own chunk, after idle). The site audit now ignores Next's dev-only
+  "rendering with server caches disabled" notice, which request mocking in the tests triggers
+  (it failed the same way on the commit before this work).
 
 ## D17. A person approves each rule before it goes live
 

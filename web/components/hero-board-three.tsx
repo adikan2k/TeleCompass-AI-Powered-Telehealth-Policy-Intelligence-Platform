@@ -38,7 +38,7 @@ export type BoardTile = { code: string; verdict: Verdict | null };
 const HEIGHT: Record<Verdict | "none", number> = {
   allowed: 1.25,
   allowed_with_conditions: 0.72,
-  not_allowed: 0.2,
+  not_allowed: 0.13,
   silent: 0.07,
   not_applicable: 0.07,
   none: 0.03,
@@ -149,6 +149,18 @@ export default function HeroBoardThree({
     try {
       renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "low-power" });
     } catch {
+      onFail();
+      return;
+    }
+
+    // Without a graphics card (a software renderer), the 3D map would load the processor for
+    // little gain: keep the flat map instead.
+    const gl = renderer.getContext();
+    const plain = String(gl.getParameter(gl.RENDERER));
+    const debug = /webkit/i.test(plain) ? gl.getExtension("WEBGL_debug_renderer_info") : null;
+    const name = debug ? String(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL)) : plain;
+    if (/swiftshader|llvmpipe|softpipe|software/i.test(name)) {
+      renderer.dispose();
       onFail();
       return;
     }
@@ -269,7 +281,7 @@ export default function HeroBoardThree({
     let frame = 0;
 
     const size = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
       const width = Math.max(1, Math.floor(canvas.clientWidth * dpr));
       const height = Math.max(1, Math.floor(canvas.clientHeight * dpr));
       if (canvas.width !== width || canvas.height !== height) {

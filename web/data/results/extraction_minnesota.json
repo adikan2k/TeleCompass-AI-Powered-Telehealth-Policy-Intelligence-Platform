@@ -1,6 +1,6 @@
 {
   "jurisdiction": "minnesota",
-  "generated_at": "2026-12-03T19:10:06.513732+00:00",
+  "generated_at": "2026-12-03T20:52:58.054114+00:00",
   "not_legal_advice": "Not legal advice. Sources last fetched 2026-11-27.",
   "run": {
     "id": 12,
@@ -107,7 +107,8 @@
         "cchp": "yes",
         "ours": "yes",
         "outcome": "agree",
-        "how": "yes: an allow rule for live_video. no: a deny rule for it."
+        "how": "yes: an allow rule for live_video. no: a deny rule for it.",
+        "cause": null
       },
       {
         "section": "MEDICAID REIMBURSEMENT",
@@ -116,7 +117,8 @@
         "cchp": "yes",
         "ours": "yes",
         "outcome": "agree",
-        "how": "yes: an allow rule for store_and_forward. no: a deny rule for it."
+        "how": "yes: an allow rule for store_and_forward. no: a deny rule for it.",
+        "cause": null
       },
       {
         "section": "MEDICAID REIMBURSEMENT",
@@ -125,7 +127,8 @@
         "cchp": "yes",
         "ours": "yes",
         "outcome": "agree",
-        "how": "yes: an allow rule for remote_patient_monitoring. no: a deny rule for it."
+        "how": "yes: an allow rule for remote_patient_monitoring. no: a deny rule for it.",
+        "cause": null
       },
       {
         "section": "MEDICAID REIMBURSEMENT",
@@ -134,7 +137,8 @@
         "cchp": "yes",
         "ours": "yes",
         "outcome": "agree",
-        "how": "yes: an allow rule for audio_only. no: a deny rule for it."
+        "how": "yes: an allow rule for audio_only. no: a deny rule for it.",
+        "cause": null
       },
       {
         "section": "PRIVATE PAYER LAW",
@@ -143,7 +147,8 @@
         "cchp": "yes",
         "ours": "yes",
         "outcome": "agree",
-        "how": "yes: any private payer rule that passed the quote check."
+        "how": "yes: any private payer rule that passed the quote check.",
+        "cause": null
       },
       {
         "section": "PRIVATE PAYER LAW",
@@ -152,7 +157,8 @@
         "cchp": "yes",
         "ours": "yes",
         "outcome": "agree",
-        "how": "yes: a rule that requires payment parity. no: a rule that rules it out."
+        "how": "yes: a rule that requires payment parity. no: a rule that rules it out.",
+        "cause": null
       },
       {
         "section": "PROFESSIONAL REQUIREMENTS",
@@ -161,7 +167,8 @@
         "cchp": "yes",
         "ours": "yes",
         "outcome": "agree",
-        "how": "yes: an allow rule with aspect licensure_exception."
+        "how": "yes: an allow rule with aspect licensure_exception.",
+        "cause": null
       },
       {
         "section": "PROFESSIONAL REQUIREMENTS",
@@ -170,37 +177,40 @@
         "cchp": "yes",
         "ours": "yes",
         "outcome": "agree",
-        "how": "yes: a rule that requires consent."
+        "how": "yes: a rule that requires consent.",
+        "cause": null
       },
       {
         "section": "PROFESSIONAL REQUIREMENTS",
         "question": "Licensure Compacts",
         "rule_type": "cross_state_licensure",
         "cchp": [
-          "ASLP-IC",
+          "ASLP",
           "CC",
-          "DDH",
           "IMLC",
           "OT",
-          "PA",
-          "PSYPACT",
-          "SW"
+          "PSYPACT"
         ],
         "ours": [
           "ASLP",
           "CC",
-          "OT",
-          "other"
+          "OT"
         ],
-        "outcome": "wrong",
-        "how": "agree: our verified compact_membership rules name exactly CCHP's compacts."
+        "outcome": "miss",
+        "untracked": [
+          "DDH",
+          "PA",
+          "SW"
+        ],
+        "how": "agree: our verified compact_membership rules name exactly CCHP's compacts, among the ones the extraction can name. Compacts it cannot name are listed under untracked.",
+        "cause": "rules_do_not_answer"
       }
     ],
     "counts": {
       "agree": 8,
       "agree_nothing_found": 0,
-      "miss": 0,
-      "wrong": 1
+      "miss": 1,
+      "wrong": 0
     },
     "matched": 8,
     "total": 9,
@@ -871,7 +881,7 @@
       "quotes_checked": 86,
       "quotes_found_word_for_word": 86,
       "answer_key_matched": 8,
-      "answer_key_wrong": 1,
+      "answer_key_wrong": 0,
       "answer_key_total": 9,
       "review_reviewed": 74,
       "review_right": 57,

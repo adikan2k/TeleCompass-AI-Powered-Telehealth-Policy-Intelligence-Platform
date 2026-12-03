@@ -34,6 +34,7 @@ The decisions that mattered, newest last. Details are in the entries below.
 | D26 | Evals and findings pages read only the results files; Wilson intervals; colour-blind-checked tile map | 2026-11-27 | Logged |
 | D27 | Batch submit reads law only for calls that can still fit, and each statute once; it went over Neon's free 5 GB transfer | 2026-11-27 | Logged |
 | D28 | No paid database: this machine's Postgres is the working record; Neon free only serves the live site, from a slim copy sent by `publish` | 2026-11-27 | Logged |
+| D29 | Better evals: code names why each answer-key line failed; compacts graded only on the ones we can name; a planted-mistake test of the second model with two controls; one labelling page across states | 2026-12-03 | Asked for by Aditya, logged |
 
 From D12 on, decisions are logged here and not approved one by one (rule 2 in `CLAUDE.md`).
 
@@ -56,6 +57,11 @@ Open items:
 - 20 states are read in full; 31 are partly read. Aditya raised the cap to $20.25 on
   2026-12-03 to finish Minnesota, Ohio and Oregon (3 calls, $0.0084). Batch spend: $19.99.
 - The working database lives on one laptop (D28). Keep a dump somewhere else.
+- Planted-mistake test of the second model (D29, 2026-12-03, gpt-6-luna, $0.11): caught 93 of
+  100 planted mistakes, but kept only 11 of 25 unchanged copies shown the same way; asked the
+  very same question again it kept 22 of 25. Its "wrong" leans on the rule's summary, so its
+  flags guide a person and are not a grade. Answer key after the compacts fix: 136 of 186.
+- Human labels across states: `python -m telecompass label all` is ready for Aditya **[ADITYA]**.
 - Extraction stops at the $20 batch cap (Aditya, 2026-11-27): $19.98 spent, about 2,300
   entries unread. M6 covers only states whose every entry was read; a partly read state is
   not graded, not offered for approval and not shown, so an unread entry never looks like
@@ -1117,4 +1123,49 @@ each month (the next pipeline run would trip the limit again).
 **Trade-off.** One more step (`publish`) before changes go live, and the working record is on
 one laptop until a backup habit is in place. In return the project costs nothing to run and the
 live site is protected from whatever the pipeline does.
+
+## D29. Better evals: why lines fail, and does the second model catch mistakes
+
+**Why.** Aditya asked for better evals. The page said how often TeleCompass matched the answer
+key, but not why a line failed, and its "right, per a second model" figure had never been tested:
+nobody knew whether the second model's "wrong" means wrong.
+
+**What.**
+- **Why a line failed.** For each answer-key line that is wrong or missed, plain code follows the
+  line to the index entries on its topics (`LINE_TOPICS` in `grade.py`) and names one cause, in
+  a fixed order: no entry, rules that do not answer, law that says nothing, law not fetched, a
+  site that forbids fetching, an entry not read, or the index itself saying "No Reference
+  Found". A wrong line is always "a rule says the opposite". The summary counts the causes;
+  the evals page shows them and a cause beside every failed line.
+- **Compacts graded fairly.** The extraction can name eight compacts. The index names
+  more (fourteen for Alabama). The compacts line now compares only the eight; the rest are listed as "not tracked"
+  beside the line, and a state whose index names only untracked compacts is not graded on it.
+  "No" in the index means no compacts. Before, every state with an untracked compact counted
+  as a miss.
+- **Planted-mistake test of the second model** (`python -m telecompass reviewer-check`,
+  migration 013, table `reviewer_check`). From rules the second model judged right, plain code
+  picks up to 25 for each kind of change (fixed seed, no rule used twice) and plants one change
+  in a copy: allowed made forbidden, the wrong modality, the wrong profession, dates three years
+  later. The copy goes through the normal review prompt. Two controls: the rule exactly as first
+  reviewed ("repeat"), and an unchanged copy shown the same way as the planted ones ("none").
+  A planted copy's summary is replaced by a neutral sentence, or the summary would give the
+  change away; every copy is shown the same law passages its original was (the passages are
+  picked by the summary, so without this the neutral summary also changed the law shown).
+  Results: caught, kept and repeated, with Wilson intervals, in `summary.json`. Copies exist
+  only in memory and in the check's own table; no rule changes. Hard $1 cap, calls counted
+  and traced like any run.
+- **One labelling page across states** (`python -m telecompass label all`): a fixed-seed
+  sample of three rules from each state read in full, shuffled together, for Aditya to label
+  by hand (rule 6). Nothing is labelled for him.
+
+**Considered.** Asking a third model to judge the second (it only moves the question); planting
+mistakes in summaries (the summary is free text, so whether it changed the meaning is itself a
+judgement); grading compacts on every one the index names (penalises the extraction for compacts its schema
+cannot hold, which says nothing about how well it reads); per-line causes written by a model
+(rule 9: code decides).
+
+**Trade-off.** The causes are a fixed ladder, so a line with two problems shows only the first.
+The planted test covers four kinds of change, not every way a rule can be wrong, and 25 copies
+per kind give wide intervals. The first attempt was stopped after 24 calls ($0.016) when it
+showed the passage problem above; it stays in the table and is not reported.
 

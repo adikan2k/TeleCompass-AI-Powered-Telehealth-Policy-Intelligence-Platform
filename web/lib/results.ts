@@ -30,10 +30,17 @@ export type Summary = {
     all: Accuracy;
     by_rule_type: Record<string, Accuracy & { label: string }>;
     what_it_is: string;
+    why_not_matched: { cause: string; count: number; text: string }[];
   };
   quote_check: Share;
   automated_review: { right: Share; wrong: Share; note: string };
-  human_labels: { labelled: number; right: number; wrong: number; note: string };
+  reviewer_check: ReviewerCheck | null;
+  human_labels: {
+    labelled: number;
+    right: number;
+    wrong: number;
+    note: string;
+  };
   entries: { in_scope: number; by_outcome: Record<string, number> };
   cost_usd: number;
   failures: {
@@ -44,6 +51,9 @@ export type Summary = {
       cchp: KeyAnswer;
       ours: KeyAnswer;
       outcome: string;
+      cause?: string;
+      /** Compacts the index names that the extraction cannot name, so they are not graded. */
+      untracked?: string[];
     }[];
     per_state: {
       jurisdiction: string;
@@ -53,6 +63,26 @@ export type Summary = {
       entries_without_rules: number;
     }[];
   };
+};
+
+/** The planted-mistake test of the second model (D29). */
+export type ReviewerCheck = {
+  run_id: number;
+  model: string;
+  ran_at: string;
+  caught: Share;
+  kept: Share;
+  repeated: Share;
+  by_plant: {
+    planted: string;
+    text: string;
+    asked: number;
+    right: number;
+    wrong: number;
+    cannot_tell: number;
+  }[];
+  cost_usd: number;
+  note: string;
 };
 
 export type Answer = {
@@ -87,7 +117,13 @@ export function percent(value: number | null, digits = 0): string {
   // Never round a share that is not exact to 0% or 100%: 2885 of 2889 reads 99.9%, not 100%.
   let shown = digits;
   const rounded = () => Number((value * 100).toFixed(shown));
-  while (shown < 2 && value > 0 && value < 1 && (rounded() === 0 || rounded() === 100)) shown += 1;
+  while (
+    shown < 2 &&
+    value > 0 &&
+    value < 1 &&
+    (rounded() === 0 || rounded() === 100)
+  )
+    shown += 1;
   return `${(value * 100).toFixed(shown)}%`;
 }
 
@@ -104,7 +140,9 @@ export function answerText(value: KeyAnswer): string {
 export function placeName(key: string): string {
   return key
     .split("-")
-    .map((part) => (part === "of" ? part : part[0].toUpperCase() + part.slice(1)))
+    .map((part) =>
+      part === "of" ? part : part[0].toUpperCase() + part.slice(1),
+    )
     .join(" ");
 }
 
@@ -142,7 +180,10 @@ export const QUESTIONS = [
 
 export type Question = (typeof QUESTIONS)[number];
 
-export function answerFor(state: StateRow, question: Question): Answer | undefined {
+export function answerFor(
+  state: StateRow,
+  question: Question,
+): Answer | undefined {
   return state.answers[question.visit]?.[question.line];
 }
 

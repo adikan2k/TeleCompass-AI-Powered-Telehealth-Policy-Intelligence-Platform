@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T19:10:06+00:00",
+  "generated_at": "2026-12-03T20:52:58+00:00",
   "not_legal_advice": "Not legal advice.",
   "states": 20,
   "state_list": [
@@ -27,18 +27,18 @@
   "answer_key": {
     "all": {
       "matched": {
-        "count": 135,
+        "count": 136,
         "total": 186,
-        "share": 0.7258,
-        "low": 0.6576,
-        "high": 0.7849
+        "share": 0.7312,
+        "low": 0.6633,
+        "high": 0.7897
       },
       "wrong": {
-        "count": 15,
+        "count": 6,
         "total": 186,
-        "share": 0.0806,
-        "low": 0.0495,
-        "high": 0.1288
+        "share": 0.0323,
+        "low": 0.0149,
+        "high": 0.0686
       },
       "silent": {
         "count": 48,
@@ -48,10 +48,10 @@
         "high": 0.3254
       },
       "outcomes": {
-        "agree": 113,
+        "agree": 114,
         "agree_nothing_found": 22,
-        "miss": 36,
-        "wrong": 15
+        "miss": 44,
+        "wrong": 6
       }
     },
     "by_rule_type": {
@@ -88,18 +88,18 @@
       "cross_state_licensure": {
         "label": "Cross-state licensure and registration",
         "matched": {
-          "count": 19,
+          "count": 20,
           "total": 47,
-          "share": 0.4043,
-          "low": 0.2764,
-          "high": 0.5466
+          "share": 0.4255,
+          "low": 0.2951,
+          "high": 0.5672
         },
         "wrong": {
-          "count": 12,
+          "count": 3,
           "total": 47,
-          "share": 0.2553,
-          "low": 0.1525,
-          "high": 0.3951
+          "share": 0.0638,
+          "low": 0.0219,
+          "high": 0.1716
         },
         "silent": {
           "count": 11,
@@ -109,10 +109,10 @@
           "high": 0.3722
         },
         "outcomes": {
-          "agree": 14,
+          "agree": 15,
           "agree_nothing_found": 5,
-          "miss": 16,
-          "wrong": 12
+          "miss": 24,
+          "wrong": 3
         }
       },
       "medicaid_modality": {
@@ -176,6 +176,43 @@
         }
       }
     },
+    "why_not_matched": [
+      {
+        "cause": "rules_do_not_answer",
+        "count": 23,
+        "text": "The law was read and gave rules, but none answers this question."
+      },
+      {
+        "cause": "law_says_nothing",
+        "count": 13,
+        "text": "The law was read and says nothing on this point."
+      },
+      {
+        "cause": "rules_disagree",
+        "count": 6,
+        "text": "A rule we hold says the opposite of the index."
+      },
+      {
+        "cause": "no_entry",
+        "count": 4,
+        "text": "The index has no entry on this point to follow to the law."
+      },
+      {
+        "cause": "law_not_fetched",
+        "count": 2,
+        "text": "The cited law could not be fetched (a dead or unreachable link)."
+      },
+      {
+        "cause": "site_forbids",
+        "count": 1,
+        "text": "The cited law is on a site that forbids automated fetching."
+      },
+      {
+        "cause": "not_read",
+        "count": 1,
+        "text": "The entry could not be read (no source given, or the model call failed)."
+      }
+    ],
     "what_it_is": "CCHP's own yes or no answers for each state ('At a Glance'), set against what TeleCompass derives from the law it read. 'Matched' counts agreement, including both sides finding nothing; 'silent' counts lines where TeleCompass holds no rule."
   },
   "quote_check": {
@@ -229,23 +266,26 @@
         "section": "PROFESSIONAL REQUIREMENTS",
         "question": "Licensure Compacts",
         "cchp": [
-          "ASLP-IC",
-          "AT",
+          "ASLP",
           "CC",
-          "DLC",
           "EMS",
           "IMLC",
           "NLC",
           "OT",
-          "PA",
           "PSYPACT",
-          "PT",
+          "PT"
+        ],
+        "ours": [],
+        "outcome": "miss",
+        "cause": "no_entry",
+        "untracked": [
+          "AT",
+          "DLC",
+          "PA",
           "RCIC",
           "SPC",
           "SW"
-        ],
-        "ours": [],
-        "outcome": "miss"
+        ]
       },
       {
         "jurisdiction": "alaska",
@@ -253,7 +293,8 @@
         "question": "Live Video",
         "cchp": "yes",
         "ours": "silent",
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "law_says_nothing"
       },
       {
         "jurisdiction": "alaska",
@@ -261,7 +302,8 @@
         "question": "Store-and-Forward",
         "cchp": "yes",
         "ours": "silent",
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "law_says_nothing"
       },
       {
         "jurisdiction": "alaska",
@@ -269,7 +311,8 @@
         "question": "Audio Only",
         "cchp": "yes",
         "ours": "silent",
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "law_says_nothing"
       },
       {
         "jurisdiction": "alaska",
@@ -277,7 +320,8 @@
         "question": "Law Exists",
         "cchp": "yes",
         "ours": "silent",
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "law_says_nothing"
       },
       {
         "jurisdiction": "alaska",
@@ -285,7 +329,8 @@
         "question": "Limited Licensure Exceptions",
         "cchp": "yes",
         "ours": "silent",
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "law_says_nothing"
       },
       {
         "jurisdiction": "alaska",
@@ -293,7 +338,8 @@
         "question": "Consent Requirements",
         "cchp": "yes",
         "ours": "silent",
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "no_entry"
       },
       {
         "jurisdiction": "alaska",
@@ -302,37 +348,42 @@
         "cchp": [
           "ASLP",
           "IMLC",
-          "PA",
           "PSYPACT",
-          "PT",
-          "SW"
+          "PT"
         ],
         "ours": [
           "IMLC",
-          "PT",
-          "other"
+          "PT"
         ],
-        "outcome": "wrong"
+        "outcome": "miss",
+        "cause": "rules_do_not_answer",
+        "untracked": [
+          "PA",
+          "SW"
+        ]
       },
       {
         "jurisdiction": "arizona",
         "section": "PROFESSIONAL REQUIREMENTS",
         "question": "Licensure Compacts",
         "cchp": [
-          "ASLP-IC",
+          "ASLP",
           "CC",
           "IMLC",
           "NLC",
           "OT",
           "PSYPACT",
-          "PT",
-          "SW"
+          "PT"
         ],
         "ours": [
           "CC",
           "PT"
         ],
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "rules_do_not_answer",
+        "untracked": [
+          "SW"
+        ]
       },
       {
         "jurisdiction": "arkansas",
@@ -340,7 +391,8 @@
         "question": "Live Video",
         "cchp": "yes",
         "ours": "silent",
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "rules_do_not_answer"
       },
       {
         "jurisdiction": "arkansas",
@@ -348,7 +400,8 @@
         "question": "Store-and-Forward",
         "cchp": "yes",
         "ours": "silent",
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "law_says_nothing"
       },
       {
         "jurisdiction": "arkansas",
@@ -356,7 +409,8 @@
         "question": "Remote Patient Monitoring",
         "cchp": "yes",
         "ours": "silent",
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "law_says_nothing"
       },
       {
         "jurisdiction": "arkansas",
@@ -364,35 +418,38 @@
         "question": "Payment Parity",
         "cchp": "no",
         "ours": "yes",
-        "outcome": "wrong"
+        "outcome": "wrong",
+        "cause": "rules_disagree"
       },
       {
         "jurisdiction": "arkansas",
         "section": "PROFESSIONAL REQUIREMENTS",
         "question": "Licensure Compacts",
         "cchp": [
-          "ASLP-IC",
+          "ASLP",
           "CC",
-          "DC",
-          "DDH",
           "EMS",
           "IMLC",
-          "IMpact",
           "NLC",
           "OT",
-          "PA",
           "PSYPACT",
-          "PT",
-          "SW"
+          "PT"
         ],
         "ours": [
           "CC",
           "EMS",
           "IMLC",
-          "PT",
-          "other"
+          "PT"
         ],
-        "outcome": "wrong"
+        "outcome": "miss",
+        "cause": "rules_do_not_answer",
+        "untracked": [
+          "DC",
+          "DDH",
+          "IMpact",
+          "PA",
+          "SW"
+        ]
       },
       {
         "jurisdiction": "california",
@@ -400,7 +457,8 @@
         "question": "Law Exists",
         "cchp": "yes",
         "ours": "silent",
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "law_not_fetched"
       },
       {
         "jurisdiction": "california",
@@ -408,17 +466,8 @@
         "question": "Payment Parity",
         "cchp": "yes",
         "ours": "silent",
-        "outcome": "miss"
-      },
-      {
-        "jurisdiction": "california",
-        "section": "PROFESSIONAL REQUIREMENTS",
-        "question": "Licensure Compacts",
-        "cchp": [
-          "No"
-        ],
-        "ours": [],
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "law_not_fetched"
       },
       {
         "jurisdiction": "colorado",
@@ -426,7 +475,8 @@
         "question": "Live Video",
         "cchp": "yes",
         "ours": "silent",
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "law_says_nothing"
       },
       {
         "jurisdiction": "colorado",
@@ -434,7 +484,8 @@
         "question": "Store-and-Forward",
         "cchp": "yes",
         "ours": "silent",
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "law_says_nothing"
       },
       {
         "jurisdiction": "colorado",
@@ -442,7 +493,8 @@
         "question": "Remote Patient Monitoring",
         "cchp": "yes",
         "ours": "silent",
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "rules_do_not_answer"
       },
       {
         "jurisdiction": "colorado",
@@ -450,7 +502,8 @@
         "question": "Audio Only",
         "cchp": "yes",
         "ours": "silent",
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "rules_do_not_answer"
       },
       {
         "jurisdiction": "colorado",
@@ -458,7 +511,8 @@
         "question": "Payment Parity",
         "cchp": "yes",
         "ours": "silent",
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "rules_do_not_answer"
       },
       {
         "jurisdiction": "colorado",
@@ -466,7 +520,8 @@
         "question": "Limited Licensure Exceptions",
         "cchp": "yes",
         "ours": "silent",
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "rules_do_not_answer"
       },
       {
         "jurisdiction": "colorado",
@@ -474,32 +529,35 @@
         "question": "Telehealth Specific License/Registration Process",
         "cchp": "yes",
         "ours": "silent",
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "rules_do_not_answer"
       },
       {
         "jurisdiction": "colorado",
         "section": "PROFESSIONAL REQUIREMENTS",
         "question": "Licensure Compacts",
         "cchp": [
-          "ASLP-IC",
+          "ASLP",
           "CC",
-          "DDH",
           "EMS",
           "IMLC",
           "NLC",
           "OT",
-          "PA",
           "PSYPACT",
-          "PT",
-          "SPC",
-          "SW"
+          "PT"
         ],
         "ours": [
           "CC",
-          "PT",
-          "other"
+          "PT"
         ],
-        "outcome": "wrong"
+        "outcome": "miss",
+        "cause": "rules_do_not_answer",
+        "untracked": [
+          "DDH",
+          "PA",
+          "SPC",
+          "SW"
+        ]
       },
       {
         "jurisdiction": "connecticut",
@@ -507,7 +565,8 @@
         "question": "Telehealth Specific License/Registration Process",
         "cchp": "no",
         "ours": "yes",
-        "outcome": "wrong"
+        "outcome": "wrong",
+        "cause": "rules_disagree"
       },
       {
         "jurisdiction": "connecticut",
@@ -517,43 +576,47 @@
           "CC",
           "IMLC",
           "NLC",
-          "PA",
           "PSYPACT",
-          "PT",
-          "SW"
+          "PT"
         ],
         "ours": [
           "CC",
           "IMLC",
           "PSYPACT",
-          "PT",
-          "other"
+          "PT"
         ],
-        "outcome": "wrong"
+        "outcome": "miss",
+        "cause": "rules_do_not_answer",
+        "untracked": [
+          "PA",
+          "SW"
+        ]
       },
       {
         "jurisdiction": "delaware",
         "section": "PROFESSIONAL REQUIREMENTS",
         "question": "Licensure Compacts",
         "cchp": [
-          "APRN",
-          "ASLP-IC",
+          "ASLP",
           "CC",
           "EMS",
           "IMLC",
           "NLC",
-          "OTC",
-          "PA",
           "PSYPACT",
-          "PT",
-          "SW"
+          "PT"
         ],
         "ours": [
           "CC",
-          "PT",
-          "other"
+          "PT"
         ],
-        "outcome": "wrong"
+        "outcome": "miss",
+        "cause": "rules_do_not_answer",
+        "untracked": [
+          "APRN",
+          "OTC",
+          "PA",
+          "SW"
+        ]
       },
       {
         "jurisdiction": "district-of-columbia",
@@ -561,7 +624,8 @@
         "question": "Store-and-Forward",
         "cchp": "yes",
         "ours": "no",
-        "outcome": "wrong"
+        "outcome": "wrong",
+        "cause": "rules_disagree"
       },
       {
         "jurisdiction": "district-of-columbia",
@@ -569,7 +633,8 @@
         "question": "Limited Licensure Exceptions",
         "cchp": "yes",
         "ours": "silent",
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "no_entry"
       },
       {
         "jurisdiction": "district-of-columbia",
@@ -585,7 +650,9 @@
           "CC",
           "IMLC"
         ],
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "rules_do_not_answer",
+        "untracked": []
       },
       {
         "jurisdiction": "florida",
@@ -593,7 +660,8 @@
         "question": "Store-and-Forward",
         "cchp": "yes",
         "ours": "silent",
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "site_forbids"
       },
       {
         "jurisdiction": "florida",
@@ -610,7 +678,9 @@
         "ours": [
           "CC"
         ],
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "rules_do_not_answer",
+        "untracked": []
       },
       {
         "jurisdiction": "georgia",
@@ -618,32 +688,35 @@
         "question": "Telehealth Specific License/Registration Process",
         "cchp": "yes",
         "ours": "silent",
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "rules_do_not_answer"
       },
       {
         "jurisdiction": "georgia",
         "section": "PROFESSIONAL REQUIREMENTS",
         "question": "Licensure Compacts",
         "cchp": [
-          "ASLP-IC",
+          "ASLP",
           "CC",
-          "DLC",
           "EMS",
           "IMLC",
           "NLC",
           "OT",
           "PSYPACT",
-          "PT",
-          "SPC",
-          "SW"
+          "PT"
         ],
         "ours": [
           "CC",
           "EMS",
-          "PT",
-          "other"
+          "PT"
         ],
-        "outcome": "wrong"
+        "outcome": "miss",
+        "cause": "rules_do_not_answer",
+        "untracked": [
+          "DLC",
+          "SPC",
+          "SW"
+        ]
       },
       {
         "jurisdiction": "hawaii",
@@ -651,7 +724,8 @@
         "question": "Audio Only",
         "cchp": "yes",
         "ours": "no",
-        "outcome": "wrong"
+        "outcome": "wrong",
+        "cause": "rules_disagree"
       },
       {
         "jurisdiction": "hawaii",
@@ -661,14 +735,16 @@
           "IMLC"
         ],
         "ours": [],
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "not_read",
+        "untracked": []
       },
       {
         "jurisdiction": "idaho",
         "section": "PROFESSIONAL REQUIREMENTS",
         "question": "Licensure Compacts",
         "cchp": [
-          "ASLP-IC",
+          "ASLP",
           "EMS",
           "IMLC",
           "NLC",
@@ -677,7 +753,9 @@
         "ours": [
           "IMLC"
         ],
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "rules_do_not_answer",
+        "untracked": []
       },
       {
         "jurisdiction": "illinois",
@@ -685,7 +763,8 @@
         "question": "Payment Parity",
         "cchp": "yes",
         "ours": "silent",
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "rules_do_not_answer"
       },
       {
         "jurisdiction": "illinois",
@@ -693,7 +772,8 @@
         "question": "Limited Licensure Exceptions",
         "cchp": "yes",
         "ours": "silent",
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "rules_do_not_answer"
       },
       {
         "jurisdiction": "illinois",
@@ -704,7 +784,9 @@
           "PSYPACT"
         ],
         "ours": [],
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "law_says_nothing",
+        "untracked": []
       },
       {
         "jurisdiction": "indiana",
@@ -712,7 +794,8 @@
         "question": "Law Exists",
         "cchp": "yes",
         "ours": "silent",
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "law_says_nothing"
       },
       {
         "jurisdiction": "indiana",
@@ -720,14 +803,15 @@
         "question": "Telehealth Specific License/Registration Process",
         "cchp": "no",
         "ours": "yes",
-        "outcome": "wrong"
+        "outcome": "wrong",
+        "cause": "rules_disagree"
       },
       {
         "jurisdiction": "indiana",
         "section": "PROFESSIONAL REQUIREMENTS",
         "question": "Licensure Compacts",
         "cchp": [
-          "ASLP-IC",
+          "ASLP",
           "CC",
           "EMS",
           "IMLC",
@@ -740,7 +824,9 @@
           "CC",
           "PT"
         ],
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "rules_do_not_answer",
+        "untracked": []
       },
       {
         "jurisdiction": "iowa",
@@ -748,7 +834,8 @@
         "question": "Store-and-Forward",
         "cchp": "yes",
         "ours": "silent",
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "law_says_nothing"
       },
       {
         "jurisdiction": "iowa",
@@ -756,33 +843,36 @@
         "question": "Remote Patient Monitoring",
         "cchp": "yes",
         "ours": "silent",
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "law_says_nothing"
       },
       {
         "jurisdiction": "iowa",
         "section": "PROFESSIONAL REQUIREMENTS",
         "question": "Licensure Compacts",
         "cchp": [
-          "ASLP-IC",
-          "AT",
+          "ASLP",
           "CC",
-          "DDH",
-          "DTC",
           "EMS",
           "IMLC",
           "NLC",
           "OT",
-          "PA",
-          "PT",
-          "RCIC",
-          "SW"
+          "PT"
         ],
         "ours": [
           "CC",
-          "PT",
-          "other"
+          "PT"
         ],
-        "outcome": "wrong"
+        "outcome": "miss",
+        "cause": "rules_do_not_answer",
+        "untracked": [
+          "AT",
+          "DDH",
+          "DTC",
+          "PA",
+          "RCIC",
+          "SW"
+        ]
       },
       {
         "jurisdiction": "kansas",
@@ -790,78 +880,86 @@
         "question": "Limited Licensure Exceptions",
         "cchp": "no",
         "ours": "yes",
-        "outcome": "wrong"
+        "outcome": "wrong",
+        "cause": "rules_disagree"
       },
       {
         "jurisdiction": "kansas",
         "section": "PROFESSIONAL REQUIREMENTS",
         "question": "Licensure Compacts",
         "cchp": [
-          "ASLP-IC",
-          "AT",
+          "ASLP",
           "CC",
-          "DDH",
-          "DTC",
           "EMS",
           "IMLC",
           "NLC",
           "OT",
-          "PA",
           "PSYPACT",
-          "PT",
-          "RCIC",
-          "SPC",
-          "SW"
+          "PT"
         ],
         "ours": [
           "CC",
-          "PT",
-          "other"
+          "PT"
         ],
-        "outcome": "wrong"
+        "outcome": "miss",
+        "cause": "rules_do_not_answer",
+        "untracked": [
+          "AT",
+          "DDH",
+          "DTC",
+          "PA",
+          "RCIC",
+          "SPC",
+          "SW"
+        ]
       },
       {
         "jurisdiction": "minnesota",
         "section": "PROFESSIONAL REQUIREMENTS",
         "question": "Licensure Compacts",
         "cchp": [
-          "ASLP-IC",
+          "ASLP",
           "CC",
-          "DDH",
           "IMLC",
           "OT",
-          "PA",
-          "PSYPACT",
-          "SW"
+          "PSYPACT"
         ],
         "ours": [
           "ASLP",
           "CC",
-          "OT",
-          "other"
+          "OT"
         ],
-        "outcome": "wrong"
+        "outcome": "miss",
+        "cause": "rules_do_not_answer",
+        "untracked": [
+          "DDH",
+          "PA",
+          "SW"
+        ]
       },
       {
         "jurisdiction": "ohio",
         "section": "PROFESSIONAL REQUIREMENTS",
         "question": "Licensure Compacts",
         "cchp": [
-          "ASLP-IC",
+          "ASLP",
           "CC",
-          "DTC",
-          "Dental Compact",
           "IMLC",
-          "IMPact",
           "NLC",
           "OT",
-          "PA",
           "PSYPACT",
-          "PT",
-          "SW"
+          "PT"
         ],
         "ours": [],
-        "outcome": "miss"
+        "outcome": "miss",
+        "cause": "no_entry",
+        "untracked": [
+          "DTC",
+          "Dental Compact",
+          "IMPact",
+          "PA",
+          "SW"
+        ]
       }
     ],
     "per_state": [
@@ -876,7 +974,7 @@
         "jurisdiction": "alaska",
         "matched": 2,
         "total": 9,
-        "wrong": 1,
+        "wrong": 0,
         "entries_without_rules": 35
       },
       {
@@ -890,12 +988,12 @@
         "jurisdiction": "arkansas",
         "matched": 4,
         "total": 9,
-        "wrong": 2,
+        "wrong": 1,
         "entries_without_rules": 22
       },
       {
         "jurisdiction": "california",
-        "matched": 7,
+        "matched": 8,
         "total": 10,
         "wrong": 0,
         "entries_without_rules": 47
@@ -904,21 +1002,21 @@
         "jurisdiction": "colorado",
         "matched": 2,
         "total": 10,
-        "wrong": 1,
+        "wrong": 0,
         "entries_without_rules": 93
       },
       {
         "jurisdiction": "connecticut",
         "matched": 8,
         "total": 10,
-        "wrong": 2,
+        "wrong": 1,
         "entries_without_rules": 10
       },
       {
         "jurisdiction": "delaware",
         "matched": 9,
         "total": 10,
-        "wrong": 1,
+        "wrong": 0,
         "entries_without_rules": 5
       },
       {
@@ -939,7 +1037,7 @@
         "jurisdiction": "georgia",
         "matched": 7,
         "total": 9,
-        "wrong": 1,
+        "wrong": 0,
         "entries_without_rules": 20
       },
       {
@@ -974,21 +1072,21 @@
         "jurisdiction": "iowa",
         "matched": 5,
         "total": 8,
-        "wrong": 1,
+        "wrong": 0,
         "entries_without_rules": 9
       },
       {
         "jurisdiction": "kansas",
         "matched": 7,
         "total": 9,
-        "wrong": 2,
+        "wrong": 1,
         "entries_without_rules": 6
       },
       {
         "jurisdiction": "minnesota",
         "matched": 8,
         "total": 9,
-        "wrong": 1,
+        "wrong": 0,
         "entries_without_rules": 7
       },
       {
@@ -1006,5 +1104,83 @@
         "entries_without_rules": 2
       }
     ]
+  },
+  "reviewer_check": {
+    "run_id": 57,
+    "model": "gpt-6-luna",
+    "ran_at": "2026-12-03T20:45:41.599025+00:00",
+    "caught": {
+      "count": 93,
+      "total": 100,
+      "share": 0.93,
+      "low": 0.8625,
+      "high": 0.9657
+    },
+    "kept": {
+      "count": 11,
+      "total": 25,
+      "share": 0.44,
+      "low": 0.2667,
+      "high": 0.6293
+    },
+    "repeated": {
+      "count": 22,
+      "total": 25,
+      "share": 0.88,
+      "low": 0.7004,
+      "high": 0.9583
+    },
+    "by_plant": [
+      {
+        "planted": "repeat",
+        "text": "The rule exactly as first reviewed (control): should stay right",
+        "asked": 25,
+        "right": 22,
+        "wrong": 3,
+        "cannot_tell": 0
+      },
+      {
+        "planted": "none",
+        "text": "Unchanged, with the neutral summary (control): should stay right",
+        "asked": 25,
+        "right": 11,
+        "wrong": 13,
+        "cannot_tell": 1
+      },
+      {
+        "planted": "effect",
+        "text": "Allowed made forbidden, or the reverse",
+        "asked": 25,
+        "right": 4,
+        "wrong": 21,
+        "cannot_tell": 0
+      },
+      {
+        "planted": "modality",
+        "text": "The wrong modality (video, phone, store-and-forward, monitoring)",
+        "asked": 25,
+        "right": 1,
+        "wrong": 23,
+        "cannot_tell": 1
+      },
+      {
+        "planted": "profession",
+        "text": "The wrong profession",
+        "asked": 25,
+        "right": 0,
+        "wrong": 25,
+        "cannot_tell": 0
+      },
+      {
+        "planted": "dates",
+        "text": "In force three years later",
+        "asked": 25,
+        "right": 1,
+        "wrong": 24,
+        "cannot_tell": 0
+      }
+    ],
+    "cost_usd": 0.10631,
+    "note": "Copies of rules the second model had judged right, each with one planted change, plus two kinds of unchanged copy. 'Caught' is the share of changed copies it called wrong; 'kept' is the share of unchanged copies (same neutral summary) it still called right; 'repeated' is the share it called right again when asked the very same question as before. Caught means little unless kept is high."
   }
 }

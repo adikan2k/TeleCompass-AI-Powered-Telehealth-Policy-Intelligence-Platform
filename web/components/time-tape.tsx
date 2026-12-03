@@ -93,7 +93,10 @@ export function TimeTape({
         <div className="min-w-0">
           <p className="text-[13px] text-ink-soft">The law in force on</p>
           <p className="flex flex-wrap items-baseline gap-x-2 text-[34px] leading-none font-medium tracking-[-0.03em] sm:text-[40px]">
-            <span>{monthName(value)}</span>
+            {/* Keyed on the month, so a new month rolls in from below its line. */}
+            <span key={monthName(value)} className="tc-roll">
+              {monthName(value)}
+            </span>
             <Counter
               value={yearOf(value)}
               format={{ useGrouping: false }}
@@ -129,10 +132,12 @@ export function TimeTape({
                   className={`absolute bottom-1 whitespace-nowrap text-[12px] leading-none text-ink ${right ? "-translate-x-full pr-1.5" : "pl-1.5"}`}
                   style={{ left: position(mark.index) }}
                 >
-                  <span className="font-mono">{shortMonth(mark.date)}</span>
-                  <span className="text-ink-soft">
-                    {" "}
-                    · {mark.count} {mark.count === 1 ? "rule" : "rules"}
+                  <span className="tc-roll">
+                    <span className="font-mono">{shortMonth(mark.date)}</span>
+                    <span className="text-ink-soft">
+                      {" "}
+                      · {mark.count} {mark.count === 1 ? "rule" : "rules"}
+                    </span>
                   </span>
                 </span>
               );
@@ -147,6 +152,16 @@ export function TimeTape({
                 />
               ) : null}
               <div className="absolute inset-x-[7px] top-1/2 h-px bg-rule-strong" />
+              {/* The stretch between today and the chosen month. It glides as the date moves
+                  (transform only, so nothing else on the page shifts). */}
+              {todayIndex !== null ? (
+                <div
+                  className="tc-glide absolute top-1/2 left-[7px] h-1.5 w-[calc(100%-14px)] origin-left -translate-y-1/2 bg-signal/30"
+                  style={{
+                    transform: `translateX(${(Math.min(todayIndex, index) / (MONTHS - 1)) * 100}%) scaleX(${Math.abs(index - todayIndex) / (MONTHS - 1)})`,
+                  }}
+                />
+              ) : null}
               {Array.from({ length: MONTHS }, (_, i) => (
                 <span
                   key={i}
@@ -161,6 +176,16 @@ export function TimeTape({
                   style={{ left: position(mark.index) }}
                 />
               ))}
+              {/* Landing on a change point opens a ring from it, once. */}
+              {markIndexes
+                .filter((mark) => mark.index === index)
+                .map((mark) => (
+                  <span
+                    key={`${mark.date}-${value}`}
+                    className="tc-ping absolute top-1/2 size-5 rounded-full border-2 border-signal"
+                    style={{ left: position(mark.index) }}
+                  />
+                ))}
               {todayIndex !== null ? (
                 <span
                   className="absolute bottom-0 size-0 -translate-x-1/2 border-x-[5px] border-b-[7px] border-x-transparent border-b-ink"
@@ -187,7 +212,7 @@ export function TimeTape({
             {Array.from({ length: MONTHS }, (_, i) => (
               <span
                 key={i}
-                className={`absolute -translate-x-1/2 font-mono ${i === index ? "font-semibold text-ink" : ""}`}
+                className={`absolute -translate-x-1/2 font-mono transition-colors duration-200 ${i === index ? "font-semibold text-ink" : ""}`}
                 style={{ left: position(i) }}
               >
                 {MONTH_LETTERS[i % 12]}

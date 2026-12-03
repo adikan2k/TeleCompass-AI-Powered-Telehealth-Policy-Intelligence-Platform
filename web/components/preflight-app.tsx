@@ -249,8 +249,9 @@ export function PreflightApp() {
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[21rem_minmax(0,1fr)] lg:gap-8">
       <form
+        id="visit"
         aria-labelledby="visit-heading"
-        className="order-2 space-y-5 border border-rule bg-sheet p-4 sm:p-5 lg:sticky lg:top-4 lg:order-1"
+        className="scroll-mt-6 order-2 space-y-5 border border-rule bg-sheet p-4 sm:p-5 lg:sticky lg:top-4 lg:order-1"
         onSubmit={(event) => {
           event.preventDefault();
           setUserChecked(true);
@@ -391,10 +392,10 @@ export function PreflightApp() {
           <button
             type="submit"
             disabled={!options}
-            className="press notch-lg flex min-h-12 w-full items-center justify-between bg-ink px-4 text-[16px] font-semibold text-white hover:bg-[#23332f] disabled:opacity-50"
+            className="press group notch-lg flex min-h-12 w-full items-center justify-between bg-ink px-4 text-[16px] font-semibold text-white hover:bg-[#23332f] disabled:opacity-50"
           >
             Check this visit
-            <svg viewBox="0 0 20 20" className="size-4" aria-hidden="true">
+            <svg viewBox="0 0 20 20" className="tc-nudge size-4" aria-hidden="true">
               <path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" />
             </svg>
           </button>

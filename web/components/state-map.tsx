@@ -1,28 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { VERDICTS, VerdictGlyph, VerdictTag } from "@/components/verdict";
 import type { Verdict } from "@/lib/api";
 import { type Answer, answerFor, comparison, QUESTIONS, type Question } from "@/lib/results";
 import { STATE_NAMES } from "@/lib/states";
-
-// Every state as an equal tile on a 12 x 8 grid, roughly where it sits on a map. Equal tiles
-// keep Rhode Island as readable as Texas, which a drawn map would not.
-const TILES: Record<string, [number, number]> = {
-  AK: [0, 0], ME: [11, 0],
-  WI: [6, 1], VT: [10, 1], NH: [11, 1],
-  WA: [1, 2], ID: [2, 2], MT: [3, 2], ND: [4, 2], MN: [5, 2], IL: [6, 2], MI: [7, 2],
-  NY: [9, 2], MA: [10, 2],
-  OR: [1, 3], NV: [2, 3], WY: [3, 3], SD: [4, 3], IA: [5, 3], IN: [6, 3], OH: [7, 3],
-  PA: [8, 3], NJ: [9, 3], CT: [10, 3], RI: [11, 3],
-  CA: [1, 4], UT: [2, 4], CO: [3, 4], NE: [4, 4], MO: [5, 4], KY: [6, 4], WV: [7, 4],
-  VA: [8, 4], MD: [9, 4], DE: [10, 4],
-  AZ: [2, 5], NM: [3, 5], KS: [4, 5], AR: [5, 5], TN: [6, 5], NC: [7, 5], SC: [8, 5],
-  DC: [9, 5],
-  OK: [4, 6], LA: [5, 6], MS: [6, 6], AL: [7, 6], GA: [8, 6],
-  HI: [0, 7], TX: [4, 7], FL: [9, 7],
-}; // prettier-ignore
+import { TILES } from "@/lib/tiles";
 
 // Fills checked with the dataviz validator for colour-blind separation (all pairs pass).
 // "Silent" has no fill at all: an outlined tile with a dotted ring, like its glyph.
@@ -60,8 +44,9 @@ function Tile({
       onFocus={onPick}
       aria-label={`${code} ${STATE_NAMES[code]}: ${label}`}
       aria-pressed={active}
+      data-tile={`${x},${y}`}
       style={{ gridColumn: x + 1, gridRow: y + 1 }}
-      className={`press relative flex aspect-square min-w-0 flex-col items-center justify-center gap-0.5 font-mono text-[12px] leading-none font-semibold sm:text-[13px] ${look} ${ink} ${active ? "z-10 outline-2 outline-offset-2 outline-ink" : "hover:z-10 hover:outline-2 hover:outline-offset-1 hover:outline-rule-strong"}`}
+      className={`press tc-lift-hover relative flex aspect-square min-w-0 flex-col items-center justify-center gap-0.5 font-mono text-[12px] leading-none font-semibold sm:text-[13px] ${look} ${ink} ${active ? "z-10 outline-2 outline-offset-2 outline-ink" : "hover:z-10 hover:outline-2 hover:outline-offset-1 hover:outline-rule-strong"}`}
     >
       {code}
       {answer ? (
@@ -81,6 +66,28 @@ export function StateMap() {
   const pickedAnswer = pickedState ? answerFor(pickedState, question) : undefined;
   const read = comparison.states.length;
   const places = Object.keys(TILES).length;
+  const board = useRef<HTMLDivElement>(null);
+
+  // When the question changes (and once on load), the tiles turn over like a split-flap board,
+  // in a wave from west to east. Only the tile's vertical scale moves: its colour and its words
+  // are already the new answer, so every frame reads correctly. Web Animations, on the `scale`
+  // property, so it never fights the press feedback on `transform`. Still with reduced motion.
+  useEffect(() => {
+    const root = board.current;
+    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const running = [...root.querySelectorAll<HTMLElement>("[data-tile]")].map((tile) => {
+      const [x, y] = (tile.dataset.tile ?? "0,0").split(",").map(Number);
+      return tile.animate(
+        [
+          { scale: "1 0.06", offset: 0 },
+          { scale: "1 1.08", offset: 0.7 },
+          { scale: "1 1", offset: 1 },
+        ],
+        { duration: 380, delay: (x + y * 0.5) * 24, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "backwards" },
+      );
+    });
+    return () => running.forEach((animation) => animation.cancel());
+  }, [question.id]);
 
   return (
     <div className="space-y-5">
@@ -113,7 +120,7 @@ export function StateMap() {
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,46rem)_minmax(18rem,1fr)] lg:gap-6">
         <div role="tabpanel" aria-label={question.ask} className="border border-rule bg-sheet p-3 sm:p-5">
           <p className="mb-4 text-[17px] leading-snug font-medium sm:text-[19px]">{question.ask}</p>
-          <div className="grid grid-cols-12 gap-[2px] sm:gap-[3px]">
+          <div ref={board} className="grid grid-cols-12 gap-[2px] sm:gap-[3px]">
             {Object.keys(TILES).map((code) => {
               const state = byCode.get(code);
               return (
@@ -151,10 +158,14 @@ export function StateMap() {
 
         <aside aria-live="polite" className="border border-rule bg-sheet lg:sticky lg:top-4">
           <div className="flex items-baseline justify-between gap-3 border-b border-rule px-4 py-3 sm:px-5">
-            <h3 className="text-[20px] font-semibold tracking-[-0.01em]">{STATE_NAMES[picked]}</h3>
+            <h3 className="text-[20px] font-semibold tracking-[-0.01em]">
+              <span key={picked} className="tc-roll">
+                {STATE_NAMES[picked]}
+              </span>
+            </h3>
             <span className="font-mono text-[13px] text-ink-soft">{picked}</span>
           </div>
-          <div className="space-y-4 px-4 py-4 sm:px-5">
+          <div key={`${picked}-${question.id}`} className="tc-swap space-y-4 px-4 py-4 sm:px-5">
             {pickedAnswer ? (
               <>
                 <VerdictTag verdict={pickedAnswer.verdict} />

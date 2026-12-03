@@ -53,18 +53,28 @@ uv run python -m telecompass preflight --demo --date 2026-12-01
 
 ## Coverage and results so far
 
-All numbers below come from the files in [`evals/results/`](evals/results/).
+All numbers below come from the files in [`evals/results/`](evals/results/)
+([`summary.json`](evals/results/summary.json), [`states.json`](evals/results/states.json)).
 
-| | Florida | Federal Medicare |
-|---|---|---|
-| Rules read from the law | 75 | 17 |
-| Quotes found word for word in the law | 62 of 62 | 17 of 17 |
-| Distinct rules judged right by the second model | 30 of 39 | 13 of 14 |
-| Agreement with CCHP's own summary answers | 8 of 10, none wrong | not applicable |
-| Approved by a person before use | 39 of 39, in one step | 14 of 14, in one step |
-
-Florida covers five kinds of rule: cross-state licensure, Medicaid payment by modality, consent,
+**20 states read in full**: Alabama, Alaska, Arizona, Arkansas, California, Colorado,
+Connecticut, Delaware, the District of Columbia, Florida, Georgia, Hawaii, Idaho, Illinois,
+Indiana, Iowa, Kansas, Minnesota, Ohio and Oregon. Plus federal Medicare.
+Five kinds of rule in each: cross-state licensure, Medicaid payment by modality, consent,
 online prescribing and private-plan duties.
+
+| | 20 states | Federal Medicare |
+|---|---|---|
+| Quotes found word for word in the law | 2,885 of 2,889 (99.9%) | 17 of 17 |
+| Agreement with CCHP's own yes/no answers | 135 of 186 lines, 73% (95%: 66% to 78%) | not applicable |
+| Of those lines, wrong rather than silent | 15 of 186 | not applicable |
+| Rules judged right by a second model | 1,627 of 2,319, 70% (95%: 68% to 72%) | 13 of 14 |
+| Rules approved by a person before use | 1,710 of 2,320 | 14 of 14 |
+| Model cost | $20.61 | |
+
+Most disagreements with CCHP (36 of 51) are "silent" answers, where TeleCompass holds no rule,
+not wrong ones. The [findings page](https://telecompass.vercel.app/findings) runs the same three
+invented visits in every state; the [evals page](https://telecompass.vercel.app/evals) shows
+every number above with its range and every line that failed.
 
 **Change over time** ([`evals/results/changes_florida.json`](evals/results/changes_florida.json)).
 The Florida policy page as captured on 21 May 2026 (Internet Archive) was compared with the copy
@@ -75,13 +85,15 @@ fetching and are shown as unreadable; 1 holds no rule. Cost: under 3 US cents.
 
 ## Limits you should know
 
-- **One state so far.** Florida, plus federal Medicare. More states are planned.
-- **Approval was given in one step.** Every rule the site uses was approved by a person on
-  the review page, after reading the rules; the approvals were recorded together in one step,
-  and the results files say so. A rule extracted later must be approved before the site uses it.
-- **Some law could not be read.** Two sites that Florida's index cites forbid automated
-  fetching, and TeleCompass does not fetch where a site says no. Eleven Florida entries have no
-  rules for that reason, including the only source on Medicaid store-and-forward.
+- **20 of 51 states.** Every state's law was downloaded, but reading it stopped at a hard $20
+  cost cap. The other 31 states are partly read, so they are not graded and not shown: an
+  unread entry must never look like "the state is silent".
+- **Approval was given in one step per page.** A person approved rules on the review page;
+  rules the second model flagged as wrong were left out of that step and still wait. A rule
+  extracted later must be approved before the site uses it.
+- **Some law could not be read.** Sites that forbid automated fetching are not fetched, and
+  some cited links are dead or unreachable. Across the 20 states, 99 entries cite only law on a
+  site that forbids fetching and 218 cite law that could not be fetched.
 - **State rules rarely state a start date.** TeleCompass can say what the law as fetched says.
   A change is dated by the copy of the page that first showed it, so it is only as precise as
   the gap between two copies.
@@ -103,6 +115,11 @@ monthly: new copy ──> diff ──> agent proposes ──> a person approves 
 ```
 
 - **Python 3.11+**, FastAPI, PostgreSQL. The package is in [`telecompass/`](telecompass/).
+- **Two databases, no paid plan.** The full working copy (pages, law text, model calls) lives in
+  a local PostgreSQL. `publish` sends the live site a slim copy without the raw pages and law
+  text, so the hosted free database stays small.
+- **Batch extraction.** Law is read through OpenAI's Batch API at half price, under per-state
+  caps and a total cap enforced in code.
 - **LangGraph** runs the change agent and its pause for a person; **dbt** builds the lineage
   tables and data tests; **Dagster** schedules the month.
 - **OpenAI models** read law into rules and review them. Every model call is counted in the
@@ -132,6 +149,18 @@ uv run python -m telecompass extract florida    # needs OpenAI and Langfuse keys
 uv run python -m telecompass review florida
 uv run python -m telecompass grade florida      # writes evals/results/
 uv run python -m telecompass preflight --demo
+```
+
+Many states at once, at half price through the Batch API, then the numbers and the live copy:
+
+```
+uv run python -m telecompass sources all --workers 8           # every state's cited law
+uv run python -m telecompass extract-batch submit all --total-cap 20
+uv run python -m telecompass extract-batch collect             # again until all are back
+uv run python -m telecompass review all
+make evals                                     # or: uv run python -m telecompass evals
+uv run python -m telecompass approve           # a person approves, at http://127.0.0.1:8766
+uv run python -m telecompass publish           # send the slim copy to the live database
 ```
 
 Change over time (run monthly by a Dagster schedule, or by hand):

@@ -90,7 +90,7 @@ export default function Page() {
         </h2>
         <ol className="grid gap-3 lg:grid-cols-3">
           {findings().map((finding, index) => (
-            <li key={finding.title} className="space-y-2 border border-rule bg-sheet p-4 sm:p-5">
+            <li key={finding.title} className="tc-reveal space-y-2 border border-rule bg-sheet p-4 sm:p-5">
               <p className="font-mono text-[13px] text-ink-soft">0{index + 1}</p>
               <h3 className="text-[19px] leading-snug font-semibold tracking-[-0.01em]">{finding.title}</h3>
               <p className="text-[15px] text-ink-soft">{finding.body}</p>

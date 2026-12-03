@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { VERDICTS, VerdictGlyph, VerdictTag } from "@/components/verdict";
 import type { Verdict } from "@/lib/api";
@@ -60,8 +60,9 @@ function Tile({
       onFocus={onPick}
       aria-label={`${code} ${STATE_NAMES[code]}: ${label}`}
       aria-pressed={active}
+      data-tile={`${x},${y}`}
       style={{ gridColumn: x + 1, gridRow: y + 1 }}
-      className={`press relative flex aspect-square min-w-0 flex-col items-center justify-center gap-0.5 font-mono text-[12px] leading-none font-semibold sm:text-[13px] ${look} ${ink} ${active ? "z-10 outline-2 outline-offset-2 outline-ink" : "hover:z-10 hover:outline-2 hover:outline-offset-1 hover:outline-rule-strong"}`}
+      className={`press tc-lift-hover relative flex aspect-square min-w-0 flex-col items-center justify-center gap-0.5 font-mono text-[12px] leading-none font-semibold sm:text-[13px] ${look} ${ink} ${active ? "z-10 outline-2 outline-offset-2 outline-ink" : "hover:z-10 hover:outline-2 hover:outline-offset-1 hover:outline-rule-strong"}`}
     >
       {code}
       {answer ? (
@@ -81,6 +82,28 @@ export function StateMap() {
   const pickedAnswer = pickedState ? answerFor(pickedState, question) : undefined;
   const read = comparison.states.length;
   const places = Object.keys(TILES).length;
+  const board = useRef<HTMLDivElement>(null);
+
+  // When the question changes (and once on load), the tiles turn over like a split-flap board,
+  // in a wave from west to east. Only the tile's vertical scale moves: its colour and its words
+  // are already the new answer, so every frame reads correctly. Web Animations, on the `scale`
+  // property, so it never fights the press feedback on `transform`. Still with reduced motion.
+  useEffect(() => {
+    const root = board.current;
+    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const running = [...root.querySelectorAll<HTMLElement>("[data-tile]")].map((tile) => {
+      const [x, y] = (tile.dataset.tile ?? "0,0").split(",").map(Number);
+      return tile.animate(
+        [
+          { scale: "1 0.06", offset: 0 },
+          { scale: "1 1.08", offset: 0.7 },
+          { scale: "1 1", offset: 1 },
+        ],
+        { duration: 380, delay: (x + y * 0.5) * 24, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "backwards" },
+      );
+    });
+    return () => running.forEach((animation) => animation.cancel());
+  }, [question.id]);
 
   return (
     <div className="space-y-5">
@@ -113,7 +136,7 @@ export function StateMap() {
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,46rem)_minmax(18rem,1fr)] lg:gap-6">
         <div role="tabpanel" aria-label={question.ask} className="border border-rule bg-sheet p-3 sm:p-5">
           <p className="mb-4 text-[17px] leading-snug font-medium sm:text-[19px]">{question.ask}</p>
-          <div className="grid grid-cols-12 gap-[2px] sm:gap-[3px]">
+          <div ref={board} className="grid grid-cols-12 gap-[2px] sm:gap-[3px]">
             {Object.keys(TILES).map((code) => {
               const state = byCode.get(code);
               return (
@@ -151,10 +174,14 @@ export function StateMap() {
 
         <aside aria-live="polite" className="border border-rule bg-sheet lg:sticky lg:top-4">
           <div className="flex items-baseline justify-between gap-3 border-b border-rule px-4 py-3 sm:px-5">
-            <h3 className="text-[20px] font-semibold tracking-[-0.01em]">{STATE_NAMES[picked]}</h3>
+            <h3 className="text-[20px] font-semibold tracking-[-0.01em]">
+              <span key={picked} className="tc-roll">
+                {STATE_NAMES[picked]}
+              </span>
+            </h3>
             <span className="font-mono text-[13px] text-ink-soft">{picked}</span>
           </div>
-          <div className="space-y-4 px-4 py-4 sm:px-5">
+          <div key={`${picked}-${question.id}`} className="tc-swap space-y-4 px-4 py-4 sm:px-5">
             {pickedAnswer ? (
               <>
                 <VerdictTag verdict={pickedAnswer.verdict} />

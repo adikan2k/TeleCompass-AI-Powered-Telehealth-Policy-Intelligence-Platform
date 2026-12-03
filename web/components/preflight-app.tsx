@@ -391,10 +391,10 @@ export function PreflightApp() {
           <button
             type="submit"
             disabled={!options}
-            className="press notch-lg flex min-h-12 w-full items-center justify-between bg-ink px-4 text-[16px] font-semibold text-white hover:bg-[#23332f] disabled:opacity-50"
+            className="press group notch-lg flex min-h-12 w-full items-center justify-between bg-ink px-4 text-[16px] font-semibold text-white hover:bg-[#23332f] disabled:opacity-50"
           >
             Check this visit
-            <svg viewBox="0 0 20 20" className="size-4" aria-hidden="true">
+            <svg viewBox="0 0 20 20" className="tc-nudge size-4" aria-hidden="true">
               <path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" />
             </svg>
           </button>

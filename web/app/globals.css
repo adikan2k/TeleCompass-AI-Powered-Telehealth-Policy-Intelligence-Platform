@@ -281,3 +281,292 @@
     transition: opacity 120ms linear;
   }
 }
+
+/* ------------------------------------------------------------------------------------------
+ * Motion (D16, motion pass). One language: instruments settle, verdicts flip.
+ * - Text is never faded: it rises from behind a mask line (clip-path + transform), so its
+ *   contrast is the same on every frame, and nothing it covers moves the layout.
+ * - Every keyframe sits inside prefers-reduced-motion: no-preference. With reduced motion the
+ *   page is drawn in its final state, and the classes below do nothing.
+ * - Scroll-linked pieces use CSS scroll timelines where the browser has them; elsewhere they
+ *   are simply still.
+ * ------------------------------------------------------------------------------------------ */
+
+@keyframes tc-rise {
+  from {
+    transform: translateY(105%);
+    clip-path: inset(-20% -10% 100% -10%);
+  }
+  to {
+    transform: none;
+    clip-path: inset(-20% -10% -20% -10%);
+  }
+}
+@keyframes tc-print {
+  from {
+    transform: translateY(10px);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    transform: none;
+    clip-path: inset(0 0 -4px 0);
+  }
+}
+@keyframes tc-flap {
+  from {
+    transform: perspective(320px) rotateX(-88deg);
+  }
+  60% {
+    transform: perspective(320px) rotateX(12deg);
+  }
+  to {
+    transform: perspective(320px) rotateX(0deg);
+  }
+}
+@keyframes tc-sweep {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  45% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+@keyframes tc-ping {
+  from {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0.9;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(2.6);
+    opacity: 0;
+  }
+}
+/* A compass card finding north: a swing past it, then smaller and smaller corrections. */
+@keyframes tc-settle {
+  0% {
+    transform: rotate(-150deg);
+  }
+  38% {
+    transform: rotate(22deg);
+  }
+  58% {
+    transform: rotate(-9deg);
+  }
+  74% {
+    transform: rotate(4deg);
+  }
+  88% {
+    transform: rotate(-1.5deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes tc-swing {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-28deg);
+  }
+  50% {
+    transform: rotate(16deg);
+  }
+  72% {
+    transform: rotate(-7deg);
+  }
+  88% {
+    transform: rotate(2deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes tc-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes tc-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+/* Only the scale property: the diamond's place and turn come from translate and rotate. */
+@keyframes tc-drop {
+  from {
+    scale: 0;
+  }
+  70% {
+    scale: 1.35;
+  }
+  to {
+    scale: 1;
+  }
+}
+@keyframes tc-lift {
+  from {
+    transform: translateY(26px) scale(0.985);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes tc-rail {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes tc-fill {
+  from {
+    background-color: var(--paper);
+  }
+  to {
+    background-color: var(--ink);
+  }
+}
+
+/* Still by default: decorations that only exist to move are hidden. */
+.tc-ping,
+.tc-sweep,
+.tc-rail {
+  display: none;
+}
+.tc-rhumb {
+  stroke-dasharray: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* A headline, word by word, rising from its own line. --i is the word's place. */
+  .tc-word {
+    display: inline-block;
+    animation: tc-rise 620ms var(--ease-out) backwards;
+    animation-delay: calc(min(var(--i, 0), 7) * 34ms);
+  }
+  /* A paragraph or line of record, printed in after the headline. */
+  .tc-after {
+    animation: tc-print 560ms var(--ease-out) backwards;
+    animation-delay: calc(160ms + var(--i, 0) * 70ms);
+  }
+  /* A month name or label that replaces another: it rolls in from below. */
+  .tc-roll {
+    display: inline-block;
+    animation: tc-rise 380ms var(--ease-out) backwards;
+  }
+  /* Answer lines on a first answer: printed one after another. */
+  .tc-line {
+    animation: tc-print 440ms var(--ease-out) backwards;
+    animation-delay: calc(min(var(--i, 0), 8) * 48ms);
+  }
+  /* A verdict that has just changed turns over like a split-flap board. */
+  .tc-flap {
+    display: inline-block;
+    transform-origin: 50% 45%;
+    animation: tc-flap 520ms var(--ease-out) backwards;
+    animation-delay: 120ms;
+  }
+  /* The orange wash that passes under a line whose verdict changed. */
+  .tc-sweep {
+    display: block;
+    transform-origin: left center;
+    animation: tc-sweep 1100ms var(--ease-out) forwards;
+  }
+  /* A ring that opens once from a change mark when the date lands on it. */
+  .tc-ping {
+    display: block;
+    animation: tc-ping 700ms var(--ease-out) forwards;
+  }
+  .tc-glide {
+    transition: transform 420ms var(--ease-out);
+  }
+  .tc-settle {
+    animation: tc-settle 2200ms cubic-bezier(0.25, 0.7, 0.3, 1) backwards;
+    animation-delay: 150ms;
+  }
+  .tc-follow {
+    transition: transform 1100ms cubic-bezier(0.3, 1.45, 0.45, 1);
+  }
+  .tc-rhumb {
+    stroke-dasharray: 1;
+    animation: tc-draw 1300ms var(--ease-out) backwards;
+    animation-delay: calc(250ms + var(--i, 0) * 22ms);
+  }
+  .tc-grow-now {
+    animation: tc-grow 700ms var(--ease-out) backwards;
+    animation-delay: calc(250ms + var(--i, 0) * 90ms);
+  }
+  .tc-drop-now {
+    animation: tc-drop 520ms var(--ease-out) backwards;
+    animation-delay: calc(650ms + var(--i, 0) * 90ms);
+  }
+  .group:hover .tc-swing-on-hover {
+    animation: tc-swing 900ms var(--ease-out);
+  }
+  /* A small lift on hover, on the translate property so the press scale still works. */
+  .tc-lift-hover {
+    transition: transform 160ms var(--ease-out), translate 180ms var(--ease-out),
+      box-shadow 180ms var(--ease-out), background-color 150ms ease;
+  }
+  .tc-lift-hover:hover {
+    translate: 0 -2px;
+    box-shadow: 0 6px 14px -8px rgb(20 33 30 / 0.45);
+  }
+  /* Content that replaces other content in place (the picked state's answer). */
+  .tc-swap {
+    animation: tc-print 300ms var(--ease-out) backwards;
+  }
+  .tc-nudge {
+    transition: transform 200ms var(--ease-out);
+  }
+  .group:hover .tc-nudge {
+    transform: translateX(3px);
+  }
+}
+
+/* Scroll-linked pieces. Each moves only while it crosses the bottom of the window (fill: none),
+   so anything off screen, and anything already in view on load, sits in its final place. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tc-reveal {
+      animation: tc-lift linear none;
+      animation-timeline: view();
+      animation-range: cover 0px cover 240px;
+    }
+    .tc-grow-scroll {
+      animation: tc-grow linear none;
+      animation-timeline: view();
+      animation-range: cover 0px cover 220px;
+    }
+    /* The rail beside "How an answer is made" fills with ink as it is read. */
+    .tc-rail {
+      display: block;
+      transform-origin: top center;
+      animation: tc-rail linear both;
+      animation-timeline: --tc-steps;
+      animation-range: contain -30% contain 70%;
+    }
+    .tc-steps {
+      view-timeline-name: --tc-steps;
+    }
+    .tc-step-mark {
+      animation: tc-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 100% cover 55%;
+    }
+  }
+}

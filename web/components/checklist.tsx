@@ -1,7 +1,7 @@
 "use client";
 
 import { animate, createScope, stagger, svg } from "animejs";
-import { useEffect, useId, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useId, useRef, useState } from "react";
 
 import { VERDICTS, VerdictGlyph, VerdictTag } from "@/components/verdict";
 import type { Decision, Evidence, Line, Verdict } from "@/lib/api";
@@ -95,24 +95,40 @@ function Row({
   onToggle,
   change,
   animateIn,
+  order,
+  runKey,
 }: {
   line: Line;
   open: boolean;
   onToggle: () => void;
   change?: Change;
   animateIn: boolean;
+  order: number;
+  runKey: string;
 }) {
   const regionId = useId();
   const look = VERDICTS[line.verdict];
   const count = line.evidence.length + line.conditions.length + line.would_allow.length;
+  // A changed verdict is keyed on its value, so it remounts and flips over like a split-flap.
+  const flap = change ? "tc-flap" : undefined;
   return (
     <li
-      className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 px-4 py-4 sm:px-5"
+      className="tc-line relative isolate grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 px-4 py-4 sm:px-5"
+      style={{ "--i": order } as CSSProperties}
       data-changed={change ? "true" : undefined}
       data-animate={animateIn ? "true" : undefined}
     >
+      {change ? (
+        <span
+          key={runKey}
+          aria-hidden="true"
+          className="tc-sweep pointer-events-none absolute inset-0 -z-10 bg-signal-soft"
+        />
+      ) : null}
       <span className={`pt-0.5 ${look.text}`}>
-        <VerdictGlyph verdict={line.verdict} size={26} />
+        <span key={line.verdict} className={flap}>
+          <VerdictGlyph verdict={line.verdict} size={26} />
+        </span>
       </span>
       <div className="min-w-0" data-row-body>
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -120,7 +136,9 @@ function Row({
             {line.title.replace(REFERENCE_NOTE, "")}
           </h3>
           <span className="leader hidden sm:block" aria-hidden="true" />
-          <VerdictTag verdict={line.verdict} />
+          <span key={line.verdict} className={flap}>
+            <VerdictTag verdict={line.verdict} />
+          </span>
         </div>
         <p className="mt-1 max-w-[70ch] text-[15px] text-ink-soft">{readable(line.reason)}</p>
         {change ? (
@@ -200,8 +218,10 @@ export function Checklist({
   const allOpen = expandable.length > 0 && expandable.every((line) => open.has(line.key));
   const forReference = medicare.some((line) => line.title.includes(REFERENCE_NOTE));
 
-  // Motion has one job here: show what just changed. On a first answer the glyphs draw in,
-  // quickly and only for the first few lines. On a re-run only the lines that changed move.
+  // Motion shows what just changed. On a first answer the lines print in one after another
+  // (CSS, tc-line) and the glyphs draw in, for the first few lines. On a re-run only the lines
+  // that changed move: an orange wash passes under them and their verdict flips over (CSS,
+  // tc-sweep and tc-flap), and the new glyph draws in.
   useEffect(() => {
     const scope = createScope({
       root,
@@ -214,14 +234,6 @@ export function Checklist({
           draw: ["0 0", "0 1"],
           duration: 240,
           delay: stagger(38, { ease: "out(2)" }),
-          ease: "out(3)",
-        });
-      }
-      if (has('[data-changed="true"] [data-row-body]')) {
-        animate('[data-changed="true"] [data-row-body]', {
-          opacity: [0.35, 1],
-          filter: ["blur(2px)", "blur(0px)"],
-          duration: 200,
           ease: "out(3)",
         });
       }
@@ -255,6 +267,8 @@ export function Checklist({
         onToggle={() => toggle(line.key)}
         change={changes[line.key]}
         animateIn={animatedKeys.has(line.key)}
+        order={decision.lines.indexOf(line)}
+        runKey={runKey}
       />
     ));
 

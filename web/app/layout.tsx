@@ -60,8 +60,11 @@ function Mark() {
   return (
     <svg viewBox="0 0 24 24" className="size-6 shrink-0" aria-hidden="true">
       <circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M12 4.5 14.2 12h-4.4z" fill="var(--signal)" />
-      <path d="M9.8 12h4.4L12 19.5z" fill="none" stroke="currentColor" strokeWidth="1.3" />
+      {/* The needle swings and settles when the name is hovered (still with reduced motion). */}
+      <g className="tc-swing-on-hover" style={{ transformOrigin: "12px 12px" }}>
+        <path d="M12 4.5 14.2 12h-4.4z" fill="var(--signal)" />
+        <path d="M9.8 12h4.4L12 19.5z" fill="none" stroke="currentColor" strokeWidth="1.3" />
+      </g>
     </svg>
   );
 }
@@ -94,7 +97,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="mx-auto flex w-full max-w-[84rem] flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 pt-3 pb-1 sm:flex-nowrap sm:px-6 sm:py-3">
             <Link
               href="/"
-              className="press flex min-h-11 items-center gap-2.5 text-[19px] font-semibold tracking-[-0.02em]"
+              className="press group flex min-h-11 items-center gap-2.5 text-[19px] font-semibold tracking-[-0.02em]"
             >
               <Mark />
               TeleCompass

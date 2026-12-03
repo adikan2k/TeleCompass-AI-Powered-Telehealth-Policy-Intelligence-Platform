@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import { Dot, NextPage, PageIntro } from "@/components/page-intro";
 import { formatDate } from "@/lib/format";
@@ -33,7 +33,18 @@ const at = (value: number | null) => `${((value ?? 0) * 100).toFixed(2)}%`;
  * One share drawn on a 0–100% scale: the 95% interval as a band with end caps, the share
  * itself as a diamond. Purely visual; the numbers are always written out beside it.
  */
-function IntervalBar({ share, compact = false }: { share: Share; compact?: boolean }) {
+function IntervalBar({
+  share,
+  compact = false,
+  order,
+}: {
+  share: Share;
+  compact?: boolean;
+  /** Its place among the headline figures, which draw in on load; others grow as scrolled to. */
+  order?: number;
+}) {
+  const onLoad = order !== undefined;
+  const step = { "--i": order ?? 0 } as CSSProperties;
   return (
     <span aria-hidden="true" className={`relative block ${compact ? "h-4" : "h-8"}`}>
       {(compact ? [0, 1] : [0, 0.25, 0.5, 0.75, 1]).map((tick) => (
@@ -47,12 +58,12 @@ function IntervalBar({ share, compact = false }: { share: Share; compact?: boole
       {share.share !== null ? (
         <>
           <span
-            className={`absolute top-1/2 -translate-y-1/2 border-x-2 border-ink/55 bg-ink/15 ${compact ? "h-2" : "h-3"}`}
-            style={{ left: at(share.low), width: `calc(${at(share.high)} - ${at(share.low)})` }}
+            className={`absolute top-1/2 -translate-y-1/2 border-x-2 border-ink/55 bg-ink/15 ${compact ? "h-2" : "h-3"} ${onLoad ? "tc-grow-now" : "tc-grow-scroll"}`}
+            style={{ ...step, left: at(share.low), width: `calc(${at(share.high)} - ${at(share.low)})` }}
           />
           <span
-            className={`absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-ink ring-2 ring-sheet ${compact ? "size-2" : "size-2.5"}`}
-            style={{ left: at(share.share) }}
+            className={`absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-ink ring-2 ring-sheet ${compact ? "size-2" : "size-2.5"} ${onLoad ? "tc-drop-now" : ""}`}
+            style={{ ...step, left: at(share.share) }}
           />
         </>
       ) : null}
@@ -60,12 +71,12 @@ function IntervalBar({ share, compact = false }: { share: Share; compact?: boole
   );
 }
 
-function Stat({ label, share, note }: { label: string; share: Share; note: string }) {
+function Stat({ label, share, note, order }: { label: string; share: Share; note: string; order: number }) {
   return (
     <div className="flex flex-col gap-3 border border-rule bg-sheet p-4 sm:p-5">
       <p className="text-[14px] font-medium">{label}</p>
       <p className="text-[44px] leading-none font-medium tracking-[-0.035em] tabular">{percent(share.share)}</p>
-      <IntervalBar share={share} compact />
+      <IntervalBar share={share} compact order={order} />
       <p className="font-mono text-[13px] text-ink-soft">
         {share.count} of {share.total}
         {share.low !== null ? ` · 95% ${percent(share.low)}–${percent(share.high)}` : ""}
@@ -146,21 +157,25 @@ export default function Page() {
         </h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Stat
+            order={0}
             label="Quotes found word for word"
             share={summary.quote_check}
             note="Code looks for every quote in the stored law. A rule whose quote is not there is never used."
           />
           <Stat
+            order={1}
             label="Answer key matched"
             share={all.matched}
             note="Lines where TeleCompass agrees with the policy index's own yes or no."
           />
           <Stat
+            order={2}
             label="Says &ldquo;silent&rdquo;"
             share={all.silent}
             note="Answer-key lines where it holds no rule, so it says so instead of guessing."
           />
           <Stat
+            order={3}
             label="Right, per a second model"
             share={summary.automated_review.right}
             note="An automated check of each rule against the law. Not a human review."
@@ -173,7 +188,7 @@ export default function Page() {
         </p>
       </section>
 
-      <section aria-labelledby="by-type" className="space-y-5 border-t border-rule pt-10">
+      <section aria-labelledby="by-type" className="tc-reveal space-y-5 border-t border-rule pt-10">
         <SectionHead id="by-type" title="Answer-key match, by kind of rule">
           {summary.answer_key.what_it_is}
         </SectionHead>
@@ -214,7 +229,7 @@ export default function Page() {
         </div>
       </section>
 
-      <section aria-labelledby="entries" className="space-y-5 border-t border-rule pt-10">
+      <section aria-labelledby="entries" className="tc-reveal space-y-5 border-t border-rule pt-10">
         <SectionHead id="entries" title="What happened to each policy entry">
           {summary.entries.in_scope} entries fall in the five kinds of rule. Each ends one way:
         </SectionHead>
@@ -240,7 +255,7 @@ export default function Page() {
         </table>
       </section>
 
-      <section aria-labelledby="by-state" className="space-y-5 border-t border-rule pt-10">
+      <section aria-labelledby="by-state" className="tc-reveal space-y-5 border-t border-rule pt-10">
         <SectionHead id="by-state" title="By state" />
         <div
           className="max-h-[30rem] max-w-[52rem] overflow-auto border border-rule bg-sheet"
@@ -283,7 +298,7 @@ export default function Page() {
         </div>
       </section>
 
-      <section aria-labelledby="failed" className="space-y-5 border-t border-rule pt-10">
+      <section aria-labelledby="failed" className="tc-reveal space-y-5 border-t border-rule pt-10">
         <SectionHead id="failed" title="What failed">
           Every answer-key line where TeleCompass disagreed (wrong) or found nothing while the index says yes
           (missed). Most misses trace to law a site would not let us fetch.

@@ -28,6 +28,7 @@ from telecompass import (
     parse_cchp,
     pointers,
     preflight,
+    profile,
     review,
     reviewer_check,
     rule_store,
@@ -549,7 +550,9 @@ def cmd_evals(args: argparse.Namespace) -> int:
         summary = evals.summarise(evals.state_results(), now)
         summary["reviewer_check"] = reviewer_check.results(conn)
         comparison = evals.compare_states(conn, now.date(), now)
+        companies = profile.reports(conn, now.date(), now)
     paths = [evals.write("summary.json", summary), evals.write("states.json", comparison)]
+    paths += [evals.write(name, data) for name, data in companies.items()]
     copied = evals.copy_for_site()
     print(f"Graded {len(graded)} jurisdiction(s); wrote {', '.join(p.name for p in paths)}")
     key = summary["answer_key"]["all"]["matched"]

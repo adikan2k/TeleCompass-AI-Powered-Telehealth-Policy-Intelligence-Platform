@@ -7,6 +7,7 @@ import { type Mark, TimeTape } from "@/components/time-tape";
 import ClickSpark from "@/components/vendor/ClickSpark";
 import type { Decision, Options, Verdict, VisitInput } from "@/lib/api";
 import { dayAfter, monthName, yearOf } from "@/lib/format";
+import { visitFromQuery } from "@/lib/visit-link";
 
 const LABELS: Record<string, string> = {
   live_video: "Live video",
@@ -57,8 +58,15 @@ function marksOf(decision: Decision | null): Mark[] {
   if (!decision) return [];
   const byDate = new Map<string, Set<number>>();
   for (const line of decision.lines) {
-    for (const rule of [...line.evidence, ...line.conditions, ...line.would_allow]) {
-      const dates = [rule.effective_from, rule.effective_to ? dayAfter(rule.effective_to) : null];
+    for (const rule of [
+      ...line.evidence,
+      ...line.conditions,
+      ...line.would_allow,
+    ]) {
+      const dates = [
+        rule.effective_from,
+        rule.effective_to ? dayAfter(rule.effective_to) : null,
+      ];
       for (const date of dates) {
         if (!date || date < TAPE_START || date > TAPE_END) continue;
         if (!byDate.has(date)) byDate.set(date, new Set());
@@ -137,28 +145,43 @@ export function PreflightApp() {
   const [slow, setSlow] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [fromLink, setFromLink] = useState(false);
   const latest = useRef(0);
   const rerunTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const run = useCallback(
-    async (next: VisitInput, store: boolean, previous: { decision: Decision; visit: VisitInput } | null) => {
+    async (
+      next: VisitInput,
+      store: boolean,
+      previous: { decision: Decision; visit: VisitInput } | null,
+    ) => {
       const call = ++latest.current;
       setBusy(true);
       setProblem(null);
-      const slowTimer = setTimeout(() => call === latest.current && setSlow(true), 300);
+      const slowTimer = setTimeout(
+        () => call === latest.current && setSlow(true),
+        300,
+      );
       try {
-        const response = await fetch(`/api/preflight${store ? "" : "?store=false"}`, {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify(next),
-        });
+        const response = await fetch(
+          `/api/preflight${store ? "" : "?store=false"}`,
+          {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify(next),
+          },
+        );
         const body = await response.json();
         if (call !== latest.current) return; // a newer check has started; drop this answer
         if (!response.ok) {
-          setProblem(body.error ?? "That visit could not be checked. Review the choices and try again.");
+          setProblem(
+            body.error ??
+              "That visit could not be checked. Review the choices and try again.",
+          );
           return;
         }
-        const sameVisit = previous && withoutDate(previous.visit) === withoutDate(next);
+        const sameVisit =
+          previous && withoutDate(previous.visit) === withoutDate(next);
         const found: Record<string, Change> = {};
         if (sameVisit && previous.visit.visit_date !== next.visit_date) {
           const before = new Map<string, Verdict>(
@@ -167,7 +190,8 @@ export function PreflightApp() {
           const when = `${monthName(previous.visit.visit_date)} ${yearOf(previous.visit.visit_date)}`;
           for (const line of body.lines as Decision["lines"]) {
             const was = before.get(line.key);
-            if (was && was !== line.verdict) found[line.key] = { from: was, when };
+            if (was && was !== line.verdict)
+              found[line.key] = { from: was, when };
           }
         }
         setChanges(found);
@@ -177,7 +201,10 @@ export function PreflightApp() {
         setCopied(false);
         setRunKey(`${call}`);
       } catch {
-        if (call === latest.current) setProblem("The service is not reachable right now. Try again in a minute.");
+        if (call === latest.current)
+          setProblem(
+            "The service is not reachable right now. Try again in a minute.",
+          );
       } finally {
         clearTimeout(slowTimer);
         if (call === latest.current) {
@@ -200,20 +227,36 @@ export function PreflightApp() {
           return;
         }
         setOptions(body);
-        void run(EXAMPLE, false, null);
+        // A link (from the company page) may carry a visit to open on instead of the example.
+        const linked = visitFromQuery(window.location.search);
+        if (linked) {
+          setVisit(linked);
+          setFromLink(true);
+        }
+        void run(linked ?? EXAMPLE, false, null);
       })
-      .catch(() => !cancelled && setProblem("The service is not reachable right now. Try again in a minute."));
+      .catch(
+        () =>
+          !cancelled &&
+          setProblem(
+            "The service is not reachable right now. Try again in a minute.",
+          ),
+      );
     return () => {
       cancelled = true;
     };
   }, [run]);
 
-  useEffect(() => () => {
-    if (rerunTimer.current) clearTimeout(rerunTimer.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (rerunTimer.current) clearTimeout(rerunTimer.current);
+    },
+    [],
+  );
 
   const marks = useMemo(() => marksOf(decision), [decision]);
-  const stale = answered !== null && withoutDate(answered) !== withoutDate(visit);
+  const stale =
+    answered !== null && withoutDate(answered) !== withoutDate(visit);
 
   function change(patch: Partial<VisitInput>) {
     setVisit((current) => ({ ...current, ...patch }));
@@ -225,7 +268,10 @@ export function PreflightApp() {
     if (!decision || !answered || stale) return;
     if (rerunTimer.current) clearTimeout(rerunTimer.current);
     const previous = { decision, visit: answered };
-    rerunTimer.current = setTimeout(() => void run(next, userChecked, previous), RERUN_DELAY);
+    rerunTimer.current = setTimeout(
+      () => void run(next, userChecked, previous),
+      RERUN_DELAY,
+    );
   }
 
   function toggleLicense(code: string) {
@@ -239,15 +285,24 @@ export function PreflightApp() {
 
   async function copyLink() {
     if (!decision?.id) return;
-    await navigator.clipboard.writeText(`${window.location.origin}/d/${decision.id}`);
+    await navigator.clipboard.writeText(
+      `${window.location.origin}/d/${decision.id}`,
+    );
     setCopied(true);
   }
 
-  const stateName = (code: string) => options?.states.find((state) => state.code === code)?.name ?? code;
-  const unlicensed = options?.states.filter((state) => !visit.licensed_in.includes(state.code)) ?? [];
+  const stateName = (code: string) =>
+    options?.states.find((state) => state.code === code)?.name ?? code;
+  const unlicensed =
+    options?.states.filter(
+      (state) => !visit.licensed_in.includes(state.code),
+    ) ?? [];
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[21rem_minmax(0,1fr)] lg:gap-8">
+    <div
+      id="check"
+      className="grid scroll-mt-6 items-start gap-6 lg:grid-cols-[21rem_minmax(0,1fr)] lg:gap-8"
+    >
       <form
         id="visit"
         aria-labelledby="visit-heading"
@@ -263,7 +318,8 @@ export function PreflightApp() {
             The visit
           </h2>
           <p className="mt-1 text-[14px] text-ink-soft">
-            Fixed choices only. There is nowhere to type a name or a patient detail.
+            Fixed choices only. There is nowhere to type a name or a patient
+            detail.
           </p>
         </div>
 
@@ -309,7 +365,9 @@ export function PreflightApp() {
             className={selectClass}
             value=""
             aria-label="Add a state the clinician is licensed in"
-            onChange={(event) => event.target.value && toggleLicense(event.target.value)}
+            onChange={(event) =>
+              event.target.value && toggleLicense(event.target.value)
+            }
             disabled={!options}
           >
             <option value="">Add a state</option>
@@ -327,46 +385,68 @@ export function PreflightApp() {
             <select
               className={selectClass}
               value={visit.patient_state}
-              onChange={(event) => change({ patient_state: event.target.value })}
+              onChange={(event) =>
+                change({ patient_state: event.target.value })
+              }
               disabled={!options}
             >
-              {(options?.patient_states ?? [{ code: "FL", name: "Florida" }]).map((state) => (
+              {(
+                options?.patient_states ?? [{ code: "FL", name: "Florida" }]
+              ).map((state) => (
                 <option key={state.code} value={state.code}>
                   {state.name}
                 </option>
               ))}
             </select>
           </label>
-          <p className="mt-1 text-[13px] text-ink-soft">Only states whose law has been read are listed.</p>
+          <p className="mt-1 text-[13px] text-ink-soft">
+            Only states whose law has been read are listed.
+          </p>
           <label className="mt-3 flex items-start gap-2.5 text-[14px]">
             <input
               type="checkbox"
               className="mt-0.5 size-4 accent-ink"
               checked={visit.registered_in_patient_state}
-              onChange={(event) => change({ registered_in_patient_state: event.target.checked })}
+              onChange={(event) =>
+                change({ registered_in_patient_state: event.target.checked })
+              }
             />
-            <span>The clinician holds that state’s out-of-state telehealth registration</span>
+            <span>
+              The clinician holds that state’s out-of-state telehealth
+              registration
+            </span>
           </label>
         </div>
 
         <Segmented
           legend="How the visit happens"
           name="modality"
-          options={options?.modalities ?? ["live_video", "audio_only", "store_and_forward", "remote_patient_monitoring"]}
+          options={
+            options?.modalities ?? [
+              "live_video",
+              "audio_only",
+              "store_and_forward",
+              "remote_patient_monitoring",
+            ]
+          }
           value={visit.modality}
           onChange={(value) => change({ modality: value })}
         />
         <Segmented
           legend="Who pays"
           name="payer"
-          options={options?.payers ?? ["medicaid", "medicare", "private", "self_pay"]}
+          options={
+            options?.payers ?? ["medicaid", "medicare", "private", "self_pay"]
+          }
           value={visit.payer}
           onChange={(value) => change({ payer: value })}
         />
         <Segmented
           legend="Kind of care"
           name="care"
-          options={options?.service_categories ?? ["behavioral_health", "other"]}
+          options={
+            options?.service_categories ?? ["behavioral_health", "other"]
+          }
           value={visit.service_category}
           onChange={(value) => change({ service_category: value })}
           columns={1}
@@ -395,8 +475,17 @@ export function PreflightApp() {
             className="press group notch-lg flex min-h-12 w-full items-center justify-between bg-ink px-4 text-[16px] font-semibold text-white hover:bg-[#23332f] disabled:opacity-50"
           >
             Check this visit
-            <svg viewBox="0 0 20 20" className="tc-nudge size-4" aria-hidden="true">
-              <path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" />
+            <svg
+              viewBox="0 0 20 20"
+              className="tc-nudge size-4"
+              aria-hidden="true"
+            >
+              <path
+                d="M4 10h11M11 5l5 5-5 5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              />
             </svg>
           </button>
           <p role="status" className="min-h-5 text-[13px] text-ink-soft">
@@ -406,10 +495,17 @@ export function PreflightApp() {
       </form>
 
       <div className="order-1 min-w-0 space-y-6 lg:order-2">
-        <TimeTape value={visit.visit_date} marks={marks} onChange={changeDate} />
+        <TimeTape
+          value={visit.visit_date}
+          marks={marks}
+          onChange={changeDate}
+        />
 
         {problem ? (
-          <div role="alert" className="border-2 border-stop bg-stop-soft p-4 text-[15px]">
+          <div
+            role="alert"
+            className="border-2 border-stop bg-stop-soft p-4 text-[15px]"
+          >
             <p className="font-semibold">That did not work.</p>
             <p className="mt-1">{problem}</p>
           </div>
@@ -438,13 +534,24 @@ export function PreflightApp() {
                 <>
                   <p className="min-w-0 text-[14px]">
                     <span className="font-semibold">Saved.</span>{" "}
-                    <a href={`/d/${decision.id}`} className="font-mono underline [overflow-wrap:anywhere]">
+                    <a
+                      href={`/d/${decision.id}`}
+                      className="font-mono underline [overflow-wrap:anywhere]"
+                    >
                       /d/{decision.id}
                     </a>{" "}
-                    <span className="text-ink-soft">always shows this exact answer.</span>
+                    <span className="text-ink-soft">
+                      always shows this exact answer.
+                    </span>
                   </p>
                   <div className="inline-block">
-                    <ClickSpark sparkColor="#e4570e" sparkCount={7} sparkSize={9} sparkRadius={20} duration={360}>
+                    <ClickSpark
+                      sparkColor="#e4570e"
+                      sparkCount={7}
+                      sparkSize={9}
+                      sparkRadius={20}
+                      duration={360}
+                    >
                       <button
                         type="button"
                         onClick={copyLink}
@@ -460,8 +567,13 @@ export function PreflightApp() {
                 </>
               ) : (
                 <p className="text-[14px] text-ink-soft">
-                  <span className="font-semibold text-ink">A worked example, not saved.</span> Change the
-                  visit or press Check this visit to save an answer with its own link.
+                  <span className="font-semibold text-ink">
+                    {fromLink
+                      ? "Opened from a link, not saved."
+                      : "A worked example, not saved."}
+                  </span>{" "}
+                  Change the visit or press Check this visit to save an answer
+                  with its own link.
                 </p>
               )}
             </div>
@@ -476,9 +588,15 @@ export function PreflightApp() {
             />
           </>
         ) : problem ? null : (
-          <div aria-hidden="true" className="animate-pulse border border-rule bg-sheet motion-reduce:animate-none">
+          <div
+            aria-hidden="true"
+            className="animate-pulse border border-rule bg-sheet motion-reduce:animate-none"
+          >
             {Array.from({ length: 5 }, (_, i) => (
-              <div key={i} className="grid grid-cols-[2rem_1fr] gap-3 border-b border-rule px-5 py-5 last:border-0">
+              <div
+                key={i}
+                className="grid grid-cols-[2rem_1fr] gap-3 border-b border-rule px-5 py-5 last:border-0"
+              >
                 <span className="size-6 rounded-full bg-paper" />
                 <div className="space-y-2">
                   <span className="block h-4 w-2/5 bg-paper" />

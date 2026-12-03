@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T19:00:10+00:00",
+  "generated_at": "2026-12-03T19:10:06+00:00",
   "not_legal_advice": "Not legal advice.",
   "visit_date": "2026-12-03",
   "uses_only_approved_rules": false,
@@ -31,7 +31,7 @@
       "code": "AK",
       "name": "Alaska",
       "rules": 3,
-      "approved_by_a_person": 0,
+      "approved_by_a_person": 3,
       "answers": {
         "out_of_state_video": {
           "cross_state_licensure": {
@@ -94,7 +94,7 @@
       "code": "AL",
       "name": "Alabama",
       "rules": 85,
-      "approved_by_a_person": 0,
+      "approved_by_a_person": 66,
       "answers": {
         "out_of_state_video": {
           "cross_state_licensure": {
@@ -183,7 +183,7 @@
       "code": "AR",
       "name": "Arkansas",
       "rules": 47,
-      "approved_by_a_person": 0,
+      "approved_by_a_person": 31,
       "answers": {
         "out_of_state_video": {
           "cross_state_licensure": {
@@ -295,7 +295,7 @@
       "code": "AZ",
       "name": "Arizona",
       "rules": 197,
-      "approved_by_a_person": 0,
+      "approved_by_a_person": 152,
       "answers": {
         "out_of_state_video": {
           "cross_state_licensure": {
@@ -452,7 +452,7 @@
       "code": "CA",
       "name": "California",
       "rules": 258,
-      "approved_by_a_person": 0,
+      "approved_by_a_person": 189,
       "answers": {
         "out_of_state_video": {
           "cross_state_licensure": {
@@ -656,7 +656,7 @@
       "code": "CO",
       "name": "Colorado",
       "rules": 30,
-      "approved_by_a_person": 0,
+      "approved_by_a_person": 25,
       "answers": {
         "out_of_state_video": {
           "cross_state_licensure": {
@@ -745,7 +745,7 @@
       "code": "CT",
       "name": "Connecticut",
       "rules": 174,
-      "approved_by_a_person": 0,
+      "approved_by_a_person": 147,
       "answers": {
         "out_of_state_video": {
           "cross_state_licensure": {
@@ -921,7 +921,7 @@
       "code": "DC",
       "name": "District of Columbia",
       "rules": 54,
-      "approved_by_a_person": 0,
+      "approved_by_a_person": 41,
       "answers": {
         "out_of_state_video": {
           "cross_state_licensure": {
@@ -1007,7 +1007,7 @@
       "code": "DE",
       "name": "Delaware",
       "rules": 106,
-      "approved_by_a_person": 0,
+      "approved_by_a_person": 68,
       "answers": {
         "out_of_state_video": {
           "cross_state_licensure": {
@@ -1244,7 +1244,7 @@
       "code": "GA",
       "name": "Georgia",
       "rules": 226,
-      "approved_by_a_person": 0,
+      "approved_by_a_person": 153,
       "answers": {
         "out_of_state_video": {
           "cross_state_licensure": {
@@ -1335,7 +1335,7 @@
       "code": "HI",
       "name": "Hawaii",
       "rules": 65,
-      "approved_by_a_person": 0,
+      "approved_by_a_person": 47,
       "answers": {
         "out_of_state_video": {
           "cross_state_licensure": {
@@ -1430,7 +1430,7 @@
       "code": "IA",
       "name": "Iowa",
       "rules": 94,
-      "approved_by_a_person": 0,
+      "approved_by_a_person": 67,
       "answers": {
         "out_of_state_video": {
           "cross_state_licensure": {
@@ -1515,7 +1515,7 @@
       "code": "ID",
       "name": "Idaho",
       "rules": 110,
-      "approved_by_a_person": 0,
+      "approved_by_a_person": 79,
       "answers": {
         "out_of_state_video": {
           "cross_state_licensure": {
@@ -1649,7 +1649,7 @@
       "code": "IL",
       "name": "Illinois",
       "rules": 126,
-      "approved_by_a_person": 0,
+      "approved_by_a_person": 82,
       "answers": {
         "out_of_state_video": {
           "cross_state_licensure": {
@@ -1771,7 +1771,7 @@
       "code": "IN",
       "name": "Indiana",
       "rules": 204,
-      "approved_by_a_person": 0,
+      "approved_by_a_person": 163,
       "answers": {
         "out_of_state_video": {
           "cross_state_licensure": {
@@ -1867,7 +1867,7 @@
       "code": "KS",
       "name": "Kansas",
       "rules": 111,
-      "approved_by_a_person": 0,
+      "approved_by_a_person": 75,
       "answers": {
         "out_of_state_video": {
           "cross_state_licensure": {
@@ -1958,7 +1958,7 @@
       "code": "MN",
       "name": "Minnesota",
       "rules": 74,
-      "approved_by_a_person": 0,
+      "approved_by_a_person": 59,
       "answers": {
         "out_of_state_video": {
           "cross_state_licensure": {
@@ -2069,7 +2069,7 @@
       "code": "OH",
       "name": "Ohio",
       "rules": 149,
-      "approved_by_a_person": 0,
+      "approved_by_a_person": 110,
       "answers": {
         "out_of_state_video": {
           "cross_state_licensure": {
@@ -2189,7 +2189,7 @@
       "code": "OR",
       "name": "Oregon",
       "rules": 167,
-      "approved_by_a_person": 0,
+      "approved_by_a_person": 113,
       "answers": {
         "out_of_state_video": {
           "cross_state_licensure": {

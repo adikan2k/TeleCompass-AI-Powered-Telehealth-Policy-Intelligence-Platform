@@ -1,6 +1,6 @@
 {
   "jurisdiction": "colorado",
-  "generated_at": "2026-12-03T19:00:10.961294+00:00",
+  "generated_at": "2026-12-03T19:10:06.513732+00:00",
   "not_legal_advice": "Not legal advice. Sources last fetched 2026-11-27.",
   "run": {
     "id": 18,
@@ -1117,11 +1117,13 @@
   },
   "human_approval": {
     "distinct_rules": 30,
-    "approved": 0,
-    "approved_in_one_step": 0,
+    "approved": 25,
+    "approved_in_one_step": 25,
     "rejected": 0,
-    "not_reviewed": 30,
-    "reviewers": [],
+    "not_reviewed": 5,
+    "reviewers": [
+      "Aditya Kanbargi"
+    ],
     "note": "Approvals are written only by a person using the rule review page."
   },
   "runs": [

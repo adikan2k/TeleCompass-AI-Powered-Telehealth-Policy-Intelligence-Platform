@@ -1,6 +1,6 @@
 {
   "jurisdiction": "alaska",
-  "generated_at": "2026-12-03T19:10:06.513732+00:00",
+  "generated_at": "2026-12-03T20:52:58.054114+00:00",
   "not_legal_advice": "Not legal advice. Sources last fetched 2026-11-27.",
   "run": {
     "id": 7,
@@ -303,7 +303,8 @@
         "cchp": "yes",
         "ours": "silent",
         "outcome": "miss",
-        "how": "yes: an allow rule for live_video. no: a deny rule for it."
+        "how": "yes: an allow rule for live_video. no: a deny rule for it.",
+        "cause": "law_says_nothing"
       },
       {
         "section": "MEDICAID REIMBURSEMENT",
@@ -312,7 +313,8 @@
         "cchp": "yes",
         "ours": "silent",
         "outcome": "miss",
-        "how": "yes: an allow rule for store_and_forward. no: a deny rule for it."
+        "how": "yes: an allow rule for store_and_forward. no: a deny rule for it.",
+        "cause": "law_says_nothing"
       },
       {
         "section": "MEDICAID REIMBURSEMENT",
@@ -321,7 +323,8 @@
         "cchp": "no",
         "ours": "silent",
         "outcome": "agree_nothing_found",
-        "how": "yes: an allow rule for remote_patient_monitoring. no: a deny rule for it."
+        "how": "yes: an allow rule for remote_patient_monitoring. no: a deny rule for it.",
+        "cause": null
       },
       {
         "section": "MEDICAID REIMBURSEMENT",
@@ -330,7 +333,8 @@
         "cchp": "yes",
         "ours": "silent",
         "outcome": "miss",
-        "how": "yes: an allow rule for audio_only. no: a deny rule for it."
+        "how": "yes: an allow rule for audio_only. no: a deny rule for it.",
+        "cause": "law_says_nothing"
       },
       {
         "section": "PRIVATE PAYER LAW",
@@ -339,7 +343,8 @@
         "cchp": "yes",
         "ours": "silent",
         "outcome": "miss",
-        "how": "yes: any private payer rule that passed the quote check."
+        "how": "yes: any private payer rule that passed the quote check.",
+        "cause": "law_says_nothing"
       },
       {
         "section": "PRIVATE PAYER LAW",
@@ -348,7 +353,8 @@
         "cchp": "no",
         "ours": "silent",
         "outcome": "agree_nothing_found",
-        "how": "yes: a rule that requires payment parity. no: a rule that rules it out."
+        "how": "yes: a rule that requires payment parity. no: a rule that rules it out.",
+        "cause": null
       },
       {
         "section": "PROFESSIONAL REQUIREMENTS",
@@ -357,7 +363,8 @@
         "cchp": "yes",
         "ours": "silent",
         "outcome": "miss",
-        "how": "yes: an allow rule with aspect licensure_exception."
+        "how": "yes: an allow rule with aspect licensure_exception.",
+        "cause": "law_says_nothing"
       },
       {
         "section": "PROFESSIONAL REQUIREMENTS",
@@ -366,7 +373,8 @@
         "cchp": "yes",
         "ours": "silent",
         "outcome": "miss",
-        "how": "yes: a rule that requires consent."
+        "how": "yes: a rule that requires consent.",
+        "cause": "no_entry"
       },
       {
         "section": "PROFESSIONAL REQUIREMENTS",
@@ -375,25 +383,27 @@
         "cchp": [
           "ASLP",
           "IMLC",
-          "PA",
           "PSYPACT",
-          "PT",
-          "SW"
+          "PT"
         ],
         "ours": [
           "IMLC",
-          "PT",
-          "other"
+          "PT"
         ],
-        "outcome": "wrong",
-        "how": "agree: our verified compact_membership rules name exactly CCHP's compacts."
+        "outcome": "miss",
+        "untracked": [
+          "PA",
+          "SW"
+        ],
+        "how": "agree: our verified compact_membership rules name exactly CCHP's compacts, among the ones the extraction can name. Compacts it cannot name are listed under untracked.",
+        "cause": "rules_do_not_answer"
       }
     ],
     "counts": {
       "agree": 0,
       "agree_nothing_found": 2,
-      "miss": 6,
-      "wrong": 1
+      "miss": 7,
+      "wrong": 0
     },
     "matched": 2,
     "total": 9,
@@ -476,7 +486,7 @@
       "quotes_checked": 3,
       "quotes_found_word_for_word": 3,
       "answer_key_matched": 2,
-      "answer_key_wrong": 1,
+      "answer_key_wrong": 0,
       "answer_key_total": 9,
       "review_reviewed": 3,
       "review_right": 3,

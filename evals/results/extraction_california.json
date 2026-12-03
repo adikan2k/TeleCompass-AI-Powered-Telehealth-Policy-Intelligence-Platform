@@ -1,6 +1,6 @@
 {
   "jurisdiction": "california",
-  "generated_at": "2026-12-03T19:10:06.513732+00:00",
+  "generated_at": "2026-12-03T20:52:58.054114+00:00",
   "not_legal_advice": "Not legal advice. Sources last fetched 2026-11-27.",
   "run": {
     "id": 8,
@@ -386,7 +386,8 @@
         "cchp": "yes",
         "ours": "yes",
         "outcome": "agree",
-        "how": "yes: an allow rule for live_video. no: a deny rule for it."
+        "how": "yes: an allow rule for live_video. no: a deny rule for it.",
+        "cause": null
       },
       {
         "section": "MEDICAID REIMBURSEMENT",
@@ -395,7 +396,8 @@
         "cchp": "yes",
         "ours": "yes",
         "outcome": "agree",
-        "how": "yes: an allow rule for store_and_forward. no: a deny rule for it."
+        "how": "yes: an allow rule for store_and_forward. no: a deny rule for it.",
+        "cause": null
       },
       {
         "section": "MEDICAID REIMBURSEMENT",
@@ -404,7 +406,8 @@
         "cchp": "yes",
         "ours": "yes",
         "outcome": "agree",
-        "how": "yes: an allow rule for remote_patient_monitoring. no: a deny rule for it."
+        "how": "yes: an allow rule for remote_patient_monitoring. no: a deny rule for it.",
+        "cause": null
       },
       {
         "section": "MEDICAID REIMBURSEMENT",
@@ -413,7 +416,8 @@
         "cchp": "yes",
         "ours": "yes",
         "outcome": "agree",
-        "how": "yes: an allow rule for audio_only. no: a deny rule for it."
+        "how": "yes: an allow rule for audio_only. no: a deny rule for it.",
+        "cause": null
       },
       {
         "section": "PRIVATE PAYER LAW",
@@ -422,7 +426,8 @@
         "cchp": "yes",
         "ours": "silent",
         "outcome": "miss",
-        "how": "yes: any private payer rule that passed the quote check."
+        "how": "yes: any private payer rule that passed the quote check.",
+        "cause": "law_not_fetched"
       },
       {
         "section": "PRIVATE PAYER LAW",
@@ -431,7 +436,8 @@
         "cchp": "yes",
         "ours": "silent",
         "outcome": "miss",
-        "how": "yes: a rule that requires payment parity. no: a rule that rules it out."
+        "how": "yes: a rule that requires payment parity. no: a rule that rules it out.",
+        "cause": "law_not_fetched"
       },
       {
         "section": "PROFESSIONAL REQUIREMENTS",
@@ -440,7 +446,8 @@
         "cchp": "yes",
         "ours": "yes",
         "outcome": "agree",
-        "how": "yes: an allow rule with aspect licensure_exception."
+        "how": "yes: an allow rule with aspect licensure_exception.",
+        "cause": null
       },
       {
         "section": "PROFESSIONAL REQUIREMENTS",
@@ -449,7 +456,8 @@
         "cchp": "no",
         "ours": "silent",
         "outcome": "agree_nothing_found",
-        "how": "yes: an allow or require rule with aspect telehealth_registration."
+        "how": "yes: an allow or require rule with aspect telehealth_registration.",
+        "cause": null
       },
       {
         "section": "PROFESSIONAL REQUIREMENTS",
@@ -458,27 +466,28 @@
         "cchp": "yes",
         "ours": "yes",
         "outcome": "agree",
-        "how": "yes: a rule that requires consent."
+        "how": "yes: a rule that requires consent.",
+        "cause": null
       },
       {
         "section": "PROFESSIONAL REQUIREMENTS",
         "question": "Licensure Compacts",
         "rule_type": "cross_state_licensure",
-        "cchp": [
-          "No"
-        ],
+        "cchp": [],
         "ours": [],
-        "outcome": "miss",
-        "how": "agree: our verified compact_membership rules name exactly CCHP's compacts."
+        "outcome": "agree",
+        "untracked": [],
+        "how": "agree: our verified compact_membership rules name exactly CCHP's compacts, among the ones the extraction can name. Compacts it cannot name are listed under untracked.",
+        "cause": null
       }
     ],
     "counts": {
-      "agree": 6,
+      "agree": 7,
       "agree_nothing_found": 1,
-      "miss": 3,
+      "miss": 2,
       "wrong": 0
     },
-    "matched": 7,
+    "matched": 8,
     "total": 10,
     "caveat": "One state and at most ten lines: too few for an interval. 'agree_nothing_found' means CCHP says No and we found no rule, which is agreement by absence. Online prescribing has no answer-key line; see the automated review and the labels."
   },
@@ -2608,7 +2617,7 @@
       "distinct_quoted_rules": 258,
       "quotes_checked": 358,
       "quotes_found_word_for_word": 358,
-      "answer_key_matched": 7,
+      "answer_key_matched": 8,
       "answer_key_wrong": 0,
       "answer_key_total": 10,
       "review_reviewed": 258,

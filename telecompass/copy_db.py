@@ -37,6 +37,7 @@ TABLES = [
     "label_sample",
     "label",
     "auto_review",
+    "reviewer_check",
     "rule_review",
     "decision",
     "rate_counter",

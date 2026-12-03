@@ -22,7 +22,7 @@ from telecompass import batch, config, preflight, rule_store, scope
 from telecompass.db import Connection
 from telecompass.engine import Prescription, Visit, decide
 from telecompass.fetch import STATE_NAMES
-from telecompass.grade import AGREE, AGREE_NOTHING_FOUND, MISS, RESULTS_DIR, WRONG
+from telecompass.grade import AGREE, AGREE_NOTHING_FOUND, CAUSES, MISS, RESULTS_DIR, WRONG
 from telecompass.review import distinct_quoted_rules
 
 Z95 = 1.959964
@@ -74,6 +74,8 @@ def summarise(results: list[dict[str, Any]], now: datetime) -> dict[str, Any]:
             },
         }
 
+    failed = [line for line in lines if line["outcome"] in (WRONG, MISS)]
+    causes = Counter(line.get("cause") or "not_worked_out" for line in failed)
     quotes = [item["rules"]["quote_check"] for item in results]
     review = [item["automated_review"] for item in results]
     labels = [item["labels"] for item in results]
@@ -91,6 +93,14 @@ def summarise(results: list[dict[str, Any]], now: datetime) -> dict[str, Any]:
                 rule_type: {"label": scope.RULE_TYPE_LABELS[rule_type], **accuracy(group)}
                 for rule_type, group in sorted(by_type.items())
             },
+            "why_not_matched": [
+                {
+                    "cause": cause,
+                    "count": count,
+                    "text": CAUSES.get(cause, "Not worked out for this run."),
+                }
+                for cause, count in causes.most_common()
+            ],
             "what_it_is": (
                 "CCHP's own yes or no answers for each state ('At a Glance'), set against what "
                 "TeleCompass derives from the law it read. 'Matched' counts agreement, including "
@@ -118,10 +128,19 @@ def summarise(results: list[dict[str, Any]], now: datetime) -> dict[str, Any]:
             "answer_key": [
                 {
                     key: line[key]
-                    for key in ("jurisdiction", "section", "question", "cchp", "ours", "outcome")
+                    for key in (
+                        "jurisdiction",
+                        "section",
+                        "question",
+                        "cchp",
+                        "ours",
+                        "outcome",
+                        "cause",
+                        "untracked",
+                    )
+                    if key in line
                 }
-                for line in lines
-                if line["outcome"] in (WRONG, MISS)
+                for line in failed
             ],
             "per_state": [
                 {

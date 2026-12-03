@@ -23,6 +23,9 @@ from telecompass.models import Rule
 from telecompass.review import distinct_quoted_rules
 
 SAMPLE_SIZE = 30
+PER_STATE = (
+    3  # `label all`: the first few of each state's stored sample, so ~60 labels span 20 states
+)
 SAMPLE_SEED = 20261126
 PASSAGE_CHARS = 6_000
 VERDICTS = {"right": "Right", "wrong": "Wrong", "cannot_tell": "Cannot tell"}
@@ -68,13 +71,47 @@ def create_app(
     sources_fetched: str,
     now: Callable[[], datetime] = utc_now,
 ) -> FastAPI:
+    """The page for one state's sample."""
+    pairs = [(run_id, rule_id) for rule_id in ensure_sample(conn, run_id, now())]
+    return _create(conn, pairs, labeller, sources_fetched, now)
+
+
+def create_pooled_app(
+    conn: Connection,
+    run_ids: list[int],
+    labeller: str,
+    sources_fetched: str,
+    per_state: int = PER_STATE,
+    now: Callable[[], datetime] = utc_now,
+) -> FastAPI:
+    """One page across many states: the first few rules of each state's stored sample, so a
+    short session of labelling measures every state. Labels go to each rule's own run, as
+    they would from that state's page."""
+    pairs = [
+        (run_id, rule_id)
+        for run_id in run_ids
+        for rule_id in ensure_sample(conn, run_id, now())[:per_state]
+    ]
+    random.Random(SAMPLE_SEED).shuffle(pairs)  # states mixed, the same order every time
+    return _create(conn, pairs, labeller, sources_fetched, now)
+
+
+def _create(
+    conn: Connection,
+    pairs: list[tuple[int, int]],
+    labeller: str,
+    sources_fetched: str,
+    now: Callable[[], datetime],
+) -> FastAPI:
     app = FastAPI(title="TeleCompass labelling", docs_url=None, redoc_url=None)
-    sample = ensure_sample(conn, run_id, now())
+    sample = [rule_id for _, rule_id in pairs]
     footer = f"Not legal advice. Sources last fetched {sources_fetched}."
 
+    def labels_for(position: int) -> dict:
+        return rule_store.latest_labels(conn, pairs[position][0])
+
     def next_unlabelled() -> int | None:
-        done = rule_store.latest_labels(conn, run_id)
-        return next((i for i, rule_id in enumerate(sample) if rule_id not in done), None)
+        return next((i for i, rule_id in enumerate(sample) if rule_id not in labels_for(i)), None)
 
     @app.get("/")
     def home() -> RedirectResponse:
@@ -89,7 +126,7 @@ def create_app(
             )
         rule = rule_store.rule_by_id(conn, sample[position])
         source = store.source_text_by_id(conn, rule.source_text_id) if rule.source_text_id else None
-        earlier = rule_store.latest_labels(conn, run_id).get(rule.id)
+        earlier = labels_for(position).get(rule.id)
         body = _rule_html(rule, source.text if source else None, position, len(sample), earlier)
         return HTMLResponse(_page(f"Rule {position + 1} of {len(sample)}", body, footer))
 
@@ -100,28 +137,28 @@ def create_app(
         if not 0 <= position < len(sample) or verdict not in VERDICTS:
             return RedirectResponse(f"/rule/{position}", 303)
         note = form.get("note", [""])[0].strip() or None
+        run_id = pairs[position][0]
         rule_store.save_label(conn, run_id, sample[position], verdict, note, labeller, now())
         return RedirectResponse("/", 303)
 
     @app.get("/done", response_class=HTMLResponse)
     def done() -> HTMLResponse:
-        labelled = len(rule_store.latest_labels(conn, run_id))
+        labelled = [sample[i] in labels_for(i) for i in range(len(sample))]
         body = (
-            f"<p>{labelled} of {len(sample)} rules are labelled.</p>"
+            f"<p>{sum(labelled)} of {len(sample)} rules are labelled.</p>"
             "<p>Stop this page with Ctrl+C in the terminal, then run "
-            "<code>python -m telecompass grade</code> for the jurisdiction to add the labels to "
-            "the results file.</p>" + _index_html(sample, conn, run_id)
+            "<code>make evals</code> to add the labels to the results files.</p>"
+            + _index_html(labelled)
         )
         return HTMLResponse(_page("Labelling", body, footer))
 
     return app
 
 
-def _index_html(sample: list[int], conn: Connection, run_id: int) -> str:
-    done = rule_store.latest_labels(conn, run_id)
+def _index_html(labelled: list[bool]) -> str:
     links = []
-    for position, rule_id in enumerate(sample):
-        state = "labelled" if rule_id in done else "not labelled"
+    for position, done in enumerate(labelled):
+        state = "labelled" if done else "not labelled"
         links.append(f'<li><a href="/rule/{position}">Rule {position + 1}</a> ({state})</li>')
     return "<ol class='index'>" + "".join(links) + "</ol>"
 

@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 from fakes import AT, CODE_59_1, LAW_59_1, save_source, start_run, store_invented_page
 from telecompass import grade, rule_store, scope
 from telecompass.db import Connection
-from telecompass.label_app import create_app, draw_sample, ensure_sample
+from telecompass.label_app import create_app, create_pooled_app, draw_sample, ensure_sample
 from telecompass.models import Rule
 
 QUOTE = "The programme reimburses services delivered by live, two-way video."
@@ -189,3 +189,23 @@ def test_labels_reach_the_results_file(conn: Connection) -> None:
     assert (labels["right"], labels["wrong"], labels["cannot_tell"]) == (1, 0, 1)
     assert labels["labellers"] == ["Aditya"]
     assert labels["items"][1]["note"] == "Source page is a summary"
+
+
+def test_the_pooled_page_takes_a_few_rules_from_each_run_and_labels_them_there(
+    conn: Connection,
+) -> None:
+    first, _ = make_rules(conn, {scope.MEDICAID_MODALITY: 6})
+    second, _ = make_rules(conn, {scope.CONSENT: 6})
+    app = create_pooled_app(
+        conn, [first, second], "Aditya", "2026-03-15", per_state=2, now=lambda: AT
+    )
+    client = TestClient(app, follow_redirects=False)
+
+    assert "of 4" in client.get("/rule/0").text
+    for position in range(4):
+        client.post(f"/rule/{position}", content="verdict=right")
+
+    for run_id in (first, second):
+        labelled = set(rule_store.latest_labels(conn, run_id))
+        assert labelled == set(rule_store.sample_for(conn, run_id)[:2])
+    assert client.get("/").headers["location"] == "/done"

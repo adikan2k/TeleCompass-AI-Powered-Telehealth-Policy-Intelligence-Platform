@@ -65,14 +65,24 @@ online prescribing and private-plan duties.
 | | 20 states | Federal Medicare |
 |---|---|---|
 | Quotes found word for word in the law | 2,885 of 2,889 (99.9%) | 17 of 17 |
-| Agreement with CCHP's own yes/no answers | 135 of 186 lines, 73% (95%: 66% to 78%) | not applicable |
-| Of those lines, wrong rather than silent | 15 of 186 | not applicable |
+| Agreement with CCHP's own yes/no answers | 136 of 186 lines, 73% (95%: 66% to 79%) | not applicable |
+| Of those lines, wrong rather than silent | 6 of 186 | not applicable |
 | Rules judged right by a second model | 1,627 of 2,319, 70% (95%: 68% to 72%) | 13 of 14 |
+| Planted mistakes the second model caught | 93 of 100 (95%: 86% to 97%) | |
+| Unchanged copies it still called right | 11 of 25 (95%: 27% to 63%) | |
 | Rules approved by a person before use | 1,710 of 2,320 | 14 of 14 |
 | Model cost | $20.61 | |
 
-Most disagreements with CCHP (36 of 51) are "silent" answers, where TeleCompass holds no rule,
-not wrong ones. The [findings page](https://telecompass.vercel.app/findings) runs the same three
+Most disagreements with CCHP (44 of 50) are "silent" answers, where TeleCompass holds no rule,
+not wrong ones. Code names a cause for each: most often (23) the law was read and gave rules,
+but none answers that question; next (13) the law read says nothing on the point. The compacts
+line compares only the eight compacts the extraction can name.
+
+The second model is tested too: copies of rules it judged right, each with one planted mistake,
+go back through the same review. It called 93 of 100 wrong, but it also called 13 of 25
+unchanged copies wrong when they were shown the same way (with a neutral summary in place of
+the rule's own), while asked the very same question again it kept 22 of 25. So its "wrong"
+leans on the summary, and its verdicts are a pointer for a person, not a grade. The [findings page](https://telecompass.vercel.app/findings) runs the same three
 invented visits in every state; the [evals page](https://telecompass.vercel.app/evals) shows
 every number above with its range and every line that failed.
 

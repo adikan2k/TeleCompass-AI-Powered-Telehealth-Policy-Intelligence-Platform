@@ -51,6 +51,16 @@ uv run python -m telecompass preflight --demo --date 2026-12-01
 - **Medicare, for reference.** No in-person visit is required in 2026. Run the same visit for
   March 2028 and one is.
 
+## A company demo
+
+[`profiles/harbor-lane.json`](profiles/harbor-lane.json) describes an invented practice: its home
+state, the states it serves and the three kinds of visit it offers. `make evals` checks each of
+those visits in each of its states, with the same rules and the same plain code as a single
+check, and writes [`company_harbor-lane.json`](evals/results/company_harbor-lane.json). The
+[company page](https://telecompass.vercel.app/company) shows it state by state; each row opens
+the full check on that visit. A state not read in full shows as "not read yet", never as silent.
+To demo another company, add a profile file and run `make evals`.
+
 ## Coverage and results so far
 
 All numbers below come from the files in [`evals/results/`](evals/results/)

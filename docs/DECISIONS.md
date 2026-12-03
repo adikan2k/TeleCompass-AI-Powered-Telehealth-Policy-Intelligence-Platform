@@ -35,6 +35,7 @@ The decisions that mattered, newest last. Details are in the entries below.
 | D27 | Batch submit reads law only for calls that can still fit, and each statute once; it went over Neon's free 5 GB transfer | 2026-11-27 | Logged |
 | D28 | No paid database: this machine's Postgres is the working record; Neon free only serves the live site, from a slim copy sent by `publish` | 2026-11-27 | Logged |
 | D29 | Better evals: code names why each answer-key line failed; compacts graded only on the ones we can name; a planted-mistake test of the second model with two controls; one labelling page across states | 2026-12-03 | Asked for by Aditya, logged |
+| D30 | Company demo: an invented company's profile file, decided by the engine in `make evals`, shown on /company; rows open the check through a link that carries the visit | 2026-12-03 | Logged |
 
 From D12 on, decisions are logged here and not approved one by one (rule 2 in `CLAUDE.md`).
 
@@ -1168,4 +1169,33 @@ cannot hold, which says nothing about how well it reads); per-line causes writte
 The planted test covers four kinds of change, not every way a rule can be wrong, and 25 copies
 per kind give wide intervals. The first attempt was stopped after 24 calls ($0.016) when it
 showed the passage problem above; it stays in the table and is not reported.
+
+## D30. Company profile and the company demo (M7)
+
+**Why.** The plan asks for "a company profile file, so a demo can open on one company's states and
+services". The audience (D14) thinks in terms of their own footprint, not one visit at a time.
+
+**What.**
+- `profiles/<slug>.json`: an invented company (`"invented": true` is required), its home state,
+  the states it serves and the visits it offers. Each visit uses only the preflight's fixed
+  choices, plus whether the clinician is licensed in the patient's state or only at home. Code
+  (`telecompass/profile.py`, pydantic) refuses unknown states, repeated states or keys, any
+  extra field (so nothing about a patient can be added) and a file not named by its slug.
+- `make evals` decides every offered visit in each of the company's states with the same rules
+  and engine as the live check (rule 9), on the run date, and writes
+  `evals/results/company_<slug>.json`. A state not read in full gets no answers and is shown as
+  "not read yet" (rule 11).
+- `/company` reads that file: what the company offers, a count per visit of states where a line
+  is blocked or silent, and per visit a table of the state lines. Federal Medicare lines are the
+  same everywhere, so they are left to the full check. Each row links to the home page's check
+  with the visit carried in the query string; the API validates it again and nothing is saved.
+- The demo company is Harbor Lane Mental Health, invented, based in New York.
+
+**Considered.** Running the company's visits live from the page (one API call per state and
+visit counts against the daily caps and needs the API awake); a profile picker on the home page
+(more UI for one demo); storing profiles in the database (a file is easier to read, review and
+change, and it is versioned with the code).
+
+**Trade-off.** The company page is as fresh as the last `make evals`, not live; the link to the
+check shows the live answer, which can differ after rules change until evals run again.
 

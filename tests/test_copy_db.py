@@ -98,3 +98,41 @@ def test_every_table_with_data_is_on_the_copy_list(conn: Connection) -> None:
     names = {row["table_name"] for row in rows} - {"schema_migration"}
     names = {name for name in names if not name.startswith(copy_db.CHECKPOINT_PREFIX)}
     assert names == set(copy_db.TABLES)
+
+
+def test_fresh_publish_drops_rows_from_another_working_database(
+    conn: Connection, target: Connection
+) -> None:
+    seed_rules(conn)
+    copy_db.publish(conn, target)
+    # a rule id the working database never had, as if published from another one
+    target.execute("UPDATE rule SET id = id + 1000 WHERE id = (SELECT min(id) FROM rule)")
+    target.commit()
+    _, _, public_id = preflight.run_preflight(target, preflight.demo_visit(date(2026, 12, 1)), AT)
+
+    copy_db.publish(conn, target, fresh=True)
+
+    ids = {row["id"] for row in target.execute("SELECT id FROM rule").fetchall()}
+    assert ids == {row["id"] for row in conn.execute("SELECT id FROM rule").fetchall()}
+    kept = target.execute("SELECT 1 FROM decision WHERE public_id = %s", (public_id,)).fetchone()
+    assert kept is not None  # a share link made on the live site survives
+
+
+def test_share_links_are_added_by_public_id_without_touching_existing_ones(
+    conn: Connection, target: Connection
+) -> None:
+    seed_rules(conn)
+    _, _, old_link = preflight.run_preflight(conn, preflight.demo_visit(date(2026, 12, 1)), AT)
+    copy_db.publish(conn, target)
+    _, live_id, live_link = preflight.run_preflight(
+        target, preflight.demo_visit(date(2026, 12, 2)), AT
+    )
+
+    first = copy_db.publish(conn, target, share_links=True)
+    again = copy_db.publish(conn, target, share_links=True)
+
+    assert (first.rows["decision"], again.rows["decision"]) == (1, 0)
+    links = {r["public_id"] for r in target.execute("SELECT public_id FROM decision").fetchall()}
+    assert links == {old_link, live_link}
+    live = target.execute("SELECT id FROM decision WHERE public_id = %s", (live_link,)).fetchone()
+    assert live["id"] == live_id

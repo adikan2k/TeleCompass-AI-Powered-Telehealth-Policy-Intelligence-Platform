@@ -402,10 +402,13 @@ def cmd_publish(args: argparse.Namespace) -> int:
     with db.connect(config.require(args.to_env)) as target:
         db.migrate(target)
         with _open_database() as source:
-            published = copy_db.publish(source, target)
+            published = copy_db.publish(source, target, args.fresh, args.share_links)
     total = sum(published.rows.values())
     print(f"Published {total:,} rows to the database {args.to_env} names.")
-    print(f"  sent {published.bytes_sent / 1e6:.1f} MB; share links and rate counters untouched")
+    print(f"  sent {published.bytes_sent / 1e6:.1f} MB")
+    if args.share_links:
+        print(f"  share links added: {published.rows.get('decision', 0)}")
+    print("  share links already there and rate counters were not changed")
     return 0
 
 
@@ -637,6 +640,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     publish_cmd.add_argument(
         "--to-env", default="SERVING_DATABASE_URL", help="Setting that holds the serving database."
+    )
+    publish_cmd.add_argument(
+        "--fresh", action="store_true", help="Empty the published tables on the target first."
+    )
+    publish_cmd.add_argument(
+        "--share-links", action="store_true", help="Also add saved answers the target lacks."
     )
     publish_cmd.set_defaults(run=cmd_publish)
 

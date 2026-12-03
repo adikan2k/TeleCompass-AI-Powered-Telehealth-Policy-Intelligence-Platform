@@ -47,10 +47,11 @@ Open items:
   0 of 30 and nothing may present the automated review as a human one.
 - The four candidate official copies were confirmed by Aditya on 2026-11-27 (D7, D21). Three cited alerts still have no official copy.
 - Choose where the monthly Dagster job runs for real (D22).
-- Neon's first project hit its 5 GB transfer limit on 2026-11-27 (D27). The live API was
-  back the same day on a new free project (secret version 2, revision 00004), published from
-  the pre-M6 local copy. After the first project resets (about 2026-11-30): the move home,
-  then `publish` again (D28).
+- Moved home on 2026-12-03 (D28): 28,067 rows copied from the first Neon project, counts
+  matched; the pre-M6 local copy is kept as `telecompass_before_m6`. The serving project was
+  republished with `publish --fresh --share-links` (5 older share links restored).
+- 17 states are read in full under the $20 cap; 34 are partly read. Minnesota, Ohio and
+  Oregon are one entry short each.
 - The working database lives on one laptop (D28). Keep a dump somewhere else.
 - Extraction stops at the $20 batch cap (Aditya, 2026-11-27): $19.98 spent, about 2,300
   entries unread. M6 covers only states whose every entry was read; a partly read state is
@@ -1048,6 +1049,9 @@ the full law text again and again; the live site reads only small rows.
     how much it sent.
 - Approval still comes first (rule 13): a person approves on the local review page, then
   `publish` makes it live.
+- `publish --fresh` empties the published tables first, for when the serving copy came from
+  another working database (ids mean other rows); `--share-links` adds saved answers the
+  target lacks, by public id.
 - The move home, once Neon's allowance resets: rename the old local database aside, create an
   empty one, and `copy-db --from-env NEON_DATABASE_URL --to-env DATABASE_URL` (about 1 GB out,
   once). Paused LangGraph change reviews are not copied (as in D15); rerun any that are pending.

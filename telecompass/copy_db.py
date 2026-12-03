@@ -117,14 +117,25 @@ def _columns(conn: Connection, table: str) -> list[str]:
     return [row["column_name"] for row in rows]
 
 
-def publish(source: Connection, target: Connection) -> Published:
+def publish(
+    source: Connection, target: Connection, fresh: bool = False, share_links: bool = False
+) -> Published:
     """Send every row the live site reads, without the heavy columns, in one transaction.
 
     New rows are added and changed rows updated, matched by id. Data only flows into the
     target: nothing is read back from it but column names, so its transfer allowance is spared.
+
+    fresh: first empty the published tables on the target, for when its rows came from a
+    different working database whose ids mean other rows. Share links and counters stay.
+    share_links: also add saved answers the target lacks, matched by their public id. They get
+    new ids there; an answer already on the target is never changed.
     """
     rows: dict[str, int] = {}
     sent = 0
+    published = [table for table in TABLES if table not in LIVE_ONLY]
+    if fresh:
+        # No CASCADE: if a live-only table ever referenced these, this fails instead of wiping it.
+        target.execute(f"TRUNCATE {', '.join(published)} RESTART IDENTITY")
     for table in TABLES:
         if table in LIVE_ONLY:
             continue
@@ -147,6 +158,35 @@ def publish(source: Connection, target: Connection) -> Published:
         )
         rows[table] = result.rowcount
         _advance_id(target, table)
+    if share_links:
+        rows["decision"], links_sent = _add_share_links(source, target)
+        sent += links_sent
     target.commit()
     source.rollback()
     return Published(rows, sent)
+
+
+SHARE_COLUMNS = "public_id, visit, visit_date, answer, rule_ids, created_at"
+
+
+def _add_share_links(source: Connection, target: Connection) -> tuple[int, int]:
+    """Saved answers with a public id that the target lacks, added with new ids there."""
+    target.execute(
+        "CREATE TEMP TABLE incoming_decision ON COMMIT DROP AS "
+        f"SELECT {SHARE_COLUMNS} FROM decision WITH NO DATA"  # noqa: S608
+    )
+    read = (
+        f"COPY (SELECT {SHARE_COLUMNS} FROM decision WHERE public_id IS NOT NULL ORDER BY id) "  # noqa: S608
+        "TO STDOUT (FORMAT BINARY)"
+    )
+    write = f"COPY incoming_decision ({SHARE_COLUMNS}) FROM STDIN (FORMAT BINARY)"
+    sent = 0
+    with source.cursor().copy(read) as out, target.cursor().copy(write) as into:
+        for block in out:
+            sent += len(block)
+            into.write(block)
+    added = target.execute(
+        f"INSERT INTO decision ({SHARE_COLUMNS}) SELECT {SHARE_COLUMNS} FROM incoming_decision i "  # noqa: S608
+        "WHERE NOT EXISTS (SELECT 1 FROM decision d WHERE d.public_id = i.public_id)"
+    ).rowcount
+    return added, sent

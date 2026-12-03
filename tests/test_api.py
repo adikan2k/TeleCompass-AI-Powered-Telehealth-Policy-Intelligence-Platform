@@ -49,6 +49,14 @@ def test_options_offer_only_patient_states_we_hold_rules_for(client: TestClient)
     assert len(scope.STATE_JURISDICTIONS) == 51  # all are processed; only FL has rules here
 
 
+def test_patient_states_are_listed_by_name(client: TestClient, monkeypatch) -> None:
+    monkeypatch.setattr(api.preflight, "held_states", lambda conn: ["AK", "AL", "IA", "ID"])
+
+    names = [state["name"] for state in client.get("/options").json()["patient_states"]]
+
+    assert names == ["Alabama", "Alaska", "Idaho", "Iowa"]
+
+
 def test_with_approval_required_a_state_is_held_only_once_a_rule_is_approved(
     client: TestClient, conn: Connection, monkeypatch: pytest.MonkeyPatch
 ) -> None:

@@ -167,7 +167,10 @@ def create_app(
         with open_database() as conn:
             held = preflight.held_states(conn)
             body = {
-                "patient_states": [{"code": code, "name": STATES[code]} for code in held],
+                "patient_states": [
+                    {"code": code, "name": STATES[code]}
+                    for code in sorted(held, key=STATES.__getitem__)  # by name, as a person reads
+                ],
                 "states": [{"code": code, "name": name} for code, name in STATES.items()],
                 "professions": list(Profession.__args__),
                 "modalities": list(Modality.__args__),

@@ -1,0 +1,1525 @@
+{
+  "jurisdiction": "pennsylvania",
+  "generated_at": "2026-12-04T01:44:00.074163+00:00",
+  "not_legal_advice": "Not legal advice. Sources last fetched 2026-11-27.",
+  "run": {
+    "id": 44,
+    "model": "gpt-6.2-sol",
+    "prompt_version": "v4",
+    "started_at": "2026-11-27T10:23:26.672760+00:00",
+    "cap_usd": 5.0,
+    "parse_run_id": 41
+  },
+  "cost": {
+    "model_calls": 241,
+    "failed_calls": 0,
+    "input_tokens": 1908716,
+    "cached_tokens": 107156,
+    "output_tokens": 182814,
+    "cost_usd": 1.494968
+  },
+  "entries": {
+    "in_scope": 94,
+    "by_outcome": {
+      "source_not_fetched": 1,
+      "silent_no_reference": 3,
+      "source_not_fetchable": 3,
+      "no_source_line": 1,
+      "silent_model": 15,
+      "rules": 70,
+      "no_rules": 1
+    },
+    "sources_cut_to_fit": 15,
+    "without_rules": [
+      {
+        "category": "Private Payer",
+        "topic": "Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.dos.pa.gov/ProfessionalLicensing/Pages/Telemedicine-FAQs.aspx"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Cross State Licensing",
+        "subtopic": null,
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://www.pacodeandbulletin.gov/secure/pacode/data/049/chapter17/s17.4.html"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Licensure Compacts",
+        "subtopic": null,
+        "outcome": "no_source_line",
+        "note": "The entry has text but no SOURCE line."
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Online Prescribing",
+        "subtopic": null,
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://www.pacodeandbulletin.gov/secure/pacode/data/028/chapter1161a/s1161a.25.html"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Online Prescribing",
+        "subtopic": null,
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://www.pacodeandbulletin.gov/secure/pacode/data/049/chapter16/s16.92.html"
+      }
+    ]
+  },
+  "rules": {
+    "total": 214,
+    "silent": 18,
+    "by_status": {
+      "draft": 206,
+      "unverified": 8
+    },
+    "by_rule_type": {
+      "medicaid_modality": 182,
+      "consent": 16,
+      "private_payer_parity": 3,
+      "cross_state_licensure": 11,
+      "online_prescribing": 2
+    },
+    "quote_check": {
+      "checked": 196,
+      "passed": 188,
+      "pass_rate": 0.9592
+    }
+  },
+  "answer_key": {
+    "lines": [
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Live Video",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: an allow rule for live_video. no: a deny rule for it.",
+        "cause": null
+      },
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Store-and-Forward",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: an allow rule for store_and_forward. no: a deny rule for it.",
+        "cause": null
+      },
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Remote Patient Monitoring",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: an allow rule for remote_patient_monitoring. no: a deny rule for it.",
+        "cause": null
+      },
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Audio Only",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: an allow rule for audio_only. no: a deny rule for it.",
+        "cause": null
+      },
+      {
+        "section": "PRIVATE PAYER LAW",
+        "question": "Law Exists",
+        "rule_type": "private_payer_parity",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: any private payer rule that passed the quote check.",
+        "cause": "law_says_nothing"
+      },
+      {
+        "section": "PRIVATE PAYER LAW",
+        "question": "Payment Parity",
+        "rule_type": "private_payer_parity",
+        "cchp": "no",
+        "ours": "silent",
+        "outcome": "agree_nothing_found",
+        "how": "yes: a rule that requires payment parity. no: a rule that rules it out.",
+        "cause": null
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Limited Licensure Exceptions",
+        "rule_type": "cross_state_licensure",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: an allow rule with aspect licensure_exception.",
+        "cause": null
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Consent Requirements",
+        "rule_type": "consent",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: a rule that requires consent.",
+        "cause": null
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Licensure Compacts",
+        "rule_type": "cross_state_licensure",
+        "cchp": [
+          "CC",
+          "EMS",
+          "IMLC",
+          "NLC",
+          "OT",
+          "PSYPACT",
+          "PT"
+        ],
+        "ours": [
+          "CC",
+          "EMS",
+          "OT",
+          "PT"
+        ],
+        "outcome": "miss",
+        "untracked": [],
+        "how": "agree: our verified compact_membership rules name exactly CCHP's compacts, among the ones the extraction can name. Compacts it cannot name are listed under untracked.",
+        "cause": "rules_do_not_answer"
+      }
+    ],
+    "counts": {
+      "agree": 6,
+      "agree_nothing_found": 1,
+      "miss": 2,
+      "wrong": 0
+    },
+    "matched": 7,
+    "total": 9,
+    "caveat": "One state and at most ten lines: too few for an interval. 'agree_nothing_found' means CCHP says No and we found no rule, which is agreement by absence. Online prescribing has no answer-key line; see the automated review and the labels."
+  },
+  "labels": {
+    "sample_size": 0,
+    "labelled": 0,
+    "right": 0,
+    "wrong": 0,
+    "cannot_tell": 0,
+    "labellers": [],
+    "items": [],
+    "note": "Labels are written only by a person using the labelling page."
+  },
+  "automated_review": {
+    "kind": "automated",
+    "models": [
+      "gpt-6-luna"
+    ],
+    "distinct_rules": 155,
+    "reviewed": 155,
+    "right": 76,
+    "wrong": 64,
+    "cannot_tell": 15,
+    "by_rule_type": {
+      "consent": {
+        "right": 11,
+        "wrong": 4,
+        "cannot_tell": 0
+      },
+      "medicaid_modality": {
+        "right": 59,
+        "wrong": 56,
+        "cannot_tell": 15
+      },
+      "cross_state_licensure": {
+        "right": 6,
+        "wrong": 2,
+        "cannot_tell": 0
+      },
+      "online_prescribing": {
+        "right": 0,
+        "wrong": 2,
+        "cannot_tell": 0
+      }
+    },
+    "items": [
+      {
+        "rule_id": 7299,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the bulletin requires consent before telehealth services from the beneficiary or legal guardian within its stated scope of MA fee-for-service physical health providers."
+      },
+      {
+        "rule_id": 7300,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states that providers serving physical-health beneficiaries in the MA fee-for-service system must allow a return to in-person services at any time."
+      },
+      {
+        "rule_id": 7301,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states that telehealth services may not be recorded without the beneficiary’s consent within the bulletin’s stated scope."
+      },
+      {
+        "rule_id": 7302,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and within the bulletin’s FFS physical-health scope it says beneficiaries may decline telehealth services at any time."
+      },
+      {
+        "rule_id": 7303,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately applies the refusal protection to providers rendering physical health services in the MA fee-for-service system."
+      },
+      {
+        "rule_id": 7304,
+        "rule_type": "consent",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears in the source, but the source requires policies of all providers delivering Medical Assistance-funded behavioral health services, not only those delivering services by telehealth."
+      },
+      {
+        "rule_id": 7305,
+        "rule_type": "consent",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule omits the source’s limitation that the suspension applies specifically to consent to treatment, service verifications, and treatment plans."
+      },
+      {
+        "rule_id": 7306,
+        "rule_type": "consent",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source extends the suspension for providers delivering Medical Assistance-funded behavioral health services without limiting it to telehealth consent."
+      },
+      {
+        "rule_id": 7307,
+        "rule_type": "consent",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source also requires service verifications and treatment-plan approvals, which the rule omits, and does not limit consent to telehealth treatment."
+      },
+      {
+        "rule_id": 7308,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately captures the consent requirement and the individual’s rights to refuse telehealth or return to in-person services."
+      },
+      {
+        "rule_id": 7309,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and the rule accurately summarizes the conditions stated for delivering services in community settings."
+      },
+      {
+        "rule_id": 7310,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and the rule accurately states the consent and service-delivery requirements for telehealth recordings."
+      },
+      {
+        "rule_id": 7311,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately captures the requirement to document consent to recording in the medical record."
+      },
+      {
+        "rule_id": 7312,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately states the source’s allowance and requirements for signatures consenting to treatment."
+      },
+      {
+        "rule_id": 7313,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately states the consent requirement and its applicable service and provider context."
+      },
+      {
+        "rule_id": 7314,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately reflects the bulletin’s audio-only eligibility conditions and applicable FFS coverage, technology, care, compliance, and documentation requirements."
+      },
+      {
+        "rule_id": 7315,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source requires two-way, real-time, interactive technology for telehealth services including audio-only within the stated MA fee-for-service scope."
+      },
+      {
+        "rule_id": 7316,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source directs providers rendering audio-only services to document that technology and why audio/video could not be used."
+      },
+      {
+        "rule_id": 7317,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and the source excludes email from telehealth for MA payment while allowing it as part of an MA-covered service."
+      },
+      {
+        "rule_id": 7319,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source describes telephone calls as one possible part of the service and does not establish audio-only coverage or confirm the claimed waiver process."
+      },
+      {
+        "rule_id": 7320,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately combines its audio-only conditions with the source’s general clinical-appropriateness and service-specific payment requirements."
+      },
+      {
+        "rule_id": 7321,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears in the source, but the rule adds service-specific and payment requirements that the source does not state."
+      },
+      {
+        "rule_id": 7322,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears in the source, but the rule adds a requirement to meet applicable service-specific and payment requirements that the source does not state."
+      },
+      {
+        "rule_id": 7323,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the source says the audio-only payment prohibition for the listed psychiatric clinic services was removed while retaining other applicable clinic payment requirements."
+      },
+      {
+        "rule_id": 7325,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quoted code descriptions appear in the source, and the rule’s coverage, telephone modality, eligibility, and billing conditions are supported by the bulletin."
+      },
+      {
+        "rule_id": 7326,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source does not establish that telephone consultations may be audio-only; it requires real-time interactive telecommunication technology without specifying audio-only modality."
+      },
+      {
+        "rule_id": 7327,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": false,
+        "rule_matches_source": true,
+        "reason": "The rule matches the stated requirements, but the quote is not verbatim because the source includes a page number “5” between “applications,” and “such as.”"
+      },
+      {
+        "rule_id": 7328,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and the rule accurately captures that store-and-forward may be used only as part of a synchronous consultation, subject to the stated conditions."
+      },
+      {
+        "rule_id": 7329,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, which requires real-time interactive technology and says store-and-forward alone does not meet the consultation requirements."
+      },
+      {
+        "rule_id": 7330,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule adds audio-only and consultation eligibility conditions that the shown source does not establish."
+      },
+      {
+        "rule_id": 7334,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source supports payment for clinically appropriate covered FFS services rendered by enrolled MA providers via interactive, real-time telehealth at the in-person standard of care, including live video."
+      },
+      {
+        "rule_id": 7336,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source applies the same-rate rule to telehealth generally, while the rule narrows it to live video and leaves out other telehealth modalities."
+      },
+      {
+        "rule_id": 7337,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears word for word, but the rule’s “Modality: any” overstates coverage because the source requires real-time interactive telecommunication technology."
+      },
+      {
+        "rule_id": 7339,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately reflects that asynchronous store-and-forward may supplement synchronous consultation, subject to the stated coverage conditions."
+      },
+      {
+        "rule_id": 7340,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source says store-and-forward alone does not meet the requirements for interprofessional consultation while allowing it as part of a synchronous consultation."
+      },
+      {
+        "rule_id": 7342,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the bulletin says MA managed care organizations may allow telehealth but are not required to, in the context of its physical health telehealth guidelines."
+      },
+      {
+        "rule_id": 7345,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, which adds POS 10 to procedure 96160 with the FP modifier for listed provider combinations including 01/183, effective September 5, 2023."
+      },
+      {
+        "rule_id": 7346,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears in the source, but the rule adds conditions and a FQHC/RHC exclusion that the source shown does not establish."
+      },
+      {
+        "rule_id": 7347,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source does not state that the update excludes services at federally qualified health centers or rural health clinics."
+      },
+      {
+        "rule_id": 7348,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the fee schedule, and the source supports POS 10 telehealth, the stated limit, no prior authorization, separate billing from D1330, and the FQHC/RHC exception."
+      },
+      {
+        "rule_id": 7349,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quoted D1320 fee-schedule entry appears in the source, but the source shown does not establish the claimed FQHC/RHC exclusion or effective date."
+      },
+      {
+        "rule_id": 7350,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source does not support the rule’s added FQHC/RHC exception condition."
+      },
+      {
+        "rule_id": 7351,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the bulletin’s scope and effective date support the rule’s description of POS 10 with the UB modifier for code 90853 under PT/Spec 08/110."
+      },
+      {
+        "rule_id": 7353,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately reflects the stated coverage conditions, eligible providers, telehealth POS codes, and applicable fee-schedule limits."
+      },
+      {
+        "rule_id": 7354,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source lists specific codes and telehealth place-of-service options rather than establishing blanket telemedicine coverage for all eligible EPSDT screening and diagnostic services, and it directs services requiring in-person care to community providers."
+      },
+      {
+        "rule_id": 7355,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately combines the handbook’s encounter, telemedicine, documentation, and payment provisions without changing their scope."
+      },
+      {
+        "rule_id": 7356,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the source supports treating this telehealth service as a behavioral health encounter subject to the stated scope, medical-necessity, documentation, and standard-of-care conditions."
+      },
+      {
+        "rule_id": 7357,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the handbook describes teledentistry for some dental services while stating the applicable encounter, supervision, documentation, and provider-credit rules."
+      },
+      {
+        "rule_id": 7360,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the billing requirement for providers in the MA HealthChoices program."
+      },
+      {
+        "rule_id": 7361,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule says every visit must use audio-video even though the source allows audio-only for D0140 and D1320."
+      },
+      {
+        "rule_id": 7362,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source supports the stated D0140 urgent-use, patient-initiation, provider, billing, and visit-limit requirements for live-video teledentistry."
+      },
+      {
+        "rule_id": 7363,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": false,
+        "rule_matches_source": false,
+        "reason": "The quoted row does not appear word for word in the shown source, and the source excerpts do not establish all the rule’s stated conditions, including the specialty-code list and standard-of-care requirement."
+      },
+      {
+        "rule_id": 7364,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source supports D1320 teledentistry by an eligible dentist using audio-video, with the stated time limit, combined daily and annual limits, and conditions."
+      },
+      {
+        "rule_id": 7365,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The rule adds an exclusivity claim by saying the services are covered by a dentist only, while the source also allows FQHCs and RHCs to provide teledentistry services."
+      },
+      {
+        "rule_id": 7366,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears in the source, but the rule makes avoiding the GT modifier mandatory even though the source says providers “should no longer use” it."
+      },
+      {
+        "rule_id": 7367,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states that MA managed care organizations may cover teledentistry visits and encounters subject to the stated provider and service requirements."
+      },
+      {
+        "rule_id": 7368,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source conditions G0312 on no pediatric vaccine being administered, not merely on the vaccine being counseled about not being administered."
+      },
+      {
+        "rule_id": 7369,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule makes applicable guidance a condition of coverage and omits the source’s statement that FFS services are reimbursed at the same rate as in-person services."
+      },
+      {
+        "rule_id": 7370,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately states the payment requirement for Medicaid managed care plans when the stated conditions are met."
+      },
+      {
+        "rule_id": 7371,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the FAQ says Medicaid billing is prohibited for clinic services outside the clinic’s four walls except services delivered to unhoused individuals, consistent with the rule’s stated conditions."
+      },
+      {
+        "rule_id": 7373,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quoted code descriptions and fees appear in the source, which supports coverage for consultations using the listed codes subject to the rule’s stated conditions and billing limits."
+      },
+      {
+        "rule_id": 7375,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source adds POS 02 and POS 10 for the listed codes under pharmacist provider type/specialty effective March 1, 2024, within the bulletin’s FFS scope."
+      },
+      {
+        "rule_id": 7376,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": false,
+        "rule_matches_source": false,
+        "reason": "The quote includes table-heading text hidden by an omission in the shown source, and the rule leaves out eligible provider combinations 31/All and 33/335 that the source lists."
+      },
+      {
+        "rule_id": 7377,
+        "rule_type": "medicaid_modality",
+        "verdict": "cannot_tell",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim and the source supports the listed coverage details, but the text identifying the 1150 waiver process is omitted, so that part of the rule cannot be verified."
+      },
+      {
+        "rule_id": 7378,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule adds specific conditions, including annual parental notification and detailed ordering and IEP requirements, that the shown source does not establish."
+      },
+      {
+        "rule_id": 7379,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately summarizes the face-to-face requirement and the listed eligibility and payment conditions."
+      },
+      {
+        "rule_id": 7380,
+        "rule_type": "medicaid_modality",
+        "verdict": "cannot_tell",
+        "quote_in_source": false,
+        "rule_matches_source": false,
+        "reason": "The source omits portions of the handbook, so it does not establish whether the full quote appears verbatim or whether the rule’s added conditions match the omitted text."
+      },
+      {
+        "rule_id": 7381,
+        "rule_type": "medicaid_modality",
+        "verdict": "cannot_tell",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the excerpt does not show enough to verify the rule’s additional professional, prescribing, billing, and program-condition requirements."
+      },
+      {
+        "rule_id": 7382,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately states the telehealth restriction and the limited CRNP exception described in the source."
+      },
+      {
+        "rule_id": 7383,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule adds specific face-to-face and collaborative-agreement requirements that the cited source text does not state as conditions of telehealth compensation."
+      },
+      {
+        "rule_id": 7384,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the one-evaluation-per-30-days limit is shown under Section 3.6, Orientation, Mobility and Vision Services, not occupational therapy."
+      },
+      {
+        "rule_id": 7385,
+        "rule_type": "medicaid_modality",
+        "verdict": "cannot_tell",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim under Personal Care Services, but the excerpt omits the modality requirements for Orientation, Mobility and Vision Services, so it does not establish whether the rule is accurate for that service."
+      },
+      {
+        "rule_id": 7386,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule adds a one-to-one condition that the shown source does not establish."
+      },
+      {
+        "rule_id": 7387,
+        "rule_type": "medicaid_modality",
+        "verdict": "cannot_tell",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, and the source says physical therapy may be delivered by telehealth, but the omitted text prevents checking whether all the rule’s additional conditions match the source."
+      },
+      {
+        "rule_id": 7388,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but it is shown under Psychiatric Services, while the Physician Services section is truncated and does not establish the claimed telehealth coverage or billing limit."
+      },
+      {
+        "rule_id": 7389,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears in the source, but the one-evaluation-per-30-days limit is listed under Psychological Services, not Psychiatric Services."
+      },
+      {
+        "rule_id": 7390,
+        "rule_type": "medicaid_modality",
+        "verdict": "cannot_tell",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the excerpt omits relevant psychological-service requirements, so it is not enough to verify the rule’s additional provider, ordering, and coverage conditions."
+      },
+      {
+        "rule_id": 7391,
+        "rule_type": "medicaid_modality",
+        "verdict": "cannot_tell",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quoted wording appears verbatim, but the excerpt omits parts of the service definition and related conditions, so it is not enough to verify that the rule states them exactly."
+      },
+      {
+        "rule_id": 7393,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states that the specified originating-site facility fees are not applicable within SBAP."
+      },
+      {
+        "rule_id": 7395,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately summarizes that Medicaid managed care plans may allow telemedicine and must pay for qualifying medically necessary services beginning January 1, 2026."
+      },
+      {
+        "rule_id": 7397,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately summarizes the source’s telehealth permission and applicable conditions for MA provider agencies."
+      },
+      {
+        "rule_id": 7398,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and the rule accurately states that MA coverage and payment are separate from professional authorization and that telehealth services must meet service-specific and payment requirements."
+      },
+      {
+        "rule_id": 7399,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears in the source, but the rule adds that the practitioner is located out of state, which the source does not require."
+      },
+      {
+        "rule_id": 7400,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, which opens the listed services for psychiatric outpatient clinics at POS 02, 10, and 49, while the bulletin’s scope limits its application to MA-enrolled providers serving fee-for-service beneficiaries."
+      },
+      {
+        "rule_id": 7403,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": false,
+        "rule_matches_source": false,
+        "reason": "The quote includes “and Modifier,” which is not shown in the source, and the rule omits listed provider combinations 31/All and 33/335 that also have telehealth coverage at POS 02 and 10."
+      },
+      {
+        "rule_id": 7404,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule omits that the FP modifier also applies at POS 11, 27, and 99."
+      },
+      {
+        "rule_id": 7405,
+        "rule_type": "medicaid_modality",
+        "verdict": "cannot_tell",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source omits schedule details needed to verify several conditions, including the limits stated for D1320."
+      },
+      {
+        "rule_id": 7407,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source requires the same standard of care for all teledentistry visits, including audio-only services where permitted, not only live-video visits."
+      },
+      {
+        "rule_id": 7408,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears word for word, but the rule adds a blanket requirement for current Pennsylvania licensure or certification that the source shown does not establish."
+      },
+      {
+        "rule_id": 7409,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule adds that these visits are billable and cites a specific teledentistry bulletin number that the displayed source does not establish."
+      },
+      {
+        "rule_id": 7410,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule’s “Modality: any” extends the requirement beyond telemedicine, while the source’s technology and same-standard-of-care requirements apply specifically to telemedicine encounters."
+      },
+      {
+        "rule_id": 7411,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": false,
+        "rule_matches_source": true,
+        "reason": "The rule reflects the source’s telehealth requirements, but the quote includes an ellipsis marker that does not appear at that location in the source."
+      },
+      {
+        "rule_id": 7412,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the bulletin’s FFS coverage, originating-site examples, and listed telehealth conditions."
+      },
+      {
+        "rule_id": 7413,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the originating-site staffing requirements for Pennsylvania Medical Assistance telehealth services."
+      },
+      {
+        "rule_id": 7414,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears in the source, but the rule omits that consent may be obtained from the individual’s legal guardian, as applicable."
+      },
+      {
+        "rule_id": 7423,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source requires T1015 with U9 for FQHC/RHC dental visits or encounters rendered via teledentistry generally, including certain audio-only services, not only live-video visits."
+      },
+      {
+        "rule_id": 7424,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears in the source, but the POS 02 and GT modifier instructions apply to teledentistry generally, not only live-video visits or encounters."
+      },
+      {
+        "rule_id": 7428,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and the rule accurately describes the listed codes’ telehealth place-of-service options and the applicable pre-release eligibility, provider, and service conditions."
+      },
+      {
+        "rule_id": 7429,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and the rule accurately summarizes the POS 09 requirement and the related eligibility, provider, billing-code, and telehealth details."
+      },
+      {
+        "rule_id": 7430,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the source supports billing post-release PH TCM under G9012 with POS 02 for telehealth outside the patient’s home and POS 10 for telehealth in the patient’s home, subject to the stated eligibility, provider, and duration conditions."
+      },
+      {
+        "rule_id": 7431,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the POS 09 requirement and the related eligibility, provider, code, modifier, and telehealth details in the source."
+      },
+      {
+        "rule_id": 7434,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": false,
+        "rule_matches_source": false,
+        "reason": "The SOURCE shows audiology may be delivered through telehealth, but the quoted wording does not appear together as written and the SOURCE shown does not establish the rule’s additional conditions."
+      },
+      {
+        "rule_id": 7436,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": false,
+        "rule_matches_source": false,
+        "reason": "The quoted individual-or-group wording is omitted from the shown occupational-therapy section, and the source does not show enough of the cited requirements to verify the rule’s full scope."
+      },
+      {
+        "rule_id": 7437,
+        "rule_type": "medicaid_modality",
+        "verdict": "cannot_tell",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the excerpts omit enough of the physical-therapy billing and authorization rules that the rule’s additional conditions cannot be confirmed."
+      },
+      {
+        "rule_id": 7438,
+        "rule_type": "medicaid_modality",
+        "verdict": "cannot_tell",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears in the source, but the visible telehealth statement is under Psychiatric Services and the Physician Services section is partly omitted, so the source shown is insufficient to determine whether physician services are permitted by telehealth."
+      },
+      {
+        "rule_id": 7439,
+        "rule_type": "medicaid_modality",
+        "verdict": "cannot_tell",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The source supports telehealth for individual or group psychiatric services, but the omitted text does not let me verify the rule’s additional conditions and billing limits."
+      },
+      {
+        "rule_id": 7440,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "Although the quote appears in the source, the rule adds detailed eligibility, ordering, billing, and face-to-face conditions that the source shown does not establish."
+      },
+      {
+        "rule_id": 7441,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": false,
+        "rule_matches_source": false,
+        "reason": "The quote includes the group-service wording, which is not present in the SOURCE, and the SOURCE shown does not substantiate several additional rule conditions, including the assessment restrictions and billing limits."
+      },
+      {
+        "rule_id": 7442,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": false,
+        "rule_matches_source": false,
+        "reason": "The quoted group-size sentence is not visible in the supplied SOURCE, and its omissions leave the additional conditions in the RULE unverified."
+      },
+      {
+        "rule_id": 7445,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": false,
+        "rule_matches_source": false,
+        "reason": "The shown source does not contain the quoted phrase “Delivery Method,” and the in-person requirement shown is not clearly attributed to orientation, mobility, and vision services."
+      },
+      {
+        "rule_id": 7446,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": false,
+        "rule_matches_source": false,
+        "reason": "The quote does not appear word for word in the shown source, and the source’s personal-care conditions do not state that services must be one-to-one."
+      },
+      {
+        "rule_id": 7447,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately captures the eligible clinics, permitted modalities, consent and clinical-appropriateness conditions, and stated exceptions."
+      },
+      {
+        "rule_id": 7448,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source requires the policies for services delivered through either mobile or telehealth modalities, while the rule limits the requirement to telehealth."
+      },
+      {
+        "rule_id": 7449,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately combines the out-of-state eligibility and authorization requirements with the bulletin’s applicable fee-for-service coverage and telehealth conditions."
+      },
+      {
+        "rule_id": 7450,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately summarizes the distance, licensure, exception, and related procedural requirements stated there."
+      },
+      {
+        "rule_id": 7451,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source apart from line breaks, and the rule accurately states the billing conditions, fee, code, and FFS scope described there."
+      },
+      {
+        "rule_id": 7454,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately summarizes the August 1, 2026 effective date, FFS scope, listed provider combinations, prior-authorization status, billing units, and visible limit text."
+      },
+      {
+        "rule_id": 7455,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": false,
+        "rule_matches_source": true,
+        "reason": "The rule matches the listed effective date, code, provider combinations, and billing limits, but the quote’s final words “minimum of 2” do not appear in the source as shown."
+      },
+      {
+        "rule_id": 7456,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": false,
+        "rule_matches_source": true,
+        "reason": "The rule matches the listed 98976 coverage details, but the quoted text ending “per procedure, minimum of 16” does not appear word for word in the source shown."
+      },
+      {
+        "rule_id": 7457,
+        "rule_type": "medicaid_modality",
+        "verdict": "cannot_tell",
+        "quote_in_source": false,
+        "rule_matches_source": true,
+        "reason": "The visible source matches the quote through “No,” but omits the text after that point, so it cannot confirm the quoted ending; the listed code, service, provider combinations, and monthly limit otherwise support the rule."
+      },
+      {
+        "rule_id": 7458,
+        "rule_type": "medicaid_modality",
+        "verdict": "cannot_tell",
+        "quote_in_source": false,
+        "rule_matches_source": true,
+        "reason": "The rule matches the displayed coverage details, but the quote’s ending is in an omitted portion of the source, so its exact presence cannot be verified."
+      },
+      {
+        "rule_id": 7459,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quoted 98979 row appears verbatim, and the rule accurately reflects the bulletin’s effective date, fee-for-service scope, listed provider and service-location combinations, communication condition, and monthly limit."
+      },
+      {
+        "rule_id": 7460,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quoted 98980 entry appears verbatim, and the bulletin supports its fee-for-service availability, listed provider and service-location combinations, no prior authorization, and monthly first-20-minute limit with the stated communication condition from August 1, 2026."
+      },
+      {
+        "rule_id": 7461,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the bulletin supports coverage of code 99453 for MA fee-for-service providers from August 1, 2026, with the listed provider combinations, no prior authorization, per-procedure billing, and the stated limit beginning “once per 90.”"
+      },
+      {
+        "rule_id": 7462,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": false,
+        "rule_matches_source": false,
+        "reason": "The source shows the 99445 entry only through “No” before an omission, so the quoted “per procedure, minimum of 2” is not present, and the shown text does not establish the rule’s billing-unit detail."
+      },
+      {
+        "rule_id": 7463,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": false,
+        "rule_matches_source": false,
+        "reason": "The displayed source truncates the quoted row before “per procedure, minimum of 16” and also omits the table details needed to verify the billing-unit condition in the rule."
+      },
+      {
+        "rule_id": 7464,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately reflects the listed effective date, fee-for-service scope, provider combinations, prior-authorization status, and service limit."
+      },
+      {
+        "rule_id": 7465,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the source supports the stated 99457 service, conditions, fee-for-service scope, eligible combinations, and effective date."
+      },
+      {
+        "rule_id": 7466,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the source supports the stated 98975 limit, listed provider combinations and billing units, FFS scope, and waiver option."
+      },
+      {
+        "rule_id": 7467,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source supports the once-per-90 limit per procedure for the listed MA fee-for-service provider and service-location combinations, as well as the stated waiver option."
+      },
+      {
+        "rule_id": 7468,
+        "rule_type": "medicaid_modality",
+        "verdict": "cannot_tell",
+        "quote_in_source": false,
+        "rule_matches_source": true,
+        "reason": "The visible source supports the rule’s scope and limits, but omits the part of the 98984 row needed to verify whether the full quote appears word for word."
+      },
+      {
+        "rule_id": 7469,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": false,
+        "rule_matches_source": false,
+        "reason": "The quoted minimum-days wording is omitted from the source shown, and the source lists several 98985 provider and place-of-service combinations, not only 33/335 at 11 or 12."
+      },
+      {
+        "rule_id": 7470,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source does not show that code 98976 has a per-procedure billing unit, so that condition in the rule is unsupported."
+      },
+      {
+        "rule_id": 7471,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the shown source does not establish the claimed per-procedure billing unit for code 98977."
+      },
+      {
+        "rule_id": 7472,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": false,
+        "rule_matches_source": false,
+        "reason": "The visible source does not contain the quoted “per procedure, minimum of 2 days” wording, and its truncated 99445 entry does not establish the claimed minimum-day condition."
+      },
+      {
+        "rule_id": 7473,
+        "rule_type": "medicaid_modality",
+        "verdict": "cannot_tell",
+        "quote_in_source": false,
+        "rule_matches_source": false,
+        "reason": "The quoted wording is not visible in the excerpt, and the 99454 description is truncated after “16-,” so the excerpt does not establish whether the claimed minimum of 16 monitoring days is accurate."
+      },
+      {
+        "rule_id": 7474,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quoted 98979 entry appears in the source, and the rule accurately reflects its monthly limit, communication requirement, listed provider and service combinations, scope, waiver option, and effective date."
+      },
+      {
+        "rule_id": 7475,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quoted 98980 entry appears verbatim, and the rule accurately captures its once-per-calendar-month limit, communication requirement, listed combinations, waiver option, and fee-for-service scope."
+      },
+      {
+        "rule_id": 7476,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quoted 99470 entry appears verbatim, and the rule accurately describes its monthly limit, communication condition, listed provider combinations, and applicable fee-for-service context."
+      },
+      {
+        "rule_id": 7477,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately reflects the listed 99457 service, communication requirement, monthly limit, applicable fee-for-service scope, combinations, and waiver option."
+      },
+      {
+        "rule_id": 7479,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the bulletin adds remote monitoring codes to the MA Fee Schedule based on clinical review, with the update effective August 1, 2026 for enrolled providers serving FFS beneficiaries."
+      },
+      {
+        "rule_id": 7480,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source says the codes are being added to the MA fee schedule and does not itself establish that this constitutes coverage or an authorization to provide the services."
+      },
+      {
+        "rule_id": 7485,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": false,
+        "rule_matches_source": false,
+        "reason": "The quoted wording does not appear in the SOURCE as shown, and the omitted table details are insufficient to verify the listed provider combinations and billing limits in the RULE."
+      },
+      {
+        "rule_id": 7487,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, which excludes asynchronous and store-and-forward technology from telehealth while allowing it as part of an MA-covered service, within the bulletin’s stated scope."
+      },
+      {
+        "rule_id": 7492,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule adds an audio-only restriction not stated in the source, which describes telephone, Internet, or electronic-health-record referral services."
+      },
+      {
+        "rule_id": 7494,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and the rule accurately summarizes the license’s scope, eligibility requirements, board considerations, revocation condition, and reporting duty."
+      },
+      {
+        "rule_id": 7495,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source says the extraterritorial license is automatically revoked if the medical doctor relocates the office of practice or residence."
+      },
+      {
+        "rule_id": 7496,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the reporting duty for a medical doctor granted the extraterritorial license."
+      },
+      {
+        "rule_id": 7497,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source says practitioners providing services to individuals in Pennsylvania must be licensed there, including when services are provided by telehealth."
+      },
+      {
+        "rule_id": 7498,
+        "rule_type": "cross_state_licensure",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears in the source, but listing Pennsylvania as a member does not establish that it currently allows cross-state practice, and the source says the Compact is live only in Arizona, Minnesota, and Ohio."
+      },
+      {
+        "rule_id": 7502,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and Pennsylvania is listed among the 38 member states described as actively issuing and accepting compact privileges."
+      },
+      {
+        "rule_id": 7503,
+        "rule_type": "cross_state_licensure",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but Pennsylvania is listed as enacted and implementing rather than operational, so the rule’s effect of allowing compact practice is not supported for Pennsylvania."
+      },
+      {
+        "rule_id": 7504,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, which identifies the enacted act as authorizing Pennsylvania to join the Interstate Compact and names the compact in the memo subject as the National Occupational Therapy Licensure Compact."
+      },
+      {
+        "rule_id": 7505,
+        "rule_type": "online_prescribing",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source describes an OTP admission pathway after telehealth screening and does not say that the federal rule authorizes online prescribing."
+      },
+      {
+        "rule_id": 7506,
+        "rule_type": "online_prescribing",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule labels this as prescribing and applies it to any payer even though the source only describes OTP admission and examination requirements, not prescribing or payer coverage."
+      }
+    ],
+    "note": "A second model, different from the one that wrote the rules, checked each distinct rule against the stored law. This is an automated check, not a human review."
+  },
+  "human_approval": {
+    "distinct_rules": 155,
+    "approved": 91,
+    "approved_in_one_step": 91,
+    "rejected": 0,
+    "not_reviewed": 64,
+    "reviewers": [
+      "Aditya Kanbargi"
+    ],
+    "note": "Approvals are written only by a person using the rule review page."
+  },
+  "runs": [
+    {
+      "run_id": 44,
+      "started_at": "2026-11-27T10:23:26.672760+00:00",
+      "model": "gpt-6.2-sol",
+      "prompt_version": "v4",
+      "rules": 214,
+      "distinct_quoted_rules": 155,
+      "quotes_checked": 196,
+      "quotes_found_word_for_word": 188,
+      "answer_key_matched": 7,
+      "answer_key_wrong": 0,
+      "answer_key_total": 9,
+      "review_reviewed": 155,
+      "review_right": 76,
+      "review_wrong": 64,
+      "review_cannot_tell": 15,
+      "cost_usd": 1.494968
+    }
+  ]
+}

@@ -55,18 +55,19 @@ Open items:
 - Second-model review of the 20 states (2026-12-03, gpt-6-luna): 70% right, 95% 68% to 72%
   (1,627 of 2,319); flagged rules are left out of one-step approval. Answer key: 135 of 186
   lines matched (73%, 66% to 78%). Model cost for these states: $20.61 (evals/results).
-- 20 states are read in full; 31 are partly read. Aditya raised the cap to $20.25 on
-  2026-12-03 to finish Minnesota, Ohio and Oregon (3 calls, $0.0084). Batch spend: $19.99.
+- All 50 states and D.C. are read in full (2026-12-03). Aditya approved $30 more, then $1 more
+  to finish: batch extraction $27.60 (batch total $47.59) and second-model review $3.30, so
+  $30.90 in all. The review went $0.31 past the first $30 because `review` had no total cap;
+  it now has `--cap`, used for the last reviews. Aditya approved the new states on the review
+  page: 4,566 of 6,361 state rules approved. Answer key: 350 of 473 lines matched (74%).
 - The working database lives on one laptop (D28). Keep a dump somewhere else.
 - Planted-mistake test of the second model (D29, 2026-12-03, gpt-6-luna, $0.11): caught 93 of
   100 planted mistakes, but kept only 11 of 25 unchanged copies shown the same way; asked the
   very same question again it kept 22 of 25. Its "wrong" leans on the rule's summary, so its
   flags guide a person and are not a grade. Answer key after the compacts fix: 136 of 186.
 - Human labels across states: `python -m telecompass label all` is ready for Aditya **[ADITYA]**.
-- Extraction stops at the $20 batch cap (Aditya, 2026-11-27): $19.98 spent, about 2,300
-  entries unread. M6 covers only states whose every entry was read; a partly read state is
-  not graded, not offered for approval and not shown, so an unread entry never looks like
-  "the state is silent" (D25, D26).
+- A partly read state is not graded, not offered for approval and not shown, so an unread
+  entry never looks like "the state is silent" (D25, D26). Since 2026-12-03 none is partly read.
 
 ---
 

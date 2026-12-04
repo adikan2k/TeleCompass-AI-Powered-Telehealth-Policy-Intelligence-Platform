@@ -1,0 +1,475 @@
+{
+  "jurisdiction": "new-jersey",
+  "generated_at": "2026-12-04T01:44:00.074163+00:00",
+  "not_legal_advice": "Not legal advice. Sources last fetched 2026-11-27.",
+  "run": {
+    "id": 38,
+    "model": "gpt-6.2-sol",
+    "prompt_version": "v4",
+    "started_at": "2026-11-27T10:22:52.158607+00:00",
+    "cap_usd": 5.0,
+    "parse_run_id": 34
+  },
+  "cost": {
+    "model_calls": 65,
+    "failed_calls": 0,
+    "input_tokens": 206366,
+    "cached_tokens": 62300,
+    "output_tokens": 22021,
+    "cost_usd": 0.146914
+  },
+  "entries": {
+    "in_scope": 70,
+    "by_outcome": {
+      "source_not_fetched": 12,
+      "silent_no_reference": 6,
+      "source_not_fetchable": 1,
+      "no_source_line": 1,
+      "rules": 8,
+      "silent_model": 42
+    },
+    "sources_cut_to_fit": 0,
+    "without_rules": [
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=1e2d3d04-859f-41d6-9d3b-a1ecf6ce299d&nodeid=AALADQAACAAC&nodepath=%2FROOT%2FAAL%2FAALADQ%2FAALADQAAC%2FAALADQAACAAC&level=4&haschildren=&populated=false&title=%C2%A7+8%3A49-1.2+Definitions&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A6HVJ-KCC3-RV1X-M1CD-00008-00&ecomp=6gf5kkk&prid=5ea21142-9ae1-48a4-8500-eb6bae5b621f; forbidden: https://track.govhawk.com/public/registers/OY72A"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=f3bd8abc-ae87-4388-8968-6611711b11cc&nodeid=AAOABBAADAAD&nodepath=%2FROOT%2FAAO%2FAAOABB%2FAAOABBAAD%2FAAOABBAADAAD&level=4&haschildren=&populated=false&title=%C2%A7+10%3A31-2.3+Screening+process+and+procedures&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A5XKV-PW61-JW09-M21J-00008-00&ecomp=t58_kkk&prid=c7b13ceb-e345-4df8-964b-c509d270eca4"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=1e2d3d04-859f-41d6-9d3b-a1ecf6ce299d&nodeid=AALADQAACAAC&nodepath=%2FROOT%2FAAL%2FAALADQ%2FAALADQAAC%2FAALADQAACAAC&level=4&haschildren=&populated=false&title=%C2%A7+8%3A49-1.2+Definitions&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A6HVJ-KCC3-RV1X-M1CD-00008-00&ecomp=6gf5kkk&prid=5ea21142-9ae1-48a4-8500-eb6bae5b621f; forbidden: https://track.govhawk.com/public/registers/OY72A"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=be514db2-eb71-4c0f-885f-a6fde530524f&nodeid=AALACVAAHAAH&nodepath=%2FROOT%2FAAL%2FAALACV%2FAALACVAAH%2FAALACVAAHAAH&level=4&haschildren=&populated=false&title=%C2%A7+8%3A42-6.7+Telemedicine&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A69VK-5J11-JWBS-64S3-00008-00&ecomp=bgf5kkk&prid=d3eff962-908f-4802-bd63-655937324d9e"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Consent Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=21d0a330-16df-4daf-909d-e72b1a0b099c&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A64H4-3BT1-K0HK-20K5-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr4&pditab=allpods&ecomp=8s65kkk&earg=sr4&prid=fa876c64-8bff-4c96-8ffb-064d15446943; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=a22a1b21-4b1c-4624-a209-bbf7bbfc2b97&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A636N-0041-JNS1-M3CM-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr1&pditab=allpods&ecomp=8s65kkk&earg=sr1&prid=3132be27-23aa-4f17-88da-2a82a0e085b7; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=9e5f8274-fa5b-4dac-83bb-e1f10921cfe0&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A636N-0041-JNS1-M3BG-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr2&pditab=allpods&ecomp=8s65kkk&earg=sr2&prid=3132be27-23aa-4f17-88da-2a82a0e085b7; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=0b7bffbc-d7dc-4761-bb61-ea3d36c1d341&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A64SK-0RW1-FCSB-S18J-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr3&pditab=allpods&ecomp=8s65kkk&earg=sr3&prid=3132be27-23aa-4f17-88da-2a82a0e085b7; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=26265fbc-7fe0-49dc-b62e-51401a3b12cb&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A636N-0041-JNS1-M3CY-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr5&pditab=allpods&ecomp=8s65kkk&earg=sr5&prid=3132be27-23aa-4f17-88da-2a82a0e085b7; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=440971fc-b11e-40d4-90d6-a1e130026642&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A636N-0041-JNS1-M39X-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr11&pditab=allpods&ecomp=8s65kkk&earg=sr11&prid=7f00f09c-11db-435f-a759-6d110192dd0e; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=1e5101c1-a7c4-40f4-94cc-e466cb1192a0&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A5YN8-SJK1-F5DR-2213-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr7&pditab=allpods&ecomp=8s65kkk&earg=sr7&prid=3132be27-23aa-4f17-88da-2a82a0e085b7; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=46ef7319-6f7b-4a27-931b-396088a0394c&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A5Y26-X6N1-JG59-2151-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr0&pditab=allpods&ecomp=8s65kkk&earg=sr0&prid=fa876c64-8bff-4c96-8ffb-064d15446943; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=848a4de4-6e13-4595-bfcd-01c879599426&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A5Y8V-6301-JCRC-B405-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr1&pditab=allpods&ecomp=8s65kkk&earg=sr1&prid=fa876c64-8bff-4c96-8ffb-064d15446943; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=735f9599-7ab9-4a3b-af70-2562968d7df0&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A6123-GNV1-JBDT-B53T-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr12&pditab=allpods&ecomp=8s65kkk&earg=sr12&prid=7f00f09c-11db-435f-a759-6d110192dd0e; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=a03d8801-93d1-4951-9731-b0ab1268e1e5&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A6123-GNV1-JBDT-B541-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr14&pditab=allpods&ecomp=8s65kkk&earg=sr14&prid=7f00f09c-11db-435f-a759-6d110192dd0e; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=952a4f9a-9878-4bc7-a78e-0c223b6318ec&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A624T-N591-F956-S325-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr15&pditab=allpods&ecomp=8s65kkk&earg=sr15&prid=7f00f09c-11db-435f-a759-6d110192dd0e; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=8c75ea37-b5e9-4f32-9e6b-f39297d2e7cf&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A6123-GNV1-JBDT-B534-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr16&pditab=allpods&ecomp=8s65kkk&earg=sr16&prid=7f00f09c-11db-435f-a759-6d110192dd0e; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=21a836cc-2eed-455d-a6f6-daa8dcf8427d&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A646K-H1W1-F4NT-X077-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr17&pditab=allpods&ecomp=8s65kkk&earg=sr17&prid=7f00f09c-11db-435f-a759-6d110192dd0e; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=6609041d-d118-45d1-9ac7-6b0edd5d95fa&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A5XKV-PW81-JC5P-G0YD-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr18&pditab=allpods&ecomp=8s65kkk&earg=sr18&prid=7f00f09c-11db-435f-a759-6d110192dd0e; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=7f285598-9cfe-4f8f-949e-a1aafe6a05bc&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A64H4-3BT1-K0HK-20KK-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr19&pditab=allpods&ecomp=8s65kkk&earg=sr19&prid=7f00f09c-11db-435f-a759-6d110192dd0e; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=e6cc0661-bcee-4823-9a86-db97726b445a&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A65PC-B0V1-JW5H-X2CV-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr20&pditab=allpods&ecomp=8s65kkk&earg=sr20&prid=1f95858f-9fbf-4df3-8e91-bac69209065e; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=8b4b51d4-c6bb-404c-a3eb-45d40de3c589&pdistocdocslideraccess=true&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A5YN8-SJK1-F5DR-220P-00008-00&pdcomponentid=234124&pdtocnodeidentifier=AATABUAAFAAV&ecomp=m3vckkk&prid=d82ce23c-afa3-451f-a1ef-9ea5813a3484"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Cross State Licensing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=135cb961-82fb-416c-bb7f-a9d3e0b025ee&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A64H4-3BT1-K0HK-20KG-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr0&pditab=allpods&ecomp=8s65kkk&earg=sr0&prid=0ddb2166-f8f8-4b51-acda-4af961566d56; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=02b35916-6b81-44e9-892a-c586967e7af2&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A636N-0041-JNS1-M3C4-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr9&pditab=allpods&ecomp=8s65kkk&earg=sr9&prid=0ddb2166-f8f8-4b51-acda-4af961566d56; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=7befb0d8-71a5-45ad-ad04-dfce447a5efe&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A636N-0041-JNS1-M3D0-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr17&pditab=allpods&ecomp=8s65kkk&earg=sr17&prid=06033d1c-b5b6-4bef-a8c9-e68a5b7f97f1; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=e4b79b7b-0c9c-4056-a112-4e302aa5ba2d&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A5XKV-PWD1-JTGH-B3S9-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr33&pditab=allpods&ecomp=8s65kkk&earg=sr33&prid=85cfa136-2a2a-4a30-ba4d-ead0afd567d9; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=703366fc-b477-4871-9481-c49dc0a2c1fe&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A636N-0041-JNS1-M3C9-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr45&pditab=allpods&ecomp=8s65kkk&earg=sr45&prid=075b4569-bcad-482f-80d8-cf0f3f2d2045; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=f44beb90-f128-487f-a91e-64fc38c083d1&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A5YN8-SJK1-F5DR-2203-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr54&pditab=allpods&ecomp=8s65kkk&earg=sr54&prid=469bf891-eab0-4b42-b823-f82b6ba0ab1d; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=e900e15f-907d-419b-8359-9859f34164a5&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A5Y26-X6N1-JG59-216N-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr63&pditab=allpods&ecomp=8s65kkk&earg=sr63&prid=6ecbff0b-ae9a-4a1c-a8ac-125adb1e3564; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=e20eb316-d0ab-4dbd-a1bb-35e22fae1dd1&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A6123-GNV1-JBDT-B53W-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr71&pditab=allpods&ecomp=8s65kkk&earg=sr71&prid=fb7252c9-d323-4024-a1b6-a9fa30932e7f; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=5c12f2da-346a-4e93-b3b4-b4e621dae26e&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A5Y8V-6301-JCRC-B42F-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr79&pditab=allpods&ecomp=8s65kkk&earg=sr79&prid=fb7252c9-d323-4024-a1b6-a9fa30932e7f; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=1453139a-536e-4229-9b59-d7cecc45cbde&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A636N-0041-JNS1-M3CD-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr87&pditab=allpods&ecomp=8s65kkk&earg=sr87&prid=a47e955e-6863-4c79-b5f8-dd29e3d95fc3; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=6920d5cd-0917-486b-ba42-5332c5b55f4e&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A6123-GNV1-JBDT-B528-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr95&pditab=allpods&ecomp=8s65kkk&earg=sr95&prid=7d87fa73-6733-4909-a842-01aa5dfb8360; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=500e5114-eb54-4e02-bd28-da699033c749&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A6123-GNV1-JBDT-B545-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr103&pditab=allpods&ecomp=8s65kkk&earg=sr103&prid=7ed745ed-be5e-4fc9-ba3a-569208b78a05; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=ed3458c8-ac3f-4402-a4c8-59623f01d447&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A6123-GNV1-JBDT-B52Y-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr112&pditab=allpods&ecomp=8s65kkk&earg=sr112&prid=77418362-9b31-4776-b222-6a89472c2f22; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=df6d6e30-6fe2-48ed-93ec-83785b33e7ab&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A6123-GNV1-JBDT-B537-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr120&pditab=allpods&ecomp=8s65kkk&earg=sr120&prid=9c370ef1-629a-4737-a052-5cb86cd08410; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=714e971a-9b99-4699-ade5-226dd37c24ec&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A6123-GNV1-JBDT-B51T-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr145&pditab=allpods&ecomp=8s65kkk&earg=sr145&prid=a9677b99-a01e-4e5f-aab5-4659cfa56e17; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=7b6145f8-f20a-4fa1-9998-5a68b4b1a178&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A646K-H1W1-F4NT-X0FH-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr153&pditab=allpods&ecomp=8s65kkk&earg=sr153&prid=4fcb6905-915e-425a-ba96-965f581de613; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=4a0e2037-907c-4e57-8dcb-6ebf6960227b&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A6123-GNV1-JBDT-B520-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr161&pditab=allpods&ecomp=8s65kkk&earg=sr161&prid=784eb7fb-e05d-41d5-940b-a955a562966c; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=e97b7e63-999a-464a-a7e5-e673d8c30ac9&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A5XKV-PW91-F7ND-G26R-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr169&pditab=allpods&ecomp=8s65kkk&earg=sr169&prid=784eb7fb-e05d-41d5-940b-a955a562966c; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=0e954fd1-5c86-4266-9a1f-8a2d932d5c1f&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A64H4-3BT1-K0HK-20M1-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr177&pditab=allpods&ecomp=8s65kkk&earg=sr177&prid=ebef0541-a086-4ff8-9ac7-42e60d2f421f; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=760fdc8a-8404-40e2-bdc7-f480da2fe40a&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A65PC-B0V1-JW5H-X2GK-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr185&pditab=allpods&ecomp=8s65kkk&earg=sr185&prid=c103c1df-5a8c-4d59-8e44-73674514953d; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=4e9e1a54-e9a0-49ff-af40-5a1556d9fcfb&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A64SK-0RW1-FCSB-S15W-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr25&pditab=allpods&ecomp=8s65kkk&earg=sr25&prid=44820e0d-d0bb-4cff-be8b-71bd84b5b59a; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=767f243c-59ee-4a91-960e-30f9b5947131&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A624T-N591-F956-S329-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr136&pditab=allpods&ecomp=8s65kkk&earg=sr136&prid=7819d5e9-a835-4e75-89e3-b6b12f68fa2b; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=84483b55-c61b-4531-8107-de56bd607ad1&nodeid=AATACGAAIAAB&nodepath=%2FROOT%2FAAT%2FAATACG%2FAATACGAAI%2FAATACGAAIAAB&level=4&haschildren=&populated=false&title=%C2%A7+13%3A42B-7.1+Purpose+and+scope&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A6BX5-NY43-RXP3-F355-00008-00&ecomp=6gf5kkk&prid=00307fdd-0902-4eaa-8d34-1ab358ab9af8"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Licensure Compacts",
+        "subtopic": null,
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://atcompact.org/?page_id=32; forbidden: https://track.govhawk.com/public/bills/2343066"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Licensure Compacts",
+        "subtopic": null,
+        "outcome": "no_source_line",
+        "note": "The entry has text but no SOURCE line."
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Online Prescribing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=21d0a330-16df-4daf-909d-e72b1a0b099c&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A64H4-3BT1-K0HK-20K5-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr4&pditab=allpods&ecomp=8s65kkk&earg=sr4&prid=fa876c64-8bff-4c96-8ffb-064d15446943; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=a22a1b21-4b1c-4624-a209-bbf7bbfc2b97&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A636N-0041-JNS1-M3CM-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr1&pditab=allpods&ecomp=8s65kkk&earg=sr1&prid=3132be27-23aa-4f17-88da-2a82a0e085b7; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=9e5f8274-fa5b-4dac-83bb-e1f10921cfe0&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A636N-0041-JNS1-M3BG-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr2&pditab=allpods&ecomp=8s65kkk&earg=sr2&prid=3132be27-23aa-4f17-88da-2a82a0e085b7; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=0b7bffbc-d7dc-4761-bb61-ea3d36c1d341&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A64SK-0RW1-FCSB-S18J-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr3&pditab=allpods&ecomp=8s65kkk&earg=sr3&prid=3132be27-23aa-4f17-88da-2a82a0e085b7; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=26265fbc-7fe0-49dc-b62e-51401a3b12cb&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A636N-0041-JNS1-M3CY-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr5&pditab=allpods&ecomp=8s65kkk&earg=sr5&prid=3132be27-23aa-4f17-88da-2a82a0e085b7; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=440971fc-b11e-40d4-90d6-a1e130026642&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A636N-0041-JNS1-M39X-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr11&pditab=allpods&ecomp=8s65kkk&earg=sr11&prid=7f00f09c-11db-435f-a759-6d110192dd0e; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=1e5101c1-a7c4-40f4-94cc-e466cb1192a0&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A5YN8-SJK1-F5DR-2213-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr7&pditab=allpods&ecomp=8s65kkk&earg=sr7&prid=3132be27-23aa-4f17-88da-2a82a0e085b7; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=46ef7319-6f7b-4a27-931b-396088a0394c&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A5Y26-X6N1-JG59-2151-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr0&pditab=allpods&ecomp=8s65kkk&earg=sr0&prid=fa876c64-8bff-4c96-8ffb-064d15446943; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=848a4de4-6e13-4595-bfcd-01c879599426&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A5Y8V-6301-JCRC-B405-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr1&pditab=allpods&ecomp=8s65kkk&earg=sr1&prid=fa876c64-8bff-4c96-8ffb-064d15446943; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=735f9599-7ab9-4a3b-af70-2562968d7df0&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A6123-GNV1-JBDT-B53T-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr12&pditab=allpods&ecomp=8s65kkk&earg=sr12&prid=7f00f09c-11db-435f-a759-6d110192dd0e; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=a03d8801-93d1-4951-9731-b0ab1268e1e5&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A6123-GNV1-JBDT-B541-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr14&pditab=allpods&ecomp=8s65kkk&earg=sr14&prid=7f00f09c-11db-435f-a759-6d110192dd0e; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=952a4f9a-9878-4bc7-a78e-0c223b6318ec&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A624T-N591-F956-S325-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr15&pditab=allpods&ecomp=8s65kkk&earg=sr15&prid=7f00f09c-11db-435f-a759-6d110192dd0e; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=8c75ea37-b5e9-4f32-9e6b-f39297d2e7cf&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A6123-GNV1-JBDT-B534-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr16&pditab=allpods&ecomp=8s65kkk&earg=sr16&prid=7f00f09c-11db-435f-a759-6d110192dd0e; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=21a836cc-2eed-455d-a6f6-daa8dcf8427d&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A646K-H1W1-F4NT-X077-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr17&pditab=allpods&ecomp=8s65kkk&earg=sr17&prid=7f00f09c-11db-435f-a759-6d110192dd0e; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=6609041d-d118-45d1-9ac7-6b0edd5d95fa&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A5XKV-PW81-JC5P-G0YD-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr18&pditab=allpods&ecomp=8s65kkk&earg=sr18&prid=7f00f09c-11db-435f-a759-6d110192dd0e; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=7f285598-9cfe-4f8f-949e-a1aafe6a05bc&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A64H4-3BT1-K0HK-20KK-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr19&pditab=allpods&ecomp=8s65kkk&earg=sr19&prid=7f00f09c-11db-435f-a759-6d110192dd0e; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=e6cc0661-bcee-4823-9a86-db97726b445a&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A65PC-B0V1-JW5H-X2CV-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr20&pditab=allpods&ecomp=8s65kkk&earg=sr20&prid=1f95858f-9fbf-4df3-8e91-bac69209065e; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=8b4b51d4-c6bb-404c-a3eb-45d40de3c589&pdistocdocslideraccess=true&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A5YN8-SJK1-F5DR-220P-00008-00&pdcomponentid=234124&pdtocnodeidentifier=AATABUAAFAAV&ecomp=m3vckkk&prid=d82ce23c-afa3-451f-a1ef-9ea5813a3484"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Online Prescribing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=7b18fa6b-8c9f-44a6-aad8-431414fce62a&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A6123-GNV1-JBDT-B53P-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr98&pditab=allpods&ecomp=8s65kkk&earg=sr98&prid=7c973a60-e410-47d9-bea1-559a2ea6192e; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=fee117fc-b8b1-4c2d-a145-d2e6a4189a51&nodeid=AATACGAAIAAE&nodepath=%2FROOT%2FAAT%2FAATACG%2FAATACGAAI%2FAATACGAAIAAE&level=4&haschildren=&populated=false&title=§+13%3A42B-7.4+Licensee-client+relationship&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A6BX5-NY43-RXP3-F352-00008-00&ecomp=6gf5kkk&prid=2d0d2765-33c7-41cb-8b67-700fc7e41199; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=80be185e-642b-42f4-b256-3046ac17a629&nodeid=AATACEAAOAAE&nodepath=%2FROOT%2FAAT%2FAATACE%2FAATACEAAO%2FAATACEAAOAAE&level=4&haschildren=&populated=false&title=%C2%A7+13%3A42-13.4+Licensee-client+relationship&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A6123-GNV1-JBDT-B52H-00008-00&ecomp=6gf5kkk&prid=a5cf403c-9496-4424-a540-8b07272dcba7; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=5ca4eb66-956f-4c7e-a3c8-71d803e8aee5&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A6123-GNV1-JBDT-B534-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr148&pditab=allpods&ecomp=8s65kkk&earg=sr148&prid=e9a3abbc-689d-4e71-94e9-c6a0948395a1; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=806843de-40e0-464e-9ac8-d257172f2937&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A6123-GNV1-JBDT-B532-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr164&pditab=allpods&ecomp=8s65kkk&earg=sr164&prid=8701871d-c86d-4a8a-8e91-b07ace95529f; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=242e4f1e-558f-46a6-b773-07a9e45137e3&nodeid=AATACFAAJAAE&nodepath=%2FROOT%2FAAT%2FAATACF%2FAATACFAAJ%2FAATACFAAJAAE&level=4&haschildren=&populated=false&title=%C2%A7+13%3A42A-8.4+State-certified+psychoanalyst-patient+relationship&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A5Y8V-6301-JCRC-B41V-00008-00&ecomp=6gf5kkk&prid=0ed50b4a-5fd4-482a-83e3-55016a682abd"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Online Prescribing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=0a8d9d98-f9be-4298-8640-63a4ea9ba33d&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A5YN8-SJK1-F5DR-221K-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr8&pditab=allpods&ecomp=8s65kkk&earg=sr8&prid=582753e1-aa58-4983-b3d8-02080475d6a4; unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=ee5ead2a-ca20-4250-96b0-3e089dee6166&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A636N-0041-JNS1-M3BD-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr6&pditab=allpods&ecomp=8s65kkk&earg=sr6&prid=582753e1-aa58-4983-b3d8-02080475d6a4"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Online Prescribing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=cee8f32e-a482-4558-96a7-975f1fccf20b&pdistocdocslideraccess=true&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A624T-N591-F956-S32P-00008-00&pdcomponentid=234124&pdtocnodeidentifier=AATACHAAGAAG&ecomp=m3vckkk&prid=e07011c1-d571-4743-b0b2-c35292cf1cd9"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Online Prescribing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=ab6dafa3-cb79-493b-af14-5f3db36636e3&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A5YN8-SJK1-F5DR-21WG-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr4&pditab=allpods&ecomp=8s65kkk&earg=sr4&prid=582753e1-aa58-4983-b3d8-02080475d6a4"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Online Prescribing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=44106dd8-0960-443b-a024-175c6fe132b5&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A6123-GNV1-JBDT-B52V-00008-00&pdcontentcomponentid=234122&pdteaserkey=sr13&pditab=allpods&ecomp=8s65kkk&earg=sr13&prid=fa72749e-07ef-4a23-966c-ea4afc5ba9a4"
+      }
+    ]
+  },
+  "rules": {
+    "total": 68,
+    "silent": 48,
+    "by_status": {
+      "draft": 68
+    },
+    "by_rule_type": {
+      "medicaid_modality": 34,
+      "private_payer_parity": 18,
+      "consent": 4,
+      "cross_state_licensure": 9,
+      "online_prescribing": 3
+    },
+    "quote_check": {
+      "checked": 20,
+      "passed": 20,
+      "pass_rate": 1.0
+    }
+  },
+  "answer_key": {
+    "lines": [
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Live Video",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: an allow rule for live_video. no: a deny rule for it.",
+        "cause": "rules_do_not_answer"
+      },
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Store-and-Forward",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: an allow rule for store_and_forward. no: a deny rule for it.",
+        "cause": null
+      },
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Remote Patient Monitoring",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: an allow rule for remote_patient_monitoring. no: a deny rule for it.",
+        "cause": "law_says_nothing"
+      },
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Audio Only",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: an allow rule for audio_only. no: a deny rule for it.",
+        "cause": "law_says_nothing"
+      },
+      {
+        "section": "PRIVATE PAYER LAW",
+        "question": "Law Exists",
+        "rule_type": "private_payer_parity",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: any private payer rule that passed the quote check.",
+        "cause": null
+      },
+      {
+        "section": "PRIVATE PAYER LAW",
+        "question": "Payment Parity",
+        "rule_type": "private_payer_parity",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: a rule that requires payment parity. no: a rule that rules it out.",
+        "cause": null
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Limited Licensure Exceptions",
+        "rule_type": "cross_state_licensure",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: an allow rule with aspect licensure_exception.",
+        "cause": "law_says_nothing"
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Telehealth Specific License/Registration Process",
+        "rule_type": "cross_state_licensure",
+        "cchp": "no",
+        "ours": "silent",
+        "outcome": "agree_nothing_found",
+        "how": "yes: an allow or require rule with aspect telehealth_registration.",
+        "cause": null
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Consent Requirements",
+        "rule_type": "consent",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: a rule that requires consent.",
+        "cause": null
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Licensure Compacts",
+        "rule_type": "cross_state_licensure",
+        "cchp": [
+          "CC",
+          "IMLC",
+          "NLC",
+          "PSYPACT",
+          "PT"
+        ],
+        "ours": [
+          "CC",
+          "PT"
+        ],
+        "outcome": "miss",
+        "untracked": [
+          "ATC",
+          "SW"
+        ],
+        "how": "agree: our verified compact_membership rules name exactly CCHP's compacts, among the ones the extraction can name. Compacts it cannot name are listed under untracked.",
+        "cause": "rules_do_not_answer"
+      }
+    ],
+    "counts": {
+      "agree": 4,
+      "agree_nothing_found": 1,
+      "miss": 5,
+      "wrong": 0
+    },
+    "matched": 5,
+    "total": 10,
+    "caveat": "One state and at most ten lines: too few for an interval. 'agree_nothing_found' means CCHP says No and we found no rule, which is agreement by absence. Online prescribing has no answer-key line; see the automated review and the labels."
+  },
+  "labels": {
+    "sample_size": 0,
+    "labelled": 0,
+    "right": 0,
+    "wrong": 0,
+    "cannot_tell": 0,
+    "labellers": [],
+    "items": [],
+    "note": "Labels are written only by a person using the labelling page."
+  },
+  "automated_review": {
+    "kind": "automated",
+    "models": [
+      "gpt-6-luna"
+    ],
+    "distinct_rules": 15,
+    "reviewed": 15,
+    "right": 7,
+    "wrong": 4,
+    "cannot_tell": 4,
+    "by_rule_type": {
+      "private_payer_parity": {
+        "right": 0,
+        "wrong": 4,
+        "cannot_tell": 4
+      },
+      "consent": {
+        "right": 1,
+        "wrong": 0,
+        "cannot_tell": 0
+      },
+      "medicaid_modality": {
+        "right": 4,
+        "wrong": 0,
+        "cannot_tell": 0
+      },
+      "cross_state_licensure": {
+        "right": 2,
+        "wrong": 0,
+        "cannot_tell": 0
+      }
+    },
+    "items": [
+      {
+        "rule_id": 6156,
+        "rule_type": "private_payer_parity",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears in the source, but the rule omits the source’s limit on provider reimbursement rates and adds an issuance-or-renewal date condition not established by the cited provision."
+      },
+      {
+        "rule_id": 6157,
+        "rule_type": "private_payer_parity",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears in the source, but the rule omits the requirement to provide payment at an equal provider reimbursement rate for covered services."
+      },
+      {
+        "rule_id": 6159,
+        "rule_type": "private_payer_parity",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears in the source, but the rule adds an issued-or-renewed date condition not stated there and omits the exception for services from organizations that do not provide them in person in New Jersey."
+      },
+      {
+        "rule_id": 6160,
+        "rule_type": "private_payer_parity",
+        "verdict": "cannot_tell",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quoted text appears verbatim, but the source does not state the calendar date of the act’s effective date, so it cannot confirm the rule’s December 21, 2021 start date."
+      },
+      {
+        "rule_id": 6163,
+        "rule_type": "private_payer_parity",
+        "verdict": "cannot_tell",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears word for word, but the source does not give the act’s effective date, so it cannot confirm the claimed start date of December 21, 2021."
+      },
+      {
+        "rule_id": 6164,
+        "rule_type": "private_payer_parity",
+        "verdict": "cannot_tell",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quoted text appears in the source, but the source says the act takes effect immediately without stating the calendar date needed to verify the rule’s December 21, 2021 start date."
+      },
+      {
+        "rule_id": 6165,
+        "rule_type": "private_payer_parity",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The source supports the 50-percent minimum and the plan conditions, but does not establish December 21, 2021 as the effective date stated in the rule."
+      },
+      {
+        "rule_id": 6166,
+        "rule_type": "private_payer_parity",
+        "verdict": "cannot_tell",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears word for word, but although the source says the act takes effect immediately, it does not give the date needed to verify the rule’s December 21, 2021 start date."
+      },
+      {
+        "rule_id": 6175,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the source requires parental or guardian consent before Medicaid billing for services under the section, which the rule describes."
+      },
+      {
+        "rule_id": 6182,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and the rule accurately summarizes the stated equipment, bandwidth, audio-only exception, and related NJFC conditions."
+      },
+      {
+        "rule_id": 6183,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately states the combination permitted and the applicable qualifications described in the source."
+      },
+      {
+        "rule_id": 6184,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word in the source, and the rule accurately states the offsite provider’s responsibility while noting the onsite-evaluation option and possible managed-care differences."
+      },
+      {
+        "rule_id": 6191,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and the rule accurately describes the reimbursement provision and its stated conditions, including the in-person alternative and consent requirement."
+      },
+      {
+        "rule_id": 6209,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, which lists New Jersey as a member but says the compact is currently live only for specified licensees in Arizona, Minnesota, and Ohio."
+      },
+      {
+        "rule_id": 6212,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quoted member-state list appears in the source, and it includes New Jersey."
+      }
+    ],
+    "note": "A second model, different from the one that wrote the rules, checked each distinct rule against the stored law. This is an automated check, not a human review."
+  },
+  "human_approval": {
+    "distinct_rules": 15,
+    "approved": 11,
+    "approved_in_one_step": 11,
+    "rejected": 0,
+    "not_reviewed": 4,
+    "reviewers": [
+      "Aditya Kanbargi"
+    ],
+    "note": "Approvals are written only by a person using the rule review page."
+  },
+  "runs": [
+    {
+      "run_id": 38,
+      "started_at": "2026-11-27T10:22:52.158607+00:00",
+      "model": "gpt-6.2-sol",
+      "prompt_version": "v4",
+      "rules": 68,
+      "distinct_quoted_rules": 15,
+      "quotes_checked": 20,
+      "quotes_found_word_for_word": 20,
+      "answer_key_matched": 5,
+      "answer_key_wrong": 0,
+      "answer_key_total": 10,
+      "review_reviewed": 15,
+      "review_right": 7,
+      "review_wrong": 4,
+      "review_cannot_tell": 4,
+      "cost_usd": 0.146914
+    }
+  ]
+}

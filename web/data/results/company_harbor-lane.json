@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-03T21:23:23+00:00",
+  "generated_at": "2026-12-04T01:44:00+00:00",
   "not_legal_advice": "Not legal advice.",
-  "visit_date": "2026-12-03",
+  "visit_date": "2026-12-04",
   "uses_only_approved_rules": false,
   "profile": {
     "slug": "harbor-lane",
@@ -59,12 +59,599 @@
     {
       "code": "NY",
       "name": "New York",
-      "read_in_full": false
+      "read_in_full": true,
+      "answers": {
+        "first_evaluation": {
+          "visit": {
+            "profession": "psychiatrist",
+            "licensed_in": [
+              "NY"
+            ],
+            "registered_in_patient_state": false,
+            "patient_state": "NY",
+            "modality": "live_video",
+            "payer": "medicaid",
+            "service_category": "behavioral_health",
+            "prescription": "none",
+            "visit_date": "2026-12-04"
+          },
+          "lines": [
+            {
+              "key": "cross_state_licensure",
+              "title": "Cross-state licensure",
+              "verdict": "allowed",
+              "reason": "The clinician is licensed in NY, so cross-state rules do not come into play.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicaid_modality",
+              "title": "Medicaid payment for this modality",
+              "verdict": "allowed_with_conditions",
+              "reason": "Payable for live video, with conditions.",
+              "rule_ids": [
+                6396,
+                6401,
+                6424
+              ]
+            },
+            {
+              "key": "consent",
+              "title": "Patient consent",
+              "verdict": "allowed_with_conditions",
+              "reason": "Consent is required.",
+              "rule_ids": []
+            },
+            {
+              "key": "online_prescribing",
+              "title": "Prescribing by telehealth",
+              "verdict": "not_applicable",
+              "reason": "No prescription is part of this visit.",
+              "rule_ids": []
+            },
+            {
+              "key": "private_payer_parity",
+              "title": "Private plan duties",
+              "verdict": "not_applicable",
+              "reason": "The payer is medicaid, not a private plan.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicare_originating_site",
+              "title": "Medicare: where the patient can be (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04.",
+              "rule_ids": [
+                202,
+                204,
+                205,
+                206
+              ]
+            },
+            {
+              "key": "medicare_coverage",
+              "title": "Medicare: this modality (for reference: the payer is not Medicare)",
+              "verdict": "silent",
+              "reason": "We hold no rule on this point.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicare_in_person_requirement",
+              "title": "Medicare: in-person visit requirement (for reference: the payer is not Medicare)",
+              "verdict": "allowed",
+              "reason": "No requirement we hold is in force on 2026-12-04. One starts on 2028-01-01.",
+              "rule_ids": [
+                213,
+                210,
+                211,
+                212
+              ]
+            },
+            {
+              "key": "medicare_eligible_practitioner",
+              "title": "Medicare: who can provide the visit (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04. In force through 2027-12-31.",
+              "rule_ids": [
+                214
+              ]
+            }
+          ]
+        },
+        "phone_therapy": {
+          "visit": {
+            "profession": "counselor",
+            "licensed_in": [
+              "NY"
+            ],
+            "registered_in_patient_state": false,
+            "patient_state": "NY",
+            "modality": "audio_only",
+            "payer": "private",
+            "service_category": "behavioral_health",
+            "prescription": "none",
+            "visit_date": "2026-12-04"
+          },
+          "lines": [
+            {
+              "key": "cross_state_licensure",
+              "title": "Cross-state licensure",
+              "verdict": "allowed",
+              "reason": "The clinician is licensed in NY, so cross-state rules do not come into play.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicaid_modality",
+              "title": "Medicaid payment for this modality",
+              "verdict": "not_applicable",
+              "reason": "The payer is private, not Medicaid.",
+              "rule_ids": []
+            },
+            {
+              "key": "consent",
+              "title": "Patient consent",
+              "verdict": "allowed_with_conditions",
+              "reason": "Consent is required.",
+              "rule_ids": []
+            },
+            {
+              "key": "online_prescribing",
+              "title": "Prescribing by telehealth",
+              "verdict": "not_applicable",
+              "reason": "No prescription is part of this visit.",
+              "rule_ids": []
+            },
+            {
+              "key": "private_payer_parity",
+              "title": "Private plan duties",
+              "verdict": "allowed",
+              "reason": "State law requires plans to cover or pay for telehealth as for in-person care.",
+              "rule_ids": [
+                6341,
+                6342,
+                6343,
+                6344,
+                6353
+              ]
+            },
+            {
+              "key": "medicare_originating_site",
+              "title": "Medicare: where the patient can be (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04.",
+              "rule_ids": [
+                202,
+                204,
+                205,
+                206
+              ]
+            },
+            {
+              "key": "medicare_coverage",
+              "title": "Medicare: this modality (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04.",
+              "rule_ids": [
+                207,
+                209
+              ]
+            },
+            {
+              "key": "medicare_in_person_requirement",
+              "title": "Medicare: in-person visit requirement (for reference: the payer is not Medicare)",
+              "verdict": "allowed",
+              "reason": "No requirement we hold is in force on 2026-12-04. One starts on 2028-01-01.",
+              "rule_ids": [
+                213,
+                210,
+                211,
+                212
+              ]
+            },
+            {
+              "key": "medicare_eligible_practitioner",
+              "title": "Medicare: who can provide the visit (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04. In force through 2027-12-31.",
+              "rule_ids": [
+                214
+              ]
+            }
+          ]
+        },
+        "stimulant_renewal": {
+          "visit": {
+            "profession": "psychiatrist",
+            "licensed_in": [
+              "NY"
+            ],
+            "registered_in_patient_state": false,
+            "patient_state": "NY",
+            "modality": "live_video",
+            "payer": "private",
+            "service_category": "behavioral_health",
+            "prescription": "II",
+            "visit_date": "2026-12-04"
+          },
+          "lines": [
+            {
+              "key": "cross_state_licensure",
+              "title": "Cross-state licensure",
+              "verdict": "allowed",
+              "reason": "The clinician is licensed in NY, so cross-state rules do not come into play.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicaid_modality",
+              "title": "Medicaid payment for this modality",
+              "verdict": "not_applicable",
+              "reason": "The payer is private, not Medicaid.",
+              "rule_ids": []
+            },
+            {
+              "key": "consent",
+              "title": "Patient consent",
+              "verdict": "allowed_with_conditions",
+              "reason": "Consent is required.",
+              "rule_ids": []
+            },
+            {
+              "key": "online_prescribing",
+              "title": "Prescribing by telehealth",
+              "verdict": "allowed_with_conditions",
+              "reason": "We hold no rule that bars prescribing a Schedule II controlled substance by telehealth.",
+              "rule_ids": [
+                6488,
+                6496,
+                6510,
+                6513
+              ]
+            },
+            {
+              "key": "private_payer_parity",
+              "title": "Private plan duties",
+              "verdict": "allowed",
+              "reason": "State law requires plans to cover or pay for telehealth as for in-person care.",
+              "rule_ids": [
+                6341,
+                6342,
+                6343,
+                6344,
+                6353
+              ]
+            },
+            {
+              "key": "medicare_originating_site",
+              "title": "Medicare: where the patient can be (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04.",
+              "rule_ids": [
+                202,
+                204,
+                205,
+                206
+              ]
+            },
+            {
+              "key": "medicare_coverage",
+              "title": "Medicare: this modality (for reference: the payer is not Medicare)",
+              "verdict": "silent",
+              "reason": "We hold no rule on this point.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicare_in_person_requirement",
+              "title": "Medicare: in-person visit requirement (for reference: the payer is not Medicare)",
+              "verdict": "allowed",
+              "reason": "No requirement we hold is in force on 2026-12-04. One starts on 2028-01-01.",
+              "rule_ids": [
+                213,
+                210,
+                211,
+                212
+              ]
+            },
+            {
+              "key": "medicare_eligible_practitioner",
+              "title": "Medicare: who can provide the visit (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04. In force through 2027-12-31.",
+              "rule_ids": [
+                214
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "code": "NJ",
       "name": "New Jersey",
-      "read_in_full": false
+      "read_in_full": true,
+      "answers": {
+        "first_evaluation": {
+          "visit": {
+            "profession": "psychiatrist",
+            "licensed_in": [
+              "NY"
+            ],
+            "registered_in_patient_state": false,
+            "patient_state": "NJ",
+            "modality": "live_video",
+            "payer": "medicaid",
+            "service_category": "behavioral_health",
+            "prescription": "none",
+            "visit_date": "2026-12-04"
+          },
+          "lines": [
+            {
+              "key": "cross_state_licensure",
+              "title": "Cross-state licensure",
+              "verdict": "not_allowed",
+              "reason": "The clinician has no NJ licence and no NJ telehealth registration. The law gives the routes below; none is met as the visit is described.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicaid_modality",
+              "title": "Medicaid payment for this modality",
+              "verdict": "silent",
+              "reason": "We hold no rule that says whether live video is paid in general. It is paid for a named service only: Medicaid-covered behavioral health services for students.",
+              "rule_ids": []
+            },
+            {
+              "key": "consent",
+              "title": "Patient consent",
+              "verdict": "allowed_with_conditions",
+              "reason": "Consent is required.",
+              "rule_ids": []
+            },
+            {
+              "key": "online_prescribing",
+              "title": "Prescribing by telehealth",
+              "verdict": "not_applicable",
+              "reason": "No prescription is part of this visit.",
+              "rule_ids": []
+            },
+            {
+              "key": "private_payer_parity",
+              "title": "Private plan duties",
+              "verdict": "not_applicable",
+              "reason": "The payer is medicaid, not a private plan.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicare_originating_site",
+              "title": "Medicare: where the patient can be (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04.",
+              "rule_ids": [
+                202,
+                204,
+                205,
+                206
+              ]
+            },
+            {
+              "key": "medicare_coverage",
+              "title": "Medicare: this modality (for reference: the payer is not Medicare)",
+              "verdict": "silent",
+              "reason": "We hold no rule on this point.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicare_in_person_requirement",
+              "title": "Medicare: in-person visit requirement (for reference: the payer is not Medicare)",
+              "verdict": "allowed",
+              "reason": "No requirement we hold is in force on 2026-12-04. One starts on 2028-01-01.",
+              "rule_ids": [
+                213,
+                210,
+                211,
+                212
+              ]
+            },
+            {
+              "key": "medicare_eligible_practitioner",
+              "title": "Medicare: who can provide the visit (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04. In force through 2027-12-31.",
+              "rule_ids": [
+                214
+              ]
+            }
+          ]
+        },
+        "phone_therapy": {
+          "visit": {
+            "profession": "counselor",
+            "licensed_in": [
+              "NJ"
+            ],
+            "registered_in_patient_state": false,
+            "patient_state": "NJ",
+            "modality": "audio_only",
+            "payer": "private",
+            "service_category": "behavioral_health",
+            "prescription": "none",
+            "visit_date": "2026-12-04"
+          },
+          "lines": [
+            {
+              "key": "cross_state_licensure",
+              "title": "Cross-state licensure",
+              "verdict": "allowed",
+              "reason": "The clinician is licensed in NJ, so cross-state rules do not come into play.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicaid_modality",
+              "title": "Medicaid payment for this modality",
+              "verdict": "not_applicable",
+              "reason": "The payer is private, not Medicaid.",
+              "rule_ids": []
+            },
+            {
+              "key": "consent",
+              "title": "Patient consent",
+              "verdict": "allowed_with_conditions",
+              "reason": "Consent is required.",
+              "rule_ids": []
+            },
+            {
+              "key": "online_prescribing",
+              "title": "Prescribing by telehealth",
+              "verdict": "not_applicable",
+              "reason": "No prescription is part of this visit.",
+              "rule_ids": []
+            },
+            {
+              "key": "private_payer_parity",
+              "title": "Private plan duties",
+              "verdict": "allowed",
+              "reason": "State law requires plans to cover or pay for telehealth as for in-person care.",
+              "rule_ids": [
+                6156
+              ]
+            },
+            {
+              "key": "medicare_originating_site",
+              "title": "Medicare: where the patient can be (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04.",
+              "rule_ids": [
+                202,
+                204,
+                205,
+                206
+              ]
+            },
+            {
+              "key": "medicare_coverage",
+              "title": "Medicare: this modality (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04.",
+              "rule_ids": [
+                207,
+                209
+              ]
+            },
+            {
+              "key": "medicare_in_person_requirement",
+              "title": "Medicare: in-person visit requirement (for reference: the payer is not Medicare)",
+              "verdict": "allowed",
+              "reason": "No requirement we hold is in force on 2026-12-04. One starts on 2028-01-01.",
+              "rule_ids": [
+                213,
+                210,
+                211,
+                212
+              ]
+            },
+            {
+              "key": "medicare_eligible_practitioner",
+              "title": "Medicare: who can provide the visit (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04. In force through 2027-12-31.",
+              "rule_ids": [
+                214
+              ]
+            }
+          ]
+        },
+        "stimulant_renewal": {
+          "visit": {
+            "profession": "psychiatrist",
+            "licensed_in": [
+              "NJ"
+            ],
+            "registered_in_patient_state": false,
+            "patient_state": "NJ",
+            "modality": "live_video",
+            "payer": "private",
+            "service_category": "behavioral_health",
+            "prescription": "II",
+            "visit_date": "2026-12-04"
+          },
+          "lines": [
+            {
+              "key": "cross_state_licensure",
+              "title": "Cross-state licensure",
+              "verdict": "allowed",
+              "reason": "The clinician is licensed in NJ, so cross-state rules do not come into play.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicaid_modality",
+              "title": "Medicaid payment for this modality",
+              "verdict": "not_applicable",
+              "reason": "The payer is private, not Medicaid.",
+              "rule_ids": []
+            },
+            {
+              "key": "consent",
+              "title": "Patient consent",
+              "verdict": "allowed_with_conditions",
+              "reason": "Consent is required.",
+              "rule_ids": []
+            },
+            {
+              "key": "online_prescribing",
+              "title": "Prescribing by telehealth",
+              "verdict": "silent",
+              "reason": "We hold no rule on prescribing by telehealth for this visit.",
+              "rule_ids": []
+            },
+            {
+              "key": "private_payer_parity",
+              "title": "Private plan duties",
+              "verdict": "allowed",
+              "reason": "State law requires plans to cover or pay for telehealth as for in-person care.",
+              "rule_ids": [
+                6156
+              ]
+            },
+            {
+              "key": "medicare_originating_site",
+              "title": "Medicare: where the patient can be (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04.",
+              "rule_ids": [
+                202,
+                204,
+                205,
+                206
+              ]
+            },
+            {
+              "key": "medicare_coverage",
+              "title": "Medicare: this modality (for reference: the payer is not Medicare)",
+              "verdict": "silent",
+              "reason": "We hold no rule on this point.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicare_in_person_requirement",
+              "title": "Medicare: in-person visit requirement (for reference: the payer is not Medicare)",
+              "verdict": "allowed",
+              "reason": "No requirement we hold is in force on 2026-12-04. One starts on 2028-01-01.",
+              "rule_ids": [
+                213,
+                210,
+                211,
+                212
+              ]
+            },
+            {
+              "key": "medicare_eligible_practitioner",
+              "title": "Medicare: who can provide the visit (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04. In force through 2027-12-31.",
+              "rule_ids": [
+                214
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "code": "CT",
@@ -83,7 +670,7 @@
             "payer": "medicaid",
             "service_category": "behavioral_health",
             "prescription": "none",
-            "visit_date": "2026-12-03"
+            "visit_date": "2026-12-04"
           },
           "lines": [
             {
@@ -129,7 +716,7 @@
               "key": "medicare_originating_site",
               "title": "Medicare: where the patient can be (for reference: the payer is not Medicare)",
               "verdict": "allowed_with_conditions",
-              "reason": "Allowed on 2026-12-03.",
+              "reason": "Allowed on 2026-12-04.",
               "rule_ids": [
                 202,
                 204,
@@ -148,7 +735,7 @@
               "key": "medicare_in_person_requirement",
               "title": "Medicare: in-person visit requirement (for reference: the payer is not Medicare)",
               "verdict": "allowed",
-              "reason": "No requirement we hold is in force on 2026-12-03. One starts on 2028-01-01.",
+              "reason": "No requirement we hold is in force on 2026-12-04. One starts on 2028-01-01.",
               "rule_ids": [
                 213,
                 210,
@@ -160,7 +747,7 @@
               "key": "medicare_eligible_practitioner",
               "title": "Medicare: who can provide the visit (for reference: the payer is not Medicare)",
               "verdict": "allowed_with_conditions",
-              "reason": "Allowed on 2026-12-03. In force through 2027-12-31.",
+              "reason": "Allowed on 2026-12-04. In force through 2027-12-31.",
               "rule_ids": [
                 214
               ]
@@ -179,7 +766,7 @@
             "payer": "private",
             "service_category": "behavioral_health",
             "prescription": "none",
-            "visit_date": "2026-12-03"
+            "visit_date": "2026-12-04"
           },
           "lines": [
             {
@@ -227,7 +814,7 @@
               "key": "medicare_originating_site",
               "title": "Medicare: where the patient can be (for reference: the payer is not Medicare)",
               "verdict": "allowed_with_conditions",
-              "reason": "Allowed on 2026-12-03.",
+              "reason": "Allowed on 2026-12-04.",
               "rule_ids": [
                 202,
                 204,
@@ -239,7 +826,7 @@
               "key": "medicare_coverage",
               "title": "Medicare: this modality (for reference: the payer is not Medicare)",
               "verdict": "allowed_with_conditions",
-              "reason": "Allowed on 2026-12-03.",
+              "reason": "Allowed on 2026-12-04.",
               "rule_ids": [
                 207,
                 209
@@ -249,7 +836,7 @@
               "key": "medicare_in_person_requirement",
               "title": "Medicare: in-person visit requirement (for reference: the payer is not Medicare)",
               "verdict": "allowed",
-              "reason": "No requirement we hold is in force on 2026-12-03. One starts on 2028-01-01.",
+              "reason": "No requirement we hold is in force on 2026-12-04. One starts on 2028-01-01.",
               "rule_ids": [
                 213,
                 210,
@@ -261,7 +848,7 @@
               "key": "medicare_eligible_practitioner",
               "title": "Medicare: who can provide the visit (for reference: the payer is not Medicare)",
               "verdict": "allowed_with_conditions",
-              "reason": "Allowed on 2026-12-03. In force through 2027-12-31.",
+              "reason": "Allowed on 2026-12-04. In force through 2027-12-31.",
               "rule_ids": [
                 214
               ]
@@ -280,7 +867,7 @@
             "payer": "private",
             "service_category": "behavioral_health",
             "prescription": "II",
-            "visit_date": "2026-12-03"
+            "visit_date": "2026-12-04"
           },
           "lines": [
             {
@@ -330,7 +917,7 @@
               "key": "medicare_originating_site",
               "title": "Medicare: where the patient can be (for reference: the payer is not Medicare)",
               "verdict": "allowed_with_conditions",
-              "reason": "Allowed on 2026-12-03.",
+              "reason": "Allowed on 2026-12-04.",
               "rule_ids": [
                 202,
                 204,
@@ -349,7 +936,7 @@
               "key": "medicare_in_person_requirement",
               "title": "Medicare: in-person visit requirement (for reference: the payer is not Medicare)",
               "verdict": "allowed",
-              "reason": "No requirement we hold is in force on 2026-12-03. One starts on 2028-01-01.",
+              "reason": "No requirement we hold is in force on 2026-12-04. One starts on 2028-01-01.",
               "rule_ids": [
                 213,
                 210,
@@ -361,7 +948,7 @@
               "key": "medicare_eligible_practitioner",
               "title": "Medicare: who can provide the visit (for reference: the payer is not Medicare)",
               "verdict": "allowed_with_conditions",
-              "reason": "Allowed on 2026-12-03. In force through 2027-12-31.",
+              "reason": "Allowed on 2026-12-04. In force through 2027-12-31.",
               "rule_ids": [
                 214
               ]
@@ -373,12 +960,618 @@
     {
       "code": "PA",
       "name": "Pennsylvania",
-      "read_in_full": false
+      "read_in_full": true,
+      "answers": {
+        "first_evaluation": {
+          "visit": {
+            "profession": "psychiatrist",
+            "licensed_in": [
+              "NY"
+            ],
+            "registered_in_patient_state": false,
+            "patient_state": "PA",
+            "modality": "live_video",
+            "payer": "medicaid",
+            "service_category": "behavioral_health",
+            "prescription": "none",
+            "visit_date": "2026-12-04"
+          },
+          "lines": [
+            {
+              "key": "cross_state_licensure",
+              "title": "Cross-state licensure",
+              "verdict": "not_allowed",
+              "reason": "The clinician has no PA licence and no PA telehealth registration. The law gives the routes below; none is met as the visit is described.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicaid_modality",
+              "title": "Medicaid payment for this modality",
+              "verdict": "allowed_with_conditions",
+              "reason": "Payable for live video, with conditions.",
+              "rule_ids": [
+                7336,
+                7342,
+                7369,
+                7378,
+                7395,
+                7397,
+                7409,
+                7414
+              ]
+            },
+            {
+              "key": "consent",
+              "title": "Patient consent",
+              "verdict": "allowed_with_conditions",
+              "reason": "Consent is required.",
+              "rule_ids": []
+            },
+            {
+              "key": "online_prescribing",
+              "title": "Prescribing by telehealth",
+              "verdict": "not_applicable",
+              "reason": "No prescription is part of this visit.",
+              "rule_ids": []
+            },
+            {
+              "key": "private_payer_parity",
+              "title": "Private plan duties",
+              "verdict": "not_applicable",
+              "reason": "The payer is medicaid, not a private plan.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicare_originating_site",
+              "title": "Medicare: where the patient can be (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04.",
+              "rule_ids": [
+                202,
+                204,
+                205,
+                206
+              ]
+            },
+            {
+              "key": "medicare_coverage",
+              "title": "Medicare: this modality (for reference: the payer is not Medicare)",
+              "verdict": "silent",
+              "reason": "We hold no rule on this point.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicare_in_person_requirement",
+              "title": "Medicare: in-person visit requirement (for reference: the payer is not Medicare)",
+              "verdict": "allowed",
+              "reason": "No requirement we hold is in force on 2026-12-04. One starts on 2028-01-01.",
+              "rule_ids": [
+                213,
+                210,
+                211,
+                212
+              ]
+            },
+            {
+              "key": "medicare_eligible_practitioner",
+              "title": "Medicare: who can provide the visit (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04. In force through 2027-12-31.",
+              "rule_ids": [
+                214
+              ]
+            }
+          ]
+        },
+        "phone_therapy": {
+          "visit": {
+            "profession": "counselor",
+            "licensed_in": [
+              "PA"
+            ],
+            "registered_in_patient_state": false,
+            "patient_state": "PA",
+            "modality": "audio_only",
+            "payer": "private",
+            "service_category": "behavioral_health",
+            "prescription": "none",
+            "visit_date": "2026-12-04"
+          },
+          "lines": [
+            {
+              "key": "cross_state_licensure",
+              "title": "Cross-state licensure",
+              "verdict": "allowed",
+              "reason": "The clinician is licensed in PA, so cross-state rules do not come into play.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicaid_modality",
+              "title": "Medicaid payment for this modality",
+              "verdict": "not_applicable",
+              "reason": "The payer is private, not Medicaid.",
+              "rule_ids": []
+            },
+            {
+              "key": "consent",
+              "title": "Patient consent",
+              "verdict": "allowed_with_conditions",
+              "reason": "Consent is required.",
+              "rule_ids": []
+            },
+            {
+              "key": "online_prescribing",
+              "title": "Prescribing by telehealth",
+              "verdict": "not_applicable",
+              "reason": "No prescription is part of this visit.",
+              "rule_ids": []
+            },
+            {
+              "key": "private_payer_parity",
+              "title": "Private plan duties",
+              "verdict": "silent",
+              "reason": "We hold no rule that makes a private plan cover or pay for telehealth at parity.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicare_originating_site",
+              "title": "Medicare: where the patient can be (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04.",
+              "rule_ids": [
+                202,
+                204,
+                205,
+                206
+              ]
+            },
+            {
+              "key": "medicare_coverage",
+              "title": "Medicare: this modality (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04.",
+              "rule_ids": [
+                207,
+                209
+              ]
+            },
+            {
+              "key": "medicare_in_person_requirement",
+              "title": "Medicare: in-person visit requirement (for reference: the payer is not Medicare)",
+              "verdict": "allowed",
+              "reason": "No requirement we hold is in force on 2026-12-04. One starts on 2028-01-01.",
+              "rule_ids": [
+                213,
+                210,
+                211,
+                212
+              ]
+            },
+            {
+              "key": "medicare_eligible_practitioner",
+              "title": "Medicare: who can provide the visit (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04. In force through 2027-12-31.",
+              "rule_ids": [
+                214
+              ]
+            }
+          ]
+        },
+        "stimulant_renewal": {
+          "visit": {
+            "profession": "psychiatrist",
+            "licensed_in": [
+              "PA"
+            ],
+            "registered_in_patient_state": false,
+            "patient_state": "PA",
+            "modality": "live_video",
+            "payer": "private",
+            "service_category": "behavioral_health",
+            "prescription": "II",
+            "visit_date": "2026-12-04"
+          },
+          "lines": [
+            {
+              "key": "cross_state_licensure",
+              "title": "Cross-state licensure",
+              "verdict": "allowed",
+              "reason": "The clinician is licensed in PA, so cross-state rules do not come into play.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicaid_modality",
+              "title": "Medicaid payment for this modality",
+              "verdict": "not_applicable",
+              "reason": "The payer is private, not Medicaid.",
+              "rule_ids": []
+            },
+            {
+              "key": "consent",
+              "title": "Patient consent",
+              "verdict": "allowed_with_conditions",
+              "reason": "Consent is required.",
+              "rule_ids": []
+            },
+            {
+              "key": "online_prescribing",
+              "title": "Prescribing by telehealth",
+              "verdict": "allowed",
+              "reason": "We hold no rule that bars prescribing a Schedule II controlled substance by telehealth.",
+              "rule_ids": [
+                7505,
+                7506
+              ]
+            },
+            {
+              "key": "private_payer_parity",
+              "title": "Private plan duties",
+              "verdict": "silent",
+              "reason": "We hold no rule that makes a private plan cover or pay for telehealth at parity.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicare_originating_site",
+              "title": "Medicare: where the patient can be (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04.",
+              "rule_ids": [
+                202,
+                204,
+                205,
+                206
+              ]
+            },
+            {
+              "key": "medicare_coverage",
+              "title": "Medicare: this modality (for reference: the payer is not Medicare)",
+              "verdict": "silent",
+              "reason": "We hold no rule on this point.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicare_in_person_requirement",
+              "title": "Medicare: in-person visit requirement (for reference: the payer is not Medicare)",
+              "verdict": "allowed",
+              "reason": "No requirement we hold is in force on 2026-12-04. One starts on 2028-01-01.",
+              "rule_ids": [
+                213,
+                210,
+                211,
+                212
+              ]
+            },
+            {
+              "key": "medicare_eligible_practitioner",
+              "title": "Medicare: who can provide the visit (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04. In force through 2027-12-31.",
+              "rule_ids": [
+                214
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "code": "MA",
       "name": "Massachusetts",
-      "read_in_full": false
+      "read_in_full": true,
+      "answers": {
+        "first_evaluation": {
+          "visit": {
+            "profession": "psychiatrist",
+            "licensed_in": [
+              "NY"
+            ],
+            "registered_in_patient_state": false,
+            "patient_state": "MA",
+            "modality": "live_video",
+            "payer": "medicaid",
+            "service_category": "behavioral_health",
+            "prescription": "none",
+            "visit_date": "2026-12-04"
+          },
+          "lines": [
+            {
+              "key": "cross_state_licensure",
+              "title": "Cross-state licensure",
+              "verdict": "silent",
+              "reason": "We hold no rule on treating a patient in MA without a MA licence.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicaid_modality",
+              "title": "Medicaid payment for this modality",
+              "verdict": "not_allowed",
+              "reason": "Not payable: a rule excludes live video.",
+              "rule_ids": [
+                4912
+              ]
+            },
+            {
+              "key": "consent",
+              "title": "Patient consent",
+              "verdict": "allowed_with_conditions",
+              "reason": "Consent is required.",
+              "rule_ids": []
+            },
+            {
+              "key": "online_prescribing",
+              "title": "Prescribing by telehealth",
+              "verdict": "not_applicable",
+              "reason": "No prescription is part of this visit.",
+              "rule_ids": []
+            },
+            {
+              "key": "private_payer_parity",
+              "title": "Private plan duties",
+              "verdict": "not_applicable",
+              "reason": "The payer is medicaid, not a private plan.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicare_originating_site",
+              "title": "Medicare: where the patient can be (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04.",
+              "rule_ids": [
+                202,
+                204,
+                205,
+                206
+              ]
+            },
+            {
+              "key": "medicare_coverage",
+              "title": "Medicare: this modality (for reference: the payer is not Medicare)",
+              "verdict": "silent",
+              "reason": "We hold no rule on this point.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicare_in_person_requirement",
+              "title": "Medicare: in-person visit requirement (for reference: the payer is not Medicare)",
+              "verdict": "allowed",
+              "reason": "No requirement we hold is in force on 2026-12-04. One starts on 2028-01-01.",
+              "rule_ids": [
+                213,
+                210,
+                211,
+                212
+              ]
+            },
+            {
+              "key": "medicare_eligible_practitioner",
+              "title": "Medicare: who can provide the visit (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04. In force through 2027-12-31.",
+              "rule_ids": [
+                214
+              ]
+            }
+          ]
+        },
+        "phone_therapy": {
+          "visit": {
+            "profession": "counselor",
+            "licensed_in": [
+              "MA"
+            ],
+            "registered_in_patient_state": false,
+            "patient_state": "MA",
+            "modality": "audio_only",
+            "payer": "private",
+            "service_category": "behavioral_health",
+            "prescription": "none",
+            "visit_date": "2026-12-04"
+          },
+          "lines": [
+            {
+              "key": "cross_state_licensure",
+              "title": "Cross-state licensure",
+              "verdict": "allowed",
+              "reason": "The clinician is licensed in MA, so cross-state rules do not come into play.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicaid_modality",
+              "title": "Medicaid payment for this modality",
+              "verdict": "not_applicable",
+              "reason": "The payer is private, not Medicaid.",
+              "rule_ids": []
+            },
+            {
+              "key": "consent",
+              "title": "Patient consent",
+              "verdict": "allowed_with_conditions",
+              "reason": "Consent is required.",
+              "rule_ids": []
+            },
+            {
+              "key": "online_prescribing",
+              "title": "Prescribing by telehealth",
+              "verdict": "not_applicable",
+              "reason": "No prescription is part of this visit.",
+              "rule_ids": []
+            },
+            {
+              "key": "private_payer_parity",
+              "title": "Private plan duties",
+              "verdict": "allowed",
+              "reason": "State law requires plans to cover or pay for telehealth as for in-person care.",
+              "rule_ids": [
+                4870,
+                4874,
+                4875,
+                4876,
+                4877,
+                4878,
+                4880,
+                4882,
+                4884,
+                4886,
+                4888,
+                4890,
+                4893,
+                4898
+              ]
+            },
+            {
+              "key": "medicare_originating_site",
+              "title": "Medicare: where the patient can be (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04.",
+              "rule_ids": [
+                202,
+                204,
+                205,
+                206
+              ]
+            },
+            {
+              "key": "medicare_coverage",
+              "title": "Medicare: this modality (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04.",
+              "rule_ids": [
+                207,
+                209
+              ]
+            },
+            {
+              "key": "medicare_in_person_requirement",
+              "title": "Medicare: in-person visit requirement (for reference: the payer is not Medicare)",
+              "verdict": "allowed",
+              "reason": "No requirement we hold is in force on 2026-12-04. One starts on 2028-01-01.",
+              "rule_ids": [
+                213,
+                210,
+                211,
+                212
+              ]
+            },
+            {
+              "key": "medicare_eligible_practitioner",
+              "title": "Medicare: who can provide the visit (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04. In force through 2027-12-31.",
+              "rule_ids": [
+                214
+              ]
+            }
+          ]
+        },
+        "stimulant_renewal": {
+          "visit": {
+            "profession": "psychiatrist",
+            "licensed_in": [
+              "MA"
+            ],
+            "registered_in_patient_state": false,
+            "patient_state": "MA",
+            "modality": "live_video",
+            "payer": "private",
+            "service_category": "behavioral_health",
+            "prescription": "II",
+            "visit_date": "2026-12-04"
+          },
+          "lines": [
+            {
+              "key": "cross_state_licensure",
+              "title": "Cross-state licensure",
+              "verdict": "allowed",
+              "reason": "The clinician is licensed in MA, so cross-state rules do not come into play.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicaid_modality",
+              "title": "Medicaid payment for this modality",
+              "verdict": "not_applicable",
+              "reason": "The payer is private, not Medicaid.",
+              "rule_ids": []
+            },
+            {
+              "key": "consent",
+              "title": "Patient consent",
+              "verdict": "allowed_with_conditions",
+              "reason": "Consent is required.",
+              "rule_ids": []
+            },
+            {
+              "key": "online_prescribing",
+              "title": "Prescribing by telehealth",
+              "verdict": "silent",
+              "reason": "We hold no rule on prescribing by telehealth for this visit.",
+              "rule_ids": []
+            },
+            {
+              "key": "private_payer_parity",
+              "title": "Private plan duties",
+              "verdict": "allowed",
+              "reason": "State law requires plans to cover or pay for telehealth as for in-person care.",
+              "rule_ids": [
+                4870,
+                4874,
+                4875,
+                4876,
+                4877,
+                4878,
+                4880,
+                4882,
+                4884,
+                4886,
+                4888,
+                4890,
+                4893,
+                4898
+              ]
+            },
+            {
+              "key": "medicare_originating_site",
+              "title": "Medicare: where the patient can be (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04.",
+              "rule_ids": [
+                202,
+                204,
+                205,
+                206
+              ]
+            },
+            {
+              "key": "medicare_coverage",
+              "title": "Medicare: this modality (for reference: the payer is not Medicare)",
+              "verdict": "silent",
+              "reason": "We hold no rule on this point.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicare_in_person_requirement",
+              "title": "Medicare: in-person visit requirement (for reference: the payer is not Medicare)",
+              "verdict": "allowed",
+              "reason": "No requirement we hold is in force on 2026-12-04. One starts on 2028-01-01.",
+              "rule_ids": [
+                213,
+                210,
+                211,
+                212
+              ]
+            },
+            {
+              "key": "medicare_eligible_practitioner",
+              "title": "Medicare: who can provide the visit (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04. In force through 2027-12-31.",
+              "rule_ids": [
+                214
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "code": "FL",
@@ -397,7 +1590,7 @@
             "payer": "medicaid",
             "service_category": "behavioral_health",
             "prescription": "none",
-            "visit_date": "2026-12-03"
+            "visit_date": "2026-12-04"
           },
           "lines": [
             {
@@ -441,7 +1634,7 @@
               "key": "medicare_originating_site",
               "title": "Medicare: where the patient can be (for reference: the payer is not Medicare)",
               "verdict": "allowed_with_conditions",
-              "reason": "Allowed on 2026-12-03.",
+              "reason": "Allowed on 2026-12-04.",
               "rule_ids": [
                 202,
                 204,
@@ -460,7 +1653,7 @@
               "key": "medicare_in_person_requirement",
               "title": "Medicare: in-person visit requirement (for reference: the payer is not Medicare)",
               "verdict": "allowed",
-              "reason": "No requirement we hold is in force on 2026-12-03. One starts on 2028-01-01.",
+              "reason": "No requirement we hold is in force on 2026-12-04. One starts on 2028-01-01.",
               "rule_ids": [
                 213,
                 210,
@@ -472,7 +1665,7 @@
               "key": "medicare_eligible_practitioner",
               "title": "Medicare: who can provide the visit (for reference: the payer is not Medicare)",
               "verdict": "allowed_with_conditions",
-              "reason": "Allowed on 2026-12-03. In force through 2027-12-31.",
+              "reason": "Allowed on 2026-12-04. In force through 2027-12-31.",
               "rule_ids": [
                 214
               ]
@@ -491,7 +1684,7 @@
             "payer": "private",
             "service_category": "behavioral_health",
             "prescription": "none",
-            "visit_date": "2026-12-03"
+            "visit_date": "2026-12-04"
           },
           "lines": [
             {
@@ -533,7 +1726,7 @@
               "key": "medicare_originating_site",
               "title": "Medicare: where the patient can be (for reference: the payer is not Medicare)",
               "verdict": "allowed_with_conditions",
-              "reason": "Allowed on 2026-12-03.",
+              "reason": "Allowed on 2026-12-04.",
               "rule_ids": [
                 202,
                 204,
@@ -545,7 +1738,7 @@
               "key": "medicare_coverage",
               "title": "Medicare: this modality (for reference: the payer is not Medicare)",
               "verdict": "allowed_with_conditions",
-              "reason": "Allowed on 2026-12-03.",
+              "reason": "Allowed on 2026-12-04.",
               "rule_ids": [
                 207,
                 209
@@ -555,7 +1748,7 @@
               "key": "medicare_in_person_requirement",
               "title": "Medicare: in-person visit requirement (for reference: the payer is not Medicare)",
               "verdict": "allowed",
-              "reason": "No requirement we hold is in force on 2026-12-03. One starts on 2028-01-01.",
+              "reason": "No requirement we hold is in force on 2026-12-04. One starts on 2028-01-01.",
               "rule_ids": [
                 213,
                 210,
@@ -567,7 +1760,7 @@
               "key": "medicare_eligible_practitioner",
               "title": "Medicare: who can provide the visit (for reference: the payer is not Medicare)",
               "verdict": "allowed_with_conditions",
-              "reason": "Allowed on 2026-12-03. In force through 2027-12-31.",
+              "reason": "Allowed on 2026-12-04. In force through 2027-12-31.",
               "rule_ids": [
                 214
               ]
@@ -586,7 +1779,7 @@
             "payer": "private",
             "service_category": "behavioral_health",
             "prescription": "II",
-            "visit_date": "2026-12-03"
+            "visit_date": "2026-12-04"
           },
           "lines": [
             {
@@ -630,7 +1823,7 @@
               "key": "medicare_originating_site",
               "title": "Medicare: where the patient can be (for reference: the payer is not Medicare)",
               "verdict": "allowed_with_conditions",
-              "reason": "Allowed on 2026-12-03.",
+              "reason": "Allowed on 2026-12-04.",
               "rule_ids": [
                 202,
                 204,
@@ -649,7 +1842,7 @@
               "key": "medicare_in_person_requirement",
               "title": "Medicare: in-person visit requirement (for reference: the payer is not Medicare)",
               "verdict": "allowed",
-              "reason": "No requirement we hold is in force on 2026-12-03. One starts on 2028-01-01.",
+              "reason": "No requirement we hold is in force on 2026-12-04. One starts on 2028-01-01.",
               "rule_ids": [
                 213,
                 210,
@@ -661,7 +1854,7 @@
               "key": "medicare_eligible_practitioner",
               "title": "Medicare: who can provide the visit (for reference: the payer is not Medicare)",
               "verdict": "allowed_with_conditions",
-              "reason": "Allowed on 2026-12-03. In force through 2027-12-31.",
+              "reason": "Allowed on 2026-12-04. In force through 2027-12-31.",
               "rule_ids": [
                 214
               ]
@@ -673,7 +1866,290 @@
     {
       "code": "TX",
       "name": "Texas",
-      "read_in_full": false
+      "read_in_full": true,
+      "answers": {
+        "first_evaluation": {
+          "visit": {
+            "profession": "psychiatrist",
+            "licensed_in": [
+              "NY"
+            ],
+            "registered_in_patient_state": false,
+            "patient_state": "TX",
+            "modality": "live_video",
+            "payer": "medicaid",
+            "service_category": "behavioral_health",
+            "prescription": "none",
+            "visit_date": "2026-12-04"
+          },
+          "lines": [
+            {
+              "key": "cross_state_licensure",
+              "title": "Cross-state licensure",
+              "verdict": "not_allowed",
+              "reason": "The clinician has no TX licence and no TX telehealth registration. The law gives the routes below; none is met as the visit is described.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicaid_modality",
+              "title": "Medicaid payment for this modality",
+              "verdict": "not_allowed",
+              "reason": "Not payable: a rule excludes live video.",
+              "rule_ids": [
+                8445
+              ]
+            },
+            {
+              "key": "consent",
+              "title": "Patient consent",
+              "verdict": "allowed_with_conditions",
+              "reason": "Consent is required.",
+              "rule_ids": []
+            },
+            {
+              "key": "online_prescribing",
+              "title": "Prescribing by telehealth",
+              "verdict": "not_applicable",
+              "reason": "No prescription is part of this visit.",
+              "rule_ids": []
+            },
+            {
+              "key": "private_payer_parity",
+              "title": "Private plan duties",
+              "verdict": "not_applicable",
+              "reason": "The payer is medicaid, not a private plan.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicare_originating_site",
+              "title": "Medicare: where the patient can be (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04.",
+              "rule_ids": [
+                202,
+                204,
+                205,
+                206
+              ]
+            },
+            {
+              "key": "medicare_coverage",
+              "title": "Medicare: this modality (for reference: the payer is not Medicare)",
+              "verdict": "silent",
+              "reason": "We hold no rule on this point.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicare_in_person_requirement",
+              "title": "Medicare: in-person visit requirement (for reference: the payer is not Medicare)",
+              "verdict": "allowed",
+              "reason": "No requirement we hold is in force on 2026-12-04. One starts on 2028-01-01.",
+              "rule_ids": [
+                213,
+                210,
+                211,
+                212
+              ]
+            },
+            {
+              "key": "medicare_eligible_practitioner",
+              "title": "Medicare: who can provide the visit (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04. In force through 2027-12-31.",
+              "rule_ids": [
+                214
+              ]
+            }
+          ]
+        },
+        "phone_therapy": {
+          "visit": {
+            "profession": "counselor",
+            "licensed_in": [
+              "TX"
+            ],
+            "registered_in_patient_state": false,
+            "patient_state": "TX",
+            "modality": "audio_only",
+            "payer": "private",
+            "service_category": "behavioral_health",
+            "prescription": "none",
+            "visit_date": "2026-12-04"
+          },
+          "lines": [
+            {
+              "key": "cross_state_licensure",
+              "title": "Cross-state licensure",
+              "verdict": "allowed",
+              "reason": "The clinician is licensed in TX, so cross-state rules do not come into play.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicaid_modality",
+              "title": "Medicaid payment for this modality",
+              "verdict": "not_applicable",
+              "reason": "The payer is private, not Medicaid.",
+              "rule_ids": []
+            },
+            {
+              "key": "consent",
+              "title": "Patient consent",
+              "verdict": "allowed_with_conditions",
+              "reason": "Consent is required.",
+              "rule_ids": []
+            },
+            {
+              "key": "online_prescribing",
+              "title": "Prescribing by telehealth",
+              "verdict": "not_applicable",
+              "reason": "No prescription is part of this visit.",
+              "rule_ids": []
+            },
+            {
+              "key": "private_payer_parity",
+              "title": "Private plan duties",
+              "verdict": "silent",
+              "reason": "We hold no rule that makes a private plan cover or pay for telehealth at parity.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicare_originating_site",
+              "title": "Medicare: where the patient can be (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04.",
+              "rule_ids": [
+                202,
+                204,
+                205,
+                206
+              ]
+            },
+            {
+              "key": "medicare_coverage",
+              "title": "Medicare: this modality (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04.",
+              "rule_ids": [
+                207,
+                209
+              ]
+            },
+            {
+              "key": "medicare_in_person_requirement",
+              "title": "Medicare: in-person visit requirement (for reference: the payer is not Medicare)",
+              "verdict": "allowed",
+              "reason": "No requirement we hold is in force on 2026-12-04. One starts on 2028-01-01.",
+              "rule_ids": [
+                213,
+                210,
+                211,
+                212
+              ]
+            },
+            {
+              "key": "medicare_eligible_practitioner",
+              "title": "Medicare: who can provide the visit (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04. In force through 2027-12-31.",
+              "rule_ids": [
+                214
+              ]
+            }
+          ]
+        },
+        "stimulant_renewal": {
+          "visit": {
+            "profession": "psychiatrist",
+            "licensed_in": [
+              "TX"
+            ],
+            "registered_in_patient_state": false,
+            "patient_state": "TX",
+            "modality": "live_video",
+            "payer": "private",
+            "service_category": "behavioral_health",
+            "prescription": "II",
+            "visit_date": "2026-12-04"
+          },
+          "lines": [
+            {
+              "key": "cross_state_licensure",
+              "title": "Cross-state licensure",
+              "verdict": "allowed",
+              "reason": "The clinician is licensed in TX, so cross-state rules do not come into play.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicaid_modality",
+              "title": "Medicaid payment for this modality",
+              "verdict": "not_applicable",
+              "reason": "The payer is private, not Medicaid.",
+              "rule_ids": []
+            },
+            {
+              "key": "consent",
+              "title": "Patient consent",
+              "verdict": "allowed_with_conditions",
+              "reason": "Consent is required.",
+              "rule_ids": []
+            },
+            {
+              "key": "online_prescribing",
+              "title": "Prescribing by telehealth",
+              "verdict": "silent",
+              "reason": "We hold no rule on prescribing by telehealth for this visit.",
+              "rule_ids": []
+            },
+            {
+              "key": "private_payer_parity",
+              "title": "Private plan duties",
+              "verdict": "silent",
+              "reason": "We hold no rule that makes a private plan cover or pay for telehealth at parity.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicare_originating_site",
+              "title": "Medicare: where the patient can be (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04.",
+              "rule_ids": [
+                202,
+                204,
+                205,
+                206
+              ]
+            },
+            {
+              "key": "medicare_coverage",
+              "title": "Medicare: this modality (for reference: the payer is not Medicare)",
+              "verdict": "silent",
+              "reason": "We hold no rule on this point.",
+              "rule_ids": []
+            },
+            {
+              "key": "medicare_in_person_requirement",
+              "title": "Medicare: in-person visit requirement (for reference: the payer is not Medicare)",
+              "verdict": "allowed",
+              "reason": "No requirement we hold is in force on 2026-12-04. One starts on 2028-01-01.",
+              "rule_ids": [
+                213,
+                210,
+                211,
+                212
+              ]
+            },
+            {
+              "key": "medicare_eligible_practitioner",
+              "title": "Medicare: who can provide the visit (for reference: the payer is not Medicare)",
+              "verdict": "allowed_with_conditions",
+              "reason": "Allowed on 2026-12-04. In force through 2027-12-31.",
+              "rule_ids": [
+                214
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "code": "CA",
@@ -692,7 +2168,7 @@
             "payer": "medicaid",
             "service_category": "behavioral_health",
             "prescription": "none",
-            "visit_date": "2026-12-03"
+            "visit_date": "2026-12-04"
           },
           "lines": [
             {
@@ -737,7 +2213,7 @@
               "key": "medicare_originating_site",
               "title": "Medicare: where the patient can be (for reference: the payer is not Medicare)",
               "verdict": "allowed_with_conditions",
-              "reason": "Allowed on 2026-12-03.",
+              "reason": "Allowed on 2026-12-04.",
               "rule_ids": [
                 202,
                 204,
@@ -756,7 +2232,7 @@
               "key": "medicare_in_person_requirement",
               "title": "Medicare: in-person visit requirement (for reference: the payer is not Medicare)",
               "verdict": "allowed",
-              "reason": "No requirement we hold is in force on 2026-12-03. One starts on 2028-01-01.",
+              "reason": "No requirement we hold is in force on 2026-12-04. One starts on 2028-01-01.",
               "rule_ids": [
                 213,
                 210,
@@ -768,7 +2244,7 @@
               "key": "medicare_eligible_practitioner",
               "title": "Medicare: who can provide the visit (for reference: the payer is not Medicare)",
               "verdict": "allowed_with_conditions",
-              "reason": "Allowed on 2026-12-03. In force through 2027-12-31.",
+              "reason": "Allowed on 2026-12-04. In force through 2027-12-31.",
               "rule_ids": [
                 214
               ]
@@ -787,7 +2263,7 @@
             "payer": "private",
             "service_category": "behavioral_health",
             "prescription": "none",
-            "visit_date": "2026-12-03"
+            "visit_date": "2026-12-04"
           },
           "lines": [
             {
@@ -829,7 +2305,7 @@
               "key": "medicare_originating_site",
               "title": "Medicare: where the patient can be (for reference: the payer is not Medicare)",
               "verdict": "allowed_with_conditions",
-              "reason": "Allowed on 2026-12-03.",
+              "reason": "Allowed on 2026-12-04.",
               "rule_ids": [
                 202,
                 204,
@@ -841,7 +2317,7 @@
               "key": "medicare_coverage",
               "title": "Medicare: this modality (for reference: the payer is not Medicare)",
               "verdict": "allowed_with_conditions",
-              "reason": "Allowed on 2026-12-03.",
+              "reason": "Allowed on 2026-12-04.",
               "rule_ids": [
                 207,
                 209
@@ -851,7 +2327,7 @@
               "key": "medicare_in_person_requirement",
               "title": "Medicare: in-person visit requirement (for reference: the payer is not Medicare)",
               "verdict": "allowed",
-              "reason": "No requirement we hold is in force on 2026-12-03. One starts on 2028-01-01.",
+              "reason": "No requirement we hold is in force on 2026-12-04. One starts on 2028-01-01.",
               "rule_ids": [
                 213,
                 210,
@@ -863,7 +2339,7 @@
               "key": "medicare_eligible_practitioner",
               "title": "Medicare: who can provide the visit (for reference: the payer is not Medicare)",
               "verdict": "allowed_with_conditions",
-              "reason": "Allowed on 2026-12-03. In force through 2027-12-31.",
+              "reason": "Allowed on 2026-12-04. In force through 2027-12-31.",
               "rule_ids": [
                 214
               ]
@@ -882,7 +2358,7 @@
             "payer": "private",
             "service_category": "behavioral_health",
             "prescription": "II",
-            "visit_date": "2026-12-03"
+            "visit_date": "2026-12-04"
           },
           "lines": [
             {
@@ -924,7 +2400,7 @@
               "key": "medicare_originating_site",
               "title": "Medicare: where the patient can be (for reference: the payer is not Medicare)",
               "verdict": "allowed_with_conditions",
-              "reason": "Allowed on 2026-12-03.",
+              "reason": "Allowed on 2026-12-04.",
               "rule_ids": [
                 202,
                 204,
@@ -943,7 +2419,7 @@
               "key": "medicare_in_person_requirement",
               "title": "Medicare: in-person visit requirement (for reference: the payer is not Medicare)",
               "verdict": "allowed",
-              "reason": "No requirement we hold is in force on 2026-12-03. One starts on 2028-01-01.",
+              "reason": "No requirement we hold is in force on 2026-12-04. One starts on 2028-01-01.",
               "rule_ids": [
                 213,
                 210,
@@ -955,7 +2431,7 @@
               "key": "medicare_eligible_practitioner",
               "title": "Medicare: who can provide the visit (for reference: the payer is not Medicare)",
               "verdict": "allowed_with_conditions",
-              "reason": "Allowed on 2026-12-03. In force through 2027-12-31.",
+              "reason": "Allowed on 2026-12-04. In force through 2027-12-31.",
               "rule_ids": [
                 214
               ]

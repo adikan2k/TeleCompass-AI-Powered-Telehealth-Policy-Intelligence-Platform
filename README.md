@@ -51,31 +51,39 @@ uv run python -m telecompass preflight --demo --date 2026-12-01
 - **Medicare, for reference.** No in-person visit is required in 2026. Run the same visit for
   March 2028 and one is.
 
+## A company demo
+
+[`profiles/harbor-lane.json`](profiles/harbor-lane.json) describes an invented practice: its home
+state, the states it serves and the three kinds of visit it offers. `make evals` checks each of
+those visits in each of its states, with the same rules and the same plain code as a single
+check, and writes [`company_harbor-lane.json`](evals/results/company_harbor-lane.json). The
+[company page](https://telecompass.vercel.app/company) shows it state by state; each row opens
+the full check on that visit. A state not read in full shows as "not read yet", never as silent.
+To demo another company, add a profile file and run `make evals`.
+
 ## Coverage and results so far
 
 All numbers below come from the files in [`evals/results/`](evals/results/)
 ([`summary.json`](evals/results/summary.json), [`states.json`](evals/results/states.json)).
 
-**20 states read in full**: Alabama, Alaska, Arizona, Arkansas, California, Colorado,
-Connecticut, Delaware, the District of Columbia, Florida, Georgia, Hawaii, Idaho, Illinois,
-Indiana, Iowa, Kansas, Minnesota, Ohio and Oregon. Plus federal Medicare.
+**All 50 states and the District of Columbia, read in full.** Plus federal Medicare.
 Five kinds of rule in each: cross-state licensure, Medicaid payment by modality, consent,
 online prescribing and private-plan duties.
 
-| | 20 states | Federal Medicare |
+| | 50 states and D.C. | Federal Medicare |
 |---|---|---|
-| Quotes found word for word in the law | 2,885 of 2,889 (99.9%) | 17 of 17 |
-| Agreement with CCHP's own yes/no answers | 136 of 186 lines, 73% (95%: 66% to 79%) | not applicable |
-| Of those lines, wrong rather than silent | 6 of 186 | not applicable |
-| Rules judged right by a second model | 1,627 of 2,319, 70% (95%: 68% to 72%) | 13 of 14 |
-| Planted mistakes the second model caught | 93 of 100 (95%: 86% to 97%) | |
-| Unchanged copies it still called right | 11 of 25 (95%: 27% to 63%) | |
-| Rules approved by a person before use | 1,710 of 2,320 | 14 of 14 |
-| Model cost | $20.61 | |
+| Quotes found word for word in the law | 7,930 of 7,954 (99.7%) | 17 of 17 |
+| Agreement with CCHP's own yes/no answers | 350 of 473 lines, 74% (95%: 70% to 78%) | not applicable |
+| Of those lines, wrong rather than silent | 9 of 473 | not applicable |
+| Rules judged right by a second model | 4,292 of 6,360, 67% (95%: 66% to 69%) | 13 of 14 |
+| Planted mistakes the second model caught (first 20 states) | 93 of 100 (95%: 86% to 97%) | |
+| Unchanged copies it still called right (first 20 states) | 11 of 25 (95%: 27% to 63%) | |
+| Rules approved by a person before use | 4,566 of 6,361 | 14 of 14 |
+| Model cost | $53.31 | |
 
-Most disagreements with CCHP (44 of 50) are "silent" answers, where TeleCompass holds no rule,
-not wrong ones. Code names a cause for each: most often (23) the law was read and gave rules,
-but none answers that question; next (13) the law read says nothing on the point. The compacts
+Most disagreements with CCHP (114 of 123) are "silent" answers, where TeleCompass holds no
+rule, not wrong ones. Code names a cause for each: most often (61) the law was read and gave
+rules, but none answers that question; next (40) the law read says nothing on the point. The compacts
 line compares only the eight compacts the extraction can name.
 
 The second model is tested too: copies of rules it judged right, each with one planted mistake,
@@ -95,15 +103,12 @@ fetching and are shown as unreadable; 1 holds no rule. Cost: under 3 US cents.
 
 ## Limits you should know
 
-- **20 of 51 states.** Every state's law was downloaded, but reading it stopped at a hard $20
-  cost cap. The other 31 states are partly read, so they are not graded and not shown: an
-  unread entry must never look like "the state is silent".
 - **Approval was given in one step per page.** A person approved rules on the review page;
   rules the second model flagged as wrong were left out of that step and still wait. A rule
   extracted later must be approved before the site uses it.
 - **Some law could not be read.** Sites that forbid automated fetching are not fetched, and
-  some cited links are dead or unreachable. Across the 20 states, 99 entries cite only law on a
-  site that forbids fetching and 218 cite law that could not be fetched.
+  some cited links are dead or unreachable. Across all states, 191 entries cite only law on a
+  site that forbids fetching and 713 cite law that could not be fetched.
 - **State rules rarely state a start date.** TeleCompass can say what the law as fetched says.
   A change is dated by the copy of the page that first showed it, so it is only as precise as
   the gap between two copies.

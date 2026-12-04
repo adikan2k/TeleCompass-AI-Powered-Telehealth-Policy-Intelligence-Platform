@@ -1,0 +1,1051 @@
+{
+  "jurisdiction": "mississippi",
+  "generated_at": "2026-12-04T01:44:00.074163+00:00",
+  "not_legal_advice": "Not legal advice. Sources last fetched 2026-11-27.",
+  "run": {
+    "id": 32,
+    "model": "gpt-6.2-sol",
+    "prompt_version": "v4",
+    "started_at": "2026-11-27T10:22:25.027985+00:00",
+    "cap_usd": 5.0,
+    "parse_run_id": 29
+  },
+  "cost": {
+    "model_calls": 82,
+    "failed_calls": 0,
+    "input_tokens": 788450,
+    "cached_tokens": 36134,
+    "output_tokens": 36708,
+    "cost_usd": 0.56516
+  },
+  "entries": {
+    "in_scope": 84,
+    "by_outcome": {
+      "source_not_fetched": 51,
+      "no_source_line": 2,
+      "silent_no_reference": 1,
+      "source_not_fetchable": 1,
+      "rules": 17,
+      "silent_model": 12
+    },
+    "sources_cut_to_fit": 10,
+    "without_rules": [
+      {
+        "category": "Private Payer",
+        "topic": "Parity",
+        "subtopic": "SERVICE PARITY",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=47e62366-f3cf-4066-8a8b-5859fc110695&pdistocdocslideraccess=true&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A6262-65J3-GXJ9-333P-00008-00&pdcomponentid=234191&pdtocnodeidentifier=ABRAAHAAIAAC&ecomp=h2vckkk&prid=d13e2f54-a565-4052-85b6-6591109c6d10"
+      },
+      {
+        "category": "Private Payer",
+        "topic": "Parity",
+        "subtopic": "SERVICE PARITY",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=2d898186-0d77-49d8-958a-77e1bc3fbc86&pdistocdocslideraccess=true&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A6FCH-SW63-RRJK-B1M2-00008-00&pdcomponentid=234191&pdtocnodeidentifier=ABRAAHAAIAAB&ecomp=h2vckkk&prid=47e62366-f3cf-4066-8a8b-5859fc110695"
+      },
+      {
+        "category": "Private Payer",
+        "topic": "Parity",
+        "subtopic": "PAYMENT PARITY",
+        "outcome": "no_source_line",
+        "note": "The entry has text but no SOURCE line."
+      },
+      {
+        "category": "Private Payer",
+        "topic": "Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=d13e2f54-a565-4052-85b6-6591109c6d10&pdistocdocslideraccess=true&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A6FCH-SW63-RRJK-B1M2-00008-00&pdcomponentid=234191&pdtocnodeidentifier=ABRAAHAAIAAB&ecomp=h2vckkk&prid=8103b2de-8693-4a81-972d-3a4d222b7fc4"
+      },
+      {
+        "category": "Private Payer",
+        "topic": "Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=47e62366-f3cf-4066-8a8b-5859fc110695&pdistocdocslideraccess=true&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A6262-65J3-GXJ9-333P-00008-00&pdcomponentid=234191&pdtocnodeidentifier=ABRAAHAAIAAC&ecomp=h2vckkk&prid=d13e2f54-a565-4052-85b6-6591109c6d10"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Consent Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://medicaid.ms.gov/wp-content/uploads/2024/05/Title-23-Part-225-Telemedicine-eff-06.01.2024.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://medicaid.ms.gov/wp-content/uploads/2024/05/Title-23-Part-225-Telemedicine-eff-06.01.2024.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://medicaid.ms.gov/wp-content/uploads/2024/05/Title-23-Part-225-Telemedicine-eff-06.01.2024.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://medicaid.ms.gov/wp-content/uploads/2024/05/Title-23-Part-225-Telemedicine-eff-06.01.2024.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=3c1225ff-2f5f-41d0-8442-6d967e1fc351&nodeid=ABRAAHAAIAAB&nodepath=%2FROOT%2FABR%2FABRAAH%2FABRAAHAAI%2FABRAAHAAIAAB&level=4&haschildren=&populated=false&title=%C2%A7+83-9-351.+Health+insurance+plans+in+Mississippi+to+provide+coverage+for+telemedicine+services%3B+definitions+%5BRepealed+effective+July+1%2C+2028%5D.&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A6FCH-SW63-RRJK-B1M2-00008-00&ecomp=6gf5kkk&prid=d666b09e-9c02-43e8-8864-b5bfedd21133"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://medicaid.ms.gov/wp-content/uploads/2024/05/Title-23-Part-225-Telemedicine-eff-06.01.2024.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://medicaid.ms.gov/wp-content/uploads/2024/05/Title-23-Part-225-Telemedicine-eff-06.01.2024.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://medicaid.ms.gov/wp-content/uploads/2024/05/Title-23-Part-225-Telemedicine-eff-06.01.2024.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=4f8a301e-c5c9-4a6d-bbde-07b727c22d06&nodeid=AAXAAJAACAAM&nodepath=%2FROOT%2FAAX%2FAAXAAJ%2FAAXAAJAAC%2FAAXAAJAACAAM&level=4&haschildren=&populated=false&title=%C2%A7+43-13-117.+Types+of+care+and+services+for+which+financial+assistance+furnished+%5BRepealed+effective+July+1%2C+2028%5D.&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A6F9V-XPY3-RRYV-90MW-00008-00&ecomp=6gf5kkk&prid=8ca2997a-b7d8-4daa-b872-8607fdfc5a1a"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SITES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://medicaid.ms.gov/wp-content/uploads/2024/05/Title-23-Part-225-Telemedicine-eff-06.01.2024.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SITES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://medicaid.ms.gov/wp-content/uploads/2024/05/Title-23-Part-225-Telemedicine-eff-06.01.2024.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SITES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://medicaid.ms.gov/wp-content/uploads/2024/05/Title-23-Part-225-Telemedicine-eff-06.01.2024.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SITES",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=4f8a301e-c5c9-4a6d-bbde-07b727c22d06&nodeid=AAXAAJAACAAM&nodepath=%2FROOT%2FAAX%2FAAXAAJ%2FAAXAAJAAC%2FAAXAAJAACAAM&level=4&haschildren=&populated=false&title=%C2%A7+43-13-117.+Types+of+care+and+services+for+which+financial+assistance+furnished+%5BRepealed+effective+July+1%2C+2028%5D.&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A6F9V-XPY3-RRYV-90MW-00008-00&ecomp=6gf5kkk&prid=8ca2997a-b7d8-4daa-b872-8607fdfc5a1a"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SITES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://medicaid.ms.gov/wp-content/uploads/2022/10/202209.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "FACILITY/TRANSMISSION FEE",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://medicaid.ms.gov/wp-content/uploads/2024/05/Title-23-Part-225-Telemedicine-eff-06.01.2024.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "FACILITY/TRANSMISSION FEE",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=3c1225ff-2f5f-41d0-8442-6d967e1fc351&nodeid=ABRAAHAAIAAB&nodepath=%2FROOT%2FABR%2FABRAAH%2FABRAAHAAI%2FABRAAHAAIAAB&level=4&haschildren=&populated=false&title=%C2%A7+83-9-351.+Health+insurance+plans+in+Mississippi+to+provide+coverage+for+telemedicine+services%3B+definitions+%5BRepealed+effective+July+1%2C+2028%5D.&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A6FCH-SW63-RRJK-B1M2-00008-00&ecomp=6gf5kkk&prid=d666b09e-9c02-43e8-8864-b5bfedd21133"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://medicaid.ms.gov/wp-content/uploads/2024/05/Title-23-Part-225-Telemedicine-eff-06.01.2024.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://medicaid.ms.gov/wp-content/uploads/2024/05/Title-23-Part-225-Telemedicine-eff-06.01.2024.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=8103b2de-8693-4a81-972d-3a4d222b7fc4&pdistocdocslideraccess=true&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A6262-65J3-GXJ9-333P-00008-00&pdcomponentid=234191&pdtocnodeidentifier=ABRAAHAAIAAC&ecomp=h2vckkk&prid=3c1225ff-2f5f-41d0-8442-6d967e1fc351"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "CONDITIONS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://medicaid.ms.gov/wp-content/uploads/2024/05/Title-23-Part-225-Telemedicine-eff-06.01.2024.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "CONDITIONS",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=98bf85ec-2ef6-4934-8bde-c6a426b23d4c&pdistocdocslideraccess=true&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2fshared%2fdocument%2fstatutes-legislation%2furn%3acontentItem%3a6262-65J3-GXJ9-333P-00008-00&pdcomponentid=234191&pdtocnodeidentifier=ABRAAHAAIAAC&ecomp=h2vckkk&prid=8103b2de-8693-4a81-972d-3a4d222b7fc4"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "CONDITIONS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://medicaid.ms.gov/wp-content/uploads/2024/05/Title-23-Part-225-Telemedicine-eff-06.01.2024.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "PROVIDER LIMITATIONS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://medicaid.ms.gov/wp-content/uploads/2024/05/Title-23-Part-225-Telemedicine-eff-06.01.2024.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "PROVIDER LIMITATIONS",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=98bf85ec-2ef6-4934-8bde-c6a426b23d4c&pdistocdocslideraccess=true&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2fshared%2fdocument%2fstatutes-legislation%2furn%3acontentItem%3a6262-65J3-GXJ9-333P-00008-00&pdcomponentid=234191&pdtocnodeidentifier=ABRAAHAAIAAC&ecomp=h2vckkk&prid=8103b2de-8693-4a81-972d-3a4d222b7fc4"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "PROVIDER LIMITATIONS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://medicaid.ms.gov/wp-content/uploads/2024/05/Title-23-Part-225-Telemedicine-eff-06.01.2024.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "OTHER RESTRICTIONS",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=98bf85ec-2ef6-4934-8bde-c6a426b23d4c&pdistocdocslideraccess=true&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2fshared%2fdocument%2fstatutes-legislation%2furn%3acontentItem%3a6262-65J3-GXJ9-333P-00008-00&pdcomponentid=234191&pdtocnodeidentifier=ABRAAHAAIAAC&ecomp=h2vckkk&prid=8103b2de-8693-4a81-972d-3a4d222b7fc4"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "OTHER RESTRICTIONS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://medicaid.ms.gov/wp-content/uploads/2024/05/Title-23-Part-225-Telemedicine-eff-06.01.2024.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "OTHER RESTRICTIONS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://medicaid.ms.gov/wp-content/uploads/2024/05/Title-23-Part-225-Telemedicine-eff-06.01.2024.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "OTHER RESTRICTIONS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://medicaid.ms.gov/wp-content/uploads/2024/05/Title-23-Part-225-Telemedicine-eff-06.01.2024.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Store and Forward",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://medicaid.ms.gov/wp-content/uploads/2024/05/Title-23-Part-225-Telemedicine-eff-06.01.2024.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Store and Forward",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://medicaid.ms.gov/wp-content/uploads/2024/05/Title-23-Part-225-Telemedicine-eff-06.01.2024.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Store and Forward",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=66e2b61c-7b46-4a06-9a75-2000e6bd94ac&pdistocdocslideraccess=true&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A6262-65J3-GXJ9-333P-00008-00&pdcomponentid=234191&pdtocnodeidentifier=ABRAAHAAIAAC&ecomp=h2vckkk&prid=a0815103-3f87-4fed-8067-4285b8a4f21d"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Store and Forward",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://medicaid.ms.gov/wp-content/uploads/2024/05/Title-23-Part-225-Telemedicine-eff-06.01.2024.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Store and Forward",
+        "subtopic": "GEOGRAPHIC LIMITS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://medicaid.ms.gov/wp-content/uploads/2024/05/Title-23-Part-225-Telemedicine-eff-06.01.2024.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Store and Forward",
+        "subtopic": "TRANSMISSION FEE",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://medicaid.ms.gov/wp-content/uploads/2024/05/Title-23-Part-225-Telemedicine-eff-06.01.2024.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Consent Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.msbo.ms.gov/wp-content/uploads/2023/01/2022Rules-and-Regs-Chap-1-to-12.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Cross State Licensing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=d7082c8f-0450-4162-9757-f811373b3be9&nodeid=ABMAAUAABAAX&nodepath=%2FROOT%2FABM%2FABMAAU%2FABMAAUAAB%2FABMAAUAABAAX&level=4&haschildren=&populated=false&title=%C2%A7+73-25-34.+Telemedicine%3B+licensing+requirements+for+practicing+medicine+across+state+lines.&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A8P6B-8682-D6RV-H39K-00008-00&ecomp=6gf5kkk&prid=063cd099-b86a-45a2-9093-ccef6eb40fdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Cross State Licensing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=a749ee64-9cd6-4b79-808b-c5d1ae2fc4f4&nodeid=ABMAAZAABAAI&nodepath=%2FROOT%2FABM%2FABMAAZ%2FABMAAZAAB%2FABMAAZAABAAI&level=4&haschildren=&populated=false&title=%C2%A7+73-31-14.+Temporary+licenses+and+practice+certificates+%5BRepealed+effective+July+1%2C+2029%5D.&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A6FGG-J3F3-RRSR-M0D3-00008-00&ecomp=6gf5kkk&prid=063cd099-b86a-45a2-9093-ccef6eb40fdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Cross State Licensing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=bb2fcf0c-3674-4d97-ba16-187dbaa4a66e&pdistocdocslideraccess=true&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A6FGG-J643-RRSS-P000-00008-00&pdcomponentid=234191&pdtocnodeidentifier=ABMAAZAABAAJ&ecomp=h2vckkk&prid=a749ee64-9cd6-4b79-808b-c5d1ae2fc4f4"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Cross State Licensing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.msbo.ms.gov/wp-content/uploads/2023/01/2022Rules-and-Regs-Chap-1-to-12.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Licensure Compacts",
+        "subtopic": null,
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://dietitianscompact.org/?page_id=10"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Licensure Compacts",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.emscompact.gov/the-commission/member-states/"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Licensure Compacts",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://otcompact.org/compact-map/"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Licensure Compacts",
+        "subtopic": null,
+        "outcome": "no_source_line",
+        "note": "The entry has text but no SOURCE line."
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Online Prescribing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=c7633ceb-c64b-4f63-bfb4-b41d68584573&nodeid=AAWAAXAACAAZ&nodepath=%2FROOT%2FAAW%2FAAWAAX%2FAAWAAXAAC%2FAAWAAXAACAAZ&level=4&haschildren=&populated=false&title=%C2%A7+41-29-137.+Prescriptions.&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A650Y-DDY3-CH1B-T0D9-00008-00&ecomp=6gf5kkk&prid=17e12858-c004-4e7e-9c0a-894684883a74"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Online Prescribing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=4760a2f7-d56e-4b88-b6b0-8b2e1ce8f640&nodeid=AAWADGAAB&nodepath=%2FROOT%2FAAW%2FAAWADG%2FAAWADGAAB&level=3&haschildren=&populated=false&title=%C2%A7+41-127-1.+Licensed+health+care+practitioners+authorized+to+provide+health+care+services+via+electronic+means%3B+standards+of+practice.&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A8P6B-83C2-D6RV-H0D1-00008-00&ecomp=6gf5kkk&prid=17e12858-c004-4e7e-9c0a-894684883a74"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Online Prescribing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=25282143-f11b-4783-942e-0e02915bba89&action=pawlinkdoc&pdcomponentid=&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A629X-60G3-GXJ9-3021-00008-00&pdtocnodeidentifier=AAWAAXAACABA&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&ecomp=h2vckkk&prid=c7633ceb-c64b-4f63-bfb4-b41d68584573"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Online Prescribing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.msbo.ms.gov/wp-content/uploads/2023/01/2022Rules-and-Regs-Chap-1-to-12.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Online Prescribing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=689c25ec-9704-4f6a-beac-81404f8f1c10&nodeid=AAWADLAAD&nodepath=%2FROOT%2FAAW%2FAAWADL%2FAAWADLAAD&level=3&haschildren=&populated=false&title=%C2%A7+41-137-5.+Authorization+to+use+medical+cannabis%3B+requirements.&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A6FDS-C1R3-RSH3-Y0PS-00008-00&ecomp=6gf5kkk&prid=17e12858-c004-4e7e-9c0a-894684883a74"
+      }
+    ]
+  },
+  "rules": {
+    "total": 71,
+    "silent": 13,
+    "by_status": {
+      "draft": 71
+    },
+    "by_rule_type": {
+      "medicaid_modality": 23,
+      "consent": 5,
+      "cross_state_licensure": 22,
+      "online_prescribing": 21
+    },
+    "quote_check": {
+      "checked": 58,
+      "passed": 58,
+      "pass_rate": 1.0
+    }
+  },
+  "answer_key": {
+    "lines": [
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Live Video",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: an allow rule for live_video. no: a deny rule for it.",
+        "cause": null
+      },
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Store-and-Forward",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: an allow rule for store_and_forward. no: a deny rule for it.",
+        "cause": "rules_do_not_answer"
+      },
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Remote Patient Monitoring",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: an allow rule for remote_patient_monitoring. no: a deny rule for it.",
+        "cause": "law_says_nothing"
+      },
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Audio Only",
+        "rule_type": "medicaid_modality",
+        "cchp": "no",
+        "ours": "silent",
+        "outcome": "agree_nothing_found",
+        "how": "yes: an allow rule for audio_only. no: a deny rule for it.",
+        "cause": null
+      },
+      {
+        "section": "PRIVATE PAYER LAW",
+        "question": "Law Exists",
+        "rule_type": "private_payer_parity",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: any private payer rule that passed the quote check.",
+        "cause": "law_not_fetched"
+      },
+      {
+        "section": "PRIVATE PAYER LAW",
+        "question": "Payment Parity",
+        "rule_type": "private_payer_parity",
+        "cchp": "no",
+        "ours": "silent",
+        "outcome": "agree_nothing_found",
+        "how": "yes: a rule that requires payment parity. no: a rule that rules it out.",
+        "cause": null
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Limited Licensure Exceptions",
+        "rule_type": "cross_state_licensure",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: an allow rule with aspect licensure_exception.",
+        "cause": null
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Consent Requirements",
+        "rule_type": "consent",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: a rule that requires consent.",
+        "cause": null
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Licensure Compacts",
+        "rule_type": "cross_state_licensure",
+        "cchp": [
+          "ASLP",
+          "CC",
+          "EMS",
+          "IMLC",
+          "NLC",
+          "OT",
+          "PSYPACT",
+          "PT"
+        ],
+        "ours": [
+          "CC",
+          "PT"
+        ],
+        "outcome": "miss",
+        "untracked": [
+          "DTC",
+          "SW"
+        ],
+        "how": "agree: our verified compact_membership rules name exactly CCHP's compacts, among the ones the extraction can name. Compacts it cannot name are listed under untracked.",
+        "cause": "rules_do_not_answer"
+      }
+    ],
+    "counts": {
+      "agree": 3,
+      "agree_nothing_found": 2,
+      "miss": 4,
+      "wrong": 0
+    },
+    "matched": 5,
+    "total": 9,
+    "caveat": "One state and at most ten lines: too few for an interval. 'agree_nothing_found' means CCHP says No and we found no rule, which is agreement by absence. Online prescribing has no answer-key line; see the automated review and the labels."
+  },
+  "labels": {
+    "sample_size": 0,
+    "labelled": 0,
+    "right": 0,
+    "wrong": 0,
+    "cannot_tell": 0,
+    "labellers": [],
+    "items": [],
+    "note": "Labels are written only by a person using the labelling page."
+  },
+  "automated_review": {
+    "kind": "automated",
+    "models": [
+      "gpt-6-luna"
+    ],
+    "distinct_rules": 53,
+    "reviewed": 53,
+    "right": 40,
+    "wrong": 13,
+    "cannot_tell": 0,
+    "by_rule_type": {
+      "medicaid_modality": {
+        "right": 12,
+        "wrong": 2,
+        "cannot_tell": 0
+      },
+      "consent": {
+        "right": 3,
+        "wrong": 1,
+        "cannot_tell": 0
+      },
+      "cross_state_licensure": {
+        "right": 11,
+        "wrong": 5,
+        "cannot_tell": 0
+      },
+      "online_prescribing": {
+        "right": 14,
+        "wrong": 5,
+        "cannot_tell": 0
+      }
+    },
+    "items": [
+      {
+        "rule_id": 5253,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The coverage and provider conditions match the source, but the stated in-force date is not established by the source shown."
+      },
+      {
+        "rule_id": 5255,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source reimburses an encounter for face-to-face telehealth provided by an RHC as a distant-site provider when Part 225 requirements are met."
+      },
+      {
+        "rule_id": 5256,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the originating-site fee, its conditions and rate, and the limit on billing an encounter visit."
+      },
+      {
+        "rule_id": 5257,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states that an originating-site RHC may not bill for an encounter visit unless it performs a separately identifiable service."
+      },
+      {
+        "rule_id": 5258,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately captures reimbursement for both site roles when the RHC appropriately provides the services and the telehealth services meet Part 225 requirements."
+      },
+      {
+        "rule_id": 5259,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears in the source, but the source says face-to-face telehealth and does not specify live video as the modality."
+      },
+      {
+        "rule_id": 5260,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word in the source, and the rule accurately summarizes the originating-site transmission fee, its Part 225 condition, and the applicable fee-for-service rate."
+      },
+      {
+        "rule_id": 5261,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source says an FQHC may not bill for an originating-site encounter visit unless a separately identifiable service is performed."
+      },
+      {
+        "rule_id": 5262,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and the rule accurately summarizes reimbursement for both sites when the FQHC appropriately provides the telehealth services that meet Part 225 requirements."
+      },
+      {
+        "rule_id": 5263,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately states that telehealth may be used for the encounter subject to the source’s purpose, timing, and practitioner requirements."
+      },
+      {
+        "rule_id": 5264,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and it requires an enrolled Medicaid provider to conduct the face-to-face encounter for it to be reimbursed."
+      },
+      {
+        "rule_id": 5267,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source bars an FQHC from billing an encounter visit in the originating-site telehealth provision unless a separately identifiable service is performed."
+      },
+      {
+        "rule_id": 5269,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and the rule accurately states that an RHC acting as the originating site may not bill for an encounter visit without a separately identifiable service when the telehealth requirements in Part 225 are met."
+      },
+      {
+        "rule_id": 5274,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source says an FQHC may not bill for an encounter visit unless a separately identifiable service is performed for telehealth services subject to Part 225."
+      },
+      {
+        "rule_id": 5275,
+        "rule_type": "consent",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source says the provider “should” obtain consent, while the rule classifies this as a requirement."
+      },
+      {
+        "rule_id": 5276,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states that discussing the diagnosis and the risks and benefits of treatment options to obtain informed consent is an element of the required physician-patient relationship for telemedicine."
+      },
+      {
+        "rule_id": 5278,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and it requires written, informed consent at initial contact and before telehealth services from the patient or an appropriate person authorized to make treatment decisions."
+      },
+      {
+        "rule_id": 5279,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and the rule accurately summarizes the informed-consent requirements for telehealth physical therapy."
+      },
+      {
+        "rule_id": 5280,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and Rule 5.1 defines providers as physicians or physician assistants with an unrestricted Mississippi license while Rule 5.2 requires a valid Mississippi license for telemedicine in Mississippi."
+      },
+      {
+        "rule_id": 5281,
+        "rule_type": "cross_state_licensure",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source only says the interpretation is not telemedicine under the stated conditions and does not itself grant a licensure exception or affirmatively authorize the physician to interpret the studies."
+      },
+      {
+        "rule_id": 5282,
+        "rule_type": "cross_state_licensure",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule covers counseling and omits people providing supervision services, whom the source also subjects to these requirements."
+      },
+      {
+        "rule_id": 5283,
+        "rule_type": "cross_state_licensure",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears in the source, but the rule omits the separate requirement to be authorized by law to practice in another jurisdiction where the patient is physically present or domiciled."
+      },
+      {
+        "rule_id": 5285,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word in the source, which requires each provider entity or organization offering telehealth services in Mississippi to register before providing them."
+      },
+      {
+        "rule_id": 5286,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and the rule accurately captures who must apply, what the application must describe, and that proprietary information may be requested but is not required for approval."
+      },
+      {
+        "rule_id": 5287,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states that a registering entity must submit the Secretary of State form at registration, in addition to its application, as evidence of its registration to conduct business in Mississippi."
+      },
+      {
+        "rule_id": 5288,
+        "rule_type": "cross_state_licensure",
+        "verdict": "wrong",
+        "quote_in_source": false,
+        "rule_matches_source": true,
+        "reason": "The rule matches Rule 6.4.3, but the quote omits the source’s opening word “Should.”"
+      },
+      {
+        "rule_id": 5289,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and the rule accurately states that the telehealth provider’s registration certificate is for the entity listed on the application and is not transferable."
+      },
+      {
+        "rule_id": 5290,
+        "rule_type": "cross_state_licensure",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source requires written notice within 10 calendar days of the address change, a deadline the rule omits."
+      },
+      {
+        "rule_id": 5291,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and in the telehealth registration context “the Department” refers to the Mississippi State Department of Health, Office of Licensure."
+      },
+      {
+        "rule_id": 5292,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and Rule 6.4.5 requires each registered entity seeking renewal to submit a completed and signed renewal application."
+      },
+      {
+        "rule_id": 5293,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quoted text appears verbatim in the source and establishes a $50 initial registration fee for businesses performing telemedicine services in the state."
+      },
+      {
+        "rule_id": 5294,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and it establishes a $50 fee for businesses performing telemedicine services in Mississippi to report changes to their initial registration information."
+      },
+      {
+        "rule_id": 5296,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and Mississippi is included in the source’s list of member states."
+      },
+      {
+        "rule_id": 5300,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, which lists Mississippi among the member states and says the 38 member states are actively issuing and accepting compact privileges."
+      },
+      {
+        "rule_id": 5302,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the source requires a valid physician-patient relationship to practice telemedicine, with the listed elements and provider licensing conditions applying to telemedicine prescribing."
+      },
+      {
+        "rule_id": 5303,
+        "rule_type": "online_prescribing",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source states a general telemedicine examination requirement for medical care, not an online-prescribing-specific rule."
+      },
+      {
+        "rule_id": 5304,
+        "rule_type": "online_prescribing",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source states a telemedicine examination and interaction requirement, not an online-prescribing rule."
+      },
+      {
+        "rule_id": 5305,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately reflects the source’s allowance for audio-only interaction when medically appropriate and its examination requirements."
+      },
+      {
+        "rule_id": 5307,
+        "rule_type": "online_prescribing",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears in the source, but the rule misclassifies a telemedicine examination provision as an online-prescribing rule and omits that the examination is required before diagnosis and treatment."
+      },
+      {
+        "rule_id": 5308,
+        "rule_type": "online_prescribing",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source states a general telemedicine examination requirement, not an online-prescribing-specific rule or denial of prescribing."
+      },
+      {
+        "rule_id": 5309,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately restates the requirement for a physician to obtain a thorough medical history and conduct a physical examination, mental examination, or both before prescribing medication."
+      },
+      {
+        "rule_id": 5310,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and the rule accurately summarizes its standard-of-care and possible disciplinary consequences for prescribing based solely on answers to questions to someone the physician has never met."
+      },
+      {
+        "rule_id": 5311,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately reflects the permission and the relevant limits and conditions stated in the source."
+      },
+      {
+        "rule_id": 5312,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and the rule accurately summarizes the physician’s responsibility under the same Rule 1.9 requirements."
+      },
+      {
+        "rule_id": 5313,
+        "rule_type": "online_prescribing",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule omits the source’s additional restriction that medication refills may not be issued without a follow-up visit with the physician."
+      },
+      {
+        "rule_id": 5314,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and Rule 5.9 states that medication refills may not be issued without a follow-up visit with the physician in its automated-dispensary provisions."
+      },
+      {
+        "rule_id": 5315,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and it establishes that any system using an automated dispensary must advise patients of their right to choose where their medications are filled."
+      },
+      {
+        "rule_id": 5316,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately states that these telemedicine systems are subject to both boards’ oversight and cannot operate until both approve them."
+      },
+      {
+        "rule_id": 5317,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately states the 30-day evaluation requirement and permitted evaluation methods for in-home hospice patients."
+      },
+      {
+        "rule_id": 5318,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quoted text appears in the source, and it bars prescriptions for controlled substances, legend drugs, and other medications outside a valid licensee-patient relationship while allowing appropriate telemedicine for the history and physical examination."
+      },
+      {
+        "rule_id": 5319,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately describes the telemedicine example while preserving the valid-relationship and initial-encounter/interval requirements."
+      },
+      {
+        "rule_id": 5320,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, which permits the history and physical examination element of a valid licensee-patient relationship to be accomplished through appropriate telemedicine and identifies it as one element of that relationship."
+      },
+      {
+        "rule_id": 5321,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and the rule accurately states the requirements for licensees with prescriptive authority, including the examination steps and the permitted use of appropriate telemedicine."
+      }
+    ],
+    "note": "A second model, different from the one that wrote the rules, checked each distinct rule against the stored law. This is an automated check, not a human review."
+  },
+  "human_approval": {
+    "distinct_rules": 53,
+    "approved": 40,
+    "approved_in_one_step": 40,
+    "rejected": 0,
+    "not_reviewed": 13,
+    "reviewers": [
+      "Aditya Kanbargi"
+    ],
+    "note": "Approvals are written only by a person using the rule review page."
+  },
+  "runs": [
+    {
+      "run_id": 32,
+      "started_at": "2026-11-27T10:22:25.027985+00:00",
+      "model": "gpt-6.2-sol",
+      "prompt_version": "v4",
+      "rules": 71,
+      "distinct_quoted_rules": 53,
+      "quotes_checked": 58,
+      "quotes_found_word_for_word": 58,
+      "answer_key_matched": 5,
+      "answer_key_wrong": 0,
+      "answer_key_total": 9,
+      "review_reviewed": 53,
+      "review_right": 40,
+      "review_wrong": 13,
+      "review_cannot_tell": 0,
+      "cost_usd": 0.56516
+    }
+  ]
+}

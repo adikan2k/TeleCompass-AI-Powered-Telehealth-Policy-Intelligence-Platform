@@ -1,0 +1,38 @@
+{
+  "slug": "harbor-lane",
+  "name": "Harbor Lane Mental Health",
+  "invented": true,
+  "about": "An invented telehealth practice based in New York. Its psychiatrists and counselors see adults by video and phone, and it is weighing which states to open next.",
+  "home_state": "NY",
+  "states": ["NY", "NJ", "CT", "PA", "MA", "FL", "TX", "CA"],
+  "visits": [
+    {
+      "key": "first_evaluation",
+      "label": "First psychiatric evaluation by live video, billed to Medicaid, by a psychiatrist licensed only in New York",
+      "profession": "psychiatrist",
+      "licensed": "home_state_only",
+      "modality": "live_video",
+      "payer": "medicaid",
+      "service_category": "behavioral_health"
+    },
+    {
+      "key": "phone_therapy",
+      "label": "Weekly therapy by phone, billed to a private plan, by a counselor licensed in the patient's state",
+      "profession": "counselor",
+      "licensed": "patient_state",
+      "modality": "audio_only",
+      "payer": "private",
+      "service_category": "behavioral_health"
+    },
+    {
+      "key": "stimulant_renewal",
+      "label": "Renewing an ADHD stimulant (Schedule II) by live video, private plan, by a psychiatrist licensed in the patient's state",
+      "profession": "psychiatrist",
+      "licensed": "patient_state",
+      "modality": "live_video",
+      "payer": "private",
+      "service_category": "behavioral_health",
+      "prescription": "II"
+    }
+  ]
+}

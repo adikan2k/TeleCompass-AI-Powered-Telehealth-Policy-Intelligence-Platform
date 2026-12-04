@@ -1,0 +1,1189 @@
+{
+  "jurisdiction": "maine",
+  "generated_at": "2026-12-04T01:44:00.074163+00:00",
+  "not_legal_advice": "Not legal advice. Sources last fetched 2026-11-27.",
+  "run": {
+    "id": 28,
+    "model": "gpt-6.2-sol",
+    "prompt_version": "v4",
+    "started_at": "2026-11-27T10:21:10.757852+00:00",
+    "cap_usd": 5.0,
+    "parse_run_id": 24
+  },
+  "cost": {
+    "model_calls": 72,
+    "failed_calls": 0,
+    "input_tokens": 231531,
+    "cached_tokens": 32396,
+    "output_tokens": 36980,
+    "cost_usd": 0.192641
+  },
+  "entries": {
+    "in_scope": 110,
+    "by_outcome": {
+      "no_source_line": 2,
+      "source_not_fetched": 79,
+      "silent_no_reference": 3,
+      "rules": 17,
+      "silent_model": 9
+    },
+    "sources_cut_to_fit": 0,
+    "without_rules": [
+      {
+        "category": "Private Payer",
+        "topic": "Parity",
+        "subtopic": "PAYMENT PARITY",
+        "outcome": "no_source_line",
+        "note": "The entry has text but no SOURCE line."
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Consent Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Consent Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Consent Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/dhhs/oms/providers/provider-bulletins/interprofessional-codes-medication-management-providers-2023-11-13"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/dhhs/oms/providers/provider-bulletins/text-messaging-not-accepted-method-substantive-contact-section-13-targeted-case-management"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/dhhs/oms/providers/provider-bulletins/billing-reminder-when-services-are-rendered-telehealth-2025-12-02"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/dhhs/oms/providers/provider-bulletins/billing-reminder-when-services-are-rendered-telehealth-2025-09-09"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/dhhs/oms/providers/provider-bulletins/reminder-providers-delivering-services-telehealth-2025-05-05"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/dhhs/oms/providers/provider-bulletins/telehealth-service-reminder-2026-01-29"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/dhhs/oms/providers/provider-bulletins/providers-section-17-services-telehealth-clarification-2024-12-09"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/dhhs/oms/providers/provider-bulletins/board-certified-behavior-analyst-bcba-and-telehealth-guidance-section-28-providers-2024-12"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/dhhs/oms/providers/provider-bulletins/providers-section-17-services-telehealth-clarification-2025-02-03"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/dhhs/oms/providers/provider-bulletins/mainecare-notice-agency-waiver-renewal-mainecare-benefits-manual-section-18-home-and"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/dhhs/oms/providers/provider-bulletins/reminder-providers-delivering-services-telehealth-2025-05-05"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/dhhs/oms/providers/provider-bulletins/telehealth-service-reminder-2026-01-29"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/dhhs/oms/providers/provider-bulletins/interprofessional-codes-medication-management-providers-2023-11-13"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/dhhs/oms/providers/provider-bulletins/electronic-visit-verification-evv-place-service-reminders-2022-09-26"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SITES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm; failed: https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2023-11/Chapter%20I%2C%20Section%204%20Adopted.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SITES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/dhhs/oms/providers/provider-bulletins/telehealth-service-reminder-2026-01-29"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SITES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/dhhs/oms/providers/provider-bulletins/electronic-visit-verification-evv-place-service-reminders-2022-09-26"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "FACILITY/TRANSMISSION FEE",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm; failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "CONDITIONS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm; failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "CONDITIONS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "PROVIDER LIMITATIONS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "PROVIDER LIMITATIONS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "OTHER RESTRICTIONS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "OTHER RESTRICTIONS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Remote Patient Monitoring",
+        "subtopic": "OTHER RESTRICTIONS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Store and Forward",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Store and Forward",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Store and Forward",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/cec/rules/10/ch101.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Store and Forward",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/dhhs/oms/providers/provider-bulletins/interprofessional-codes-medication-management-providers-2023-11-13"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Consent Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/rulemaking/agency-rules/department-professional-and-financial-regulation-rules#373"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Consent Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/rulemaking/agency-rules/department-professional-and-financial-regulation-rules#373"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Consent Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/rulemaking/agency-rules/department-professional-and-financial-regulation-rules#373"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Consent Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/rulemaking/agency-rules/department-professional-and-financial-regulation-rules#373"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Cross State Licensing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: http://legislature.maine.gov/legis/statutes/32/title32sec3300-D.html"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Cross State Licensing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/rulemaking/agency-rules/department-professional-and-financial-regulation-rules#373"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Cross State Licensing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/rulemaking/agency-rules/department-professional-and-financial-regulation-rules#373"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Cross State Licensing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/rulemaking/agency-rules/department-professional-and-financial-regulation-rules#373"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Cross State Licensing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/rulemaking/agency-rules/department-professional-and-financial-regulation-rules#373"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Cross State Licensing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/rulemaking/agency-rules/department-professional-and-financial-regulation-rules#373"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Licensure Compacts",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://otcompact.gov/compact-map/"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Licensure Compacts",
+        "subtopic": null,
+        "outcome": "no_source_line",
+        "note": "The entry has text but no SOURCE line."
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Online Prescribing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/rulemaking/agency-rules/department-professional-and-financial-regulation-rules#373"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Online Prescribing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/rulemaking/agency-rules/department-professional-and-financial-regulation-rules#373"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Online Prescribing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.maine.gov/sos/rulemaking/agency-rules/department-professional-and-financial-regulation-rules#373"
+      }
+    ]
+  },
+  "rules": {
+    "total": 75,
+    "silent": 12,
+    "by_status": {
+      "draft": 75
+    },
+    "by_rule_type": {
+      "medicaid_modality": 16,
+      "private_payer_parity": 33,
+      "consent": 6,
+      "cross_state_licensure": 16,
+      "online_prescribing": 4
+    },
+    "quote_check": {
+      "checked": 63,
+      "passed": 63,
+      "pass_rate": 1.0
+    }
+  },
+  "answer_key": {
+    "lines": [
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Live Video",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: an allow rule for live_video. no: a deny rule for it.",
+        "cause": null
+      },
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Store-and-Forward",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: an allow rule for store_and_forward. no: a deny rule for it.",
+        "cause": "law_says_nothing"
+      },
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Remote Patient Monitoring",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: an allow rule for remote_patient_monitoring. no: a deny rule for it.",
+        "cause": "rules_do_not_answer"
+      },
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Audio Only",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: an allow rule for audio_only. no: a deny rule for it.",
+        "cause": "law_not_fetched"
+      },
+      {
+        "section": "PRIVATE PAYER LAW",
+        "question": "Law Exists",
+        "rule_type": "private_payer_parity",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: any private payer rule that passed the quote check.",
+        "cause": null
+      },
+      {
+        "section": "PRIVATE PAYER LAW",
+        "question": "Payment Parity",
+        "rule_type": "private_payer_parity",
+        "cchp": "no",
+        "ours": "silent",
+        "outcome": "agree_nothing_found",
+        "how": "yes: a rule that requires payment parity. no: a rule that rules it out.",
+        "cause": null
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Limited Licensure Exceptions",
+        "rule_type": "cross_state_licensure",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: an allow rule with aspect licensure_exception.",
+        "cause": null
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Consent Requirements",
+        "rule_type": "consent",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: a rule that requires consent.",
+        "cause": null
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Licensure Compacts",
+        "rule_type": "cross_state_licensure",
+        "cchp": [
+          "ASLP",
+          "CC",
+          "IMLC",
+          "NLC",
+          "OT",
+          "PSYPACT",
+          "PT"
+        ],
+        "ours": [
+          "CC",
+          "PSYPACT"
+        ],
+        "outcome": "miss",
+        "untracked": [
+          "DDH",
+          "PA",
+          "SW"
+        ],
+        "how": "agree: our verified compact_membership rules name exactly CCHP's compacts, among the ones the extraction can name. Compacts it cannot name are listed under untracked.",
+        "cause": "rules_do_not_answer"
+      }
+    ],
+    "counts": {
+      "agree": 4,
+      "agree_nothing_found": 1,
+      "miss": 4,
+      "wrong": 0
+    },
+    "matched": 5,
+    "total": 9,
+    "caveat": "One state and at most ten lines: too few for an interval. 'agree_nothing_found' means CCHP says No and we found no rule, which is agreement by absence. Online prescribing has no answer-key line; see the automated review and the labels."
+  },
+  "labels": {
+    "sample_size": 0,
+    "labelled": 0,
+    "right": 0,
+    "wrong": 0,
+    "cannot_tell": 0,
+    "labellers": [],
+    "items": [],
+    "note": "Labels are written only by a person using the labelling page."
+  },
+  "automated_review": {
+    "kind": "automated",
+    "models": [
+      "gpt-6-luna"
+    ],
+    "distinct_rules": 46,
+    "reviewed": 46,
+    "right": 39,
+    "wrong": 7,
+    "cannot_tell": 0,
+    "by_rule_type": {
+      "private_payer_parity": {
+        "right": 20,
+        "wrong": 5,
+        "cannot_tell": 0
+      },
+      "consent": {
+        "right": 3,
+        "wrong": 1,
+        "cannot_tell": 0
+      },
+      "medicaid_modality": {
+        "right": 5,
+        "wrong": 0,
+        "cannot_tell": 0
+      },
+      "cross_state_licensure": {
+        "right": 9,
+        "wrong": 1,
+        "cannot_tell": 0
+      },
+      "online_prescribing": {
+        "right": 2,
+        "wrong": 0,
+        "cannot_tell": 0
+      }
+    },
+    "items": [
+      {
+        "rule_id": 4414,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately captures the coverage condition and provider-practice requirements in the source."
+      },
+      {
+        "rule_id": 4415,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately states the requirement that coverage for telehealth services be determined consistently with coverage for in-person services."
+      },
+      {
+        "rule_id": 4416,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule restates the same prohibition and conditions for carriers."
+      },
+      {
+        "rule_id": 4417,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states that a carrier may impose telehealth cost sharing only up to the amount applicable to a comparable in-person service."
+      },
+      {
+        "rule_id": 4418,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately paraphrases the prohibition on excluding a health care service from coverage solely because it is provided only through telehealth when telehealth is appropriate."
+      },
+      {
+        "rule_id": 4419,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately summarizes subsection 3’s coverage requirements while noting that other applicable provisions of the section still apply."
+      },
+      {
+        "rule_id": 4420,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states that prior authorization for telehealth is permitted only when required for the corresponding covered service."
+      },
+      {
+        "rule_id": 4421,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and it states that an in-person consultation before telehealth services is not required, matching the rule."
+      },
+      {
+        "rule_id": 4422,
+        "rule_type": "private_payer_parity",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source applies the no-geography limitation rule to coverage for medically necessary telehealth services subject to the section’s requirements, while the rule states it without those limits."
+      },
+      {
+        "rule_id": 4423,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately states the carrier’s requirement for a clinical evaluation before a covered prescription is written, either in person or through telehealth."
+      },
+      {
+        "rule_id": 4424,
+        "rule_type": "private_payer_parity",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule omits §3’s overarching requirements that the service be medically necessary and meet the conditions in subsections A through G."
+      },
+      {
+        "rule_id": 4425,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the restriction on carriers when the provider’s scope of practice includes prescribing medication."
+      },
+      {
+        "rule_id": 4426,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately summarizes the coverage requirement and its conditions."
+      },
+      {
+        "rule_id": 4427,
+        "rule_type": "private_payer_parity",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule omits the source’s limitation that the prohibition applies as a condition of coverage under this section."
+      },
+      {
+        "rule_id": 4428,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately captures its coverage condition and provider-licensure requirements."
+      },
+      {
+        "rule_id": 4430,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately states that a carrier may not deny telehealth coverage when the enrollee is eligible and the service is medically appropriate."
+      },
+      {
+        "rule_id": 4432,
+        "rule_type": "private_payer_parity",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule omits that the prohibition applies to a carrier offering a health plan in Maine."
+      },
+      {
+        "rule_id": 4433,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word in the source, and the rule accurately summarizes the coverage duty and subsection 3 requirements."
+      },
+      {
+        "rule_id": 4434,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states that prior authorization for telehealth services is limited to cases where it is required for the corresponding covered health care service."
+      },
+      {
+        "rule_id": 4435,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately states that an in-person consultation before telehealth services is not required."
+      },
+      {
+        "rule_id": 4441,
+        "rule_type": "private_payer_parity",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule adds a private-payer limitation that the cited provision does not state."
+      },
+      {
+        "rule_id": 4442,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately captures the restriction on additional credentialing or prior approval requirements and its exception."
+      },
+      {
+        "rule_id": 4444,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states that a carrier may provide telehealth coverage consistent with Medicare’s policy for interprofessional Internet consultations."
+      },
+      {
+        "rule_id": 4445,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word in the source, and the rule accurately states the carrier’s permissive authority and the conditions for providing coverage."
+      },
+      {
+        "rule_id": 4446,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states that telehealth availability cannot be considered when demonstrating a carrier’s network adequacy under the cited provisions."
+      },
+      {
+        "rule_id": 4447,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source defines a patient as a MaineCare member, so the rule preserves the consent permission and its scope."
+      },
+      {
+        "rule_id": 4448,
+        "rule_type": "consent",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule omits that consent may be obtained verbally, electronically, or in writing."
+      },
+      {
+        "rule_id": 4449,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the consent requirement, eligible facilities, services, emergency conditions, and permitted consent methods."
+      },
+      {
+        "rule_id": 4450,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the statute requires rules to allow covered group therapy through telehealth, which includes real-time interactive video encounters."
+      },
+      {
+        "rule_id": 4451,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states that rules must allow some covered MaineCare case management through telehealth without risk-of-hospitalization or emergency-room criteria; telehealth includes synchronous video encounters."
+      },
+      {
+        "rule_id": 4452,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source bars eligibility criteria for telemonitoring from requiring a certain number of related emergency room visits or hospitalizations."
+      },
+      {
+        "rule_id": 4453,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately summarizes the risk-documentation criterion and paragraph E’s exception for covered case management services."
+      },
+      {
+        "rule_id": 4457,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the telemonitoring documentation criterion and the case-management exception for MaineCare members."
+      },
+      {
+        "rule_id": 4464,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states that consent is required but may be obtained verbally, electronically, or in writing during a defined public health emergency."
+      },
+      {
+        "rule_id": 4467,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and the rule accurately describes the exemption and its conditions for ordering home health care services for a Maine resident."
+      },
+      {
+        "rule_id": 4468,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately restates the restriction on physicians acting under subsection 2, including the exception for care expressly outlined in the section."
+      },
+      {
+        "rule_id": 4469,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule captures the director’s discretionary waiver authority and its consultation, applicant, hardship, case-by-case, and proficiency conditions."
+      },
+      {
+        "rule_id": 4470,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule captures the director’s discretionary, case-by-case waiver authority and the consultation, hardship, applicant, and fee limitations stated in the source."
+      },
+      {
+        "rule_id": 4471,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately captures the office’s discretionary authority, eligible applicants, and conditions for provisional licenses, subject to the stated governing-law exception."
+      },
+      {
+        "rule_id": 4472,
+        "rule_type": "cross_state_licensure",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The rule accurately summarizes the endorsement process and its conditions but omits the separate requirement that the office and its boards and commissions adopt implementing rules."
+      },
+      {
+        "rule_id": 4474,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, which lists Maine as a member and says that currently only the specified Arizona, Minnesota, and Ohio licensees can apply for the listed practice privileges."
+      },
+      {
+        "rule_id": 4478,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word in the source, which lists Maine as a member and describes the privilege and practice-law conditions stated in the rule."
+      },
+      {
+        "rule_id": 4479,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source enacts the compact, which regulates cross-state telepsychology practice by psychologists subject to the compact’s conditions."
+      },
+      {
+        "rule_id": 4480,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, which lists Maine under enacted legislation and says enacted-legislation states are not yet issuing or accepting compact privileges."
+      },
+      {
+        "rule_id": 4482,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately states the restriction on carriers’ telehealth prescribing requirements."
+      },
+      {
+        "rule_id": 4483,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately restates the carrier’s requirement for a clinical evaluation before a covered prescription is written."
+      }
+    ],
+    "note": "A second model, different from the one that wrote the rules, checked each distinct rule against the stored law. This is an automated check, not a human review."
+  },
+  "human_approval": {
+    "distinct_rules": 46,
+    "approved": 39,
+    "approved_in_one_step": 39,
+    "rejected": 0,
+    "not_reviewed": 7,
+    "reviewers": [
+      "Aditya Kanbargi"
+    ],
+    "note": "Approvals are written only by a person using the rule review page."
+  },
+  "runs": [
+    {
+      "run_id": 28,
+      "started_at": "2026-11-27T10:21:10.757852+00:00",
+      "model": "gpt-6.2-sol",
+      "prompt_version": "v4",
+      "rules": 75,
+      "distinct_quoted_rules": 46,
+      "quotes_checked": 63,
+      "quotes_found_word_for_word": 63,
+      "answer_key_matched": 5,
+      "answer_key_wrong": 0,
+      "answer_key_total": 9,
+      "review_reviewed": 46,
+      "review_right": 39,
+      "review_wrong": 7,
+      "review_cannot_tell": 0,
+      "cost_usd": 0.192641
+    }
+  ]
+}

@@ -1,0 +1,1190 @@
+{
+  "jurisdiction": "missouri",
+  "generated_at": "2026-12-04T01:44:00.074163+00:00",
+  "not_legal_advice": "Not legal advice. Sources last fetched 2026-11-27.",
+  "run": {
+    "id": 33,
+    "model": "gpt-6.2-sol",
+    "prompt_version": "v4",
+    "started_at": "2026-11-27T10:22:30.324840+00:00",
+    "cap_usd": 5.0,
+    "parse_run_id": 30
+  },
+  "cost": {
+    "model_calls": 193,
+    "failed_calls": 0,
+    "input_tokens": 1013900,
+    "cached_tokens": 115878,
+    "output_tokens": 87036,
+    "cost_usd": 0.884602
+  },
+  "entries": {
+    "in_scope": 114,
+    "by_outcome": {
+      "source_not_fetched": 18,
+      "silent_no_reference": 2,
+      "no_source_line": 1,
+      "rules": 39,
+      "silent_model": 54
+    },
+    "sources_cut_to_fit": 20,
+    "without_rules": [
+      {
+        "category": "Medicaid",
+        "topic": "Consent Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://dss.mo.gov/media/pdf/telemedicine-billing-presentation"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://dss.mo.gov/mhd/providers/pages/provtips.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://dss.mo.gov/media/pdf/comprehensive-substance-treatment-and-rehabilitation"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://dss.mo.gov/mhd/providers/files/telemedicine-overview.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://dss.mo.gov/mhd/providers/pages/hot-tips-2022.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://dss.mo.gov/media/pdf/telemedicine-billing-presentation"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://dss.mo.gov/mhd/providers/pages/hot-tips-2022.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://dss.mo.gov/media/pdf/comprehensive-substance-treatment-and-rehabilitation"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://dss.mo.gov/media/pdf/telemedicine-billing-presentation"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://dss.mo.gov/mhd/providers/pages/hot-tips-2022.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://dss.mo.gov/media/pdf/telemedicine-billing-presentation"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SITES",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://dss.mo.gov/media/pdf/telemedicine-billing-presentation"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SITES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://dss.mo.gov/mhd/providers/files/telemedicine-overview.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "FACILITY/TRANSMISSION FEE",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://dss.mo.gov/media/pdf/telemedicine-billing-presentation"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "FACILITY/TRANSMISSION FEE",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://dss.mo.gov/mhd/providers/pages/hot-tips-2022.htm"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "FACILITY/TRANSMISSION FEE",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://dss.mo.gov/mhd/providers/files/telemedicine-overview.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Licensure Compacts",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.emscompact.gov/the-commission/member-states/"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Licensure Compacts",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://otcompact.gov/compact-map/"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Licensure Compacts",
+        "subtopic": null,
+        "outcome": "no_source_line",
+        "note": "The entry has text but no SOURCE line."
+      }
+    ]
+  },
+  "rules": {
+    "total": 171,
+    "silent": 56,
+    "by_status": {
+      "draft": 166,
+      "unverified": 5
+    },
+    "by_rule_type": {
+      "medicaid_modality": 77,
+      "private_payer_parity": 23,
+      "consent": 6,
+      "cross_state_licensure": 42,
+      "online_prescribing": 23
+    },
+    "quote_check": {
+      "checked": 115,
+      "passed": 110,
+      "pass_rate": 0.9565
+    }
+  },
+  "answer_key": {
+    "lines": [
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Live Video",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: an allow rule for live_video. no: a deny rule for it.",
+        "cause": "rules_do_not_answer"
+      },
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Store-and-Forward",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: an allow rule for store_and_forward. no: a deny rule for it.",
+        "cause": null
+      },
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Remote Patient Monitoring",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: an allow rule for remote_patient_monitoring. no: a deny rule for it.",
+        "cause": null
+      },
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Audio Only",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: an allow rule for audio_only. no: a deny rule for it.",
+        "cause": "law_says_nothing"
+      },
+      {
+        "section": "PRIVATE PAYER LAW",
+        "question": "Law Exists",
+        "rule_type": "private_payer_parity",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: any private payer rule that passed the quote check.",
+        "cause": null
+      },
+      {
+        "section": "PRIVATE PAYER LAW",
+        "question": "Payment Parity",
+        "rule_type": "private_payer_parity",
+        "cchp": "no",
+        "ours": "silent",
+        "outcome": "agree_nothing_found",
+        "how": "yes: a rule that requires payment parity. no: a rule that rules it out.",
+        "cause": null
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Limited Licensure Exceptions",
+        "rule_type": "cross_state_licensure",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: an allow rule with aspect licensure_exception.",
+        "cause": null
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Consent Requirements",
+        "rule_type": "consent",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: a rule that requires consent.",
+        "cause": null
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Licensure Compacts",
+        "rule_type": "cross_state_licensure",
+        "cchp": [
+          "ASLP",
+          "CC",
+          "EMS",
+          "IMLC",
+          "NLC",
+          "OT",
+          "PSYPACT",
+          "PT"
+        ],
+        "ours": [
+          "CC",
+          "PT"
+        ],
+        "outcome": "miss",
+        "untracked": [
+          "AT",
+          "DLC",
+          "PA",
+          "SW"
+        ],
+        "how": "agree: our verified compact_membership rules name exactly CCHP's compacts, among the ones the extraction can name. Compacts it cannot name are listed under untracked.",
+        "cause": "rules_do_not_answer"
+      }
+    ],
+    "counts": {
+      "agree": 5,
+      "agree_nothing_found": 1,
+      "miss": 3,
+      "wrong": 0
+    },
+    "matched": 6,
+    "total": 9,
+    "caveat": "One state and at most ten lines: too few for an interval. 'agree_nothing_found' means CCHP says No and we found no rule, which is agreement by absence. Online prescribing has no answer-key line; see the automated review and the labels."
+  },
+  "labels": {
+    "sample_size": 0,
+    "labelled": 0,
+    "right": 0,
+    "wrong": 0,
+    "cannot_tell": 0,
+    "labellers": [],
+    "items": [],
+    "note": "Labels are written only by a person using the labelling page."
+  },
+  "automated_review": {
+    "kind": "automated",
+    "models": [
+      "gpt-6-luna"
+    ],
+    "distinct_rules": 100,
+    "reviewed": 100,
+    "right": 70,
+    "wrong": 30,
+    "cannot_tell": 0,
+    "by_rule_type": {
+      "private_payer_parity": {
+        "right": 12,
+        "wrong": 5,
+        "cannot_tell": 0
+      },
+      "consent": {
+        "right": 2,
+        "wrong": 3,
+        "cannot_tell": 0
+      },
+      "medicaid_modality": {
+        "right": 17,
+        "wrong": 8,
+        "cannot_tell": 0
+      },
+      "cross_state_licensure": {
+        "right": 27,
+        "wrong": 8,
+        "cannot_tell": 0
+      },
+      "online_prescribing": {
+        "right": 12,
+        "wrong": 6,
+        "cannot_tell": 0
+      }
+    },
+    "items": [
+      {
+        "rule_id": 5323,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately combines the coverage protections with the stated network and supplemental-policy limitations."
+      },
+      {
+        "rule_id": 5324,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the network limitation permission and the section’s supplemental-policy exclusions."
+      },
+      {
+        "rule_id": 5325,
+        "rule_type": "private_payer_parity",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule adds a “private” limitation that the source does not state and omits the source’s scope for plans delivered, issued, continued, or renewed in Missouri on or after January 1, 2014."
+      },
+      {
+        "rule_id": 5326,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the exception, the related reimbursement duty, and the section’s supplemental-policy exclusions."
+      },
+      {
+        "rule_id": 5327,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the parity requirement subject to the section’s listed exclusions."
+      },
+      {
+        "rule_id": 5328,
+        "rule_type": "private_payer_parity",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule adds a “private” limitation that the source does not state. "
+      },
+      {
+        "rule_id": 5329,
+        "rule_type": "private_payer_parity",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears word for word, but the rule classifies the payer as private while the source identifies the plan as Missouri’s Consolidated Health Care Plan."
+      },
+      {
+        "rule_id": 5330,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word in the source, and the rule accurately states the HSA Plan coverage and its deductible and IRS-guidance conditions."
+      },
+      {
+        "rule_id": 5331,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quoted sentence appears verbatim, and the rule accurately summarizes the coverage prohibition and stated qualifications."
+      },
+      {
+        "rule_id": 5332,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the exclusion prohibition and the network and supplemental-policy qualifications shown in the source."
+      },
+      {
+        "rule_id": 5335,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in subsection 5, and the rule accurately states that parity requirement and the supplemental-policy exclusions in subsection 10."
+      },
+      {
+        "rule_id": 5336,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately captures the equal-treatment requirement and the stated supplemental-policy exception."
+      },
+      {
+        "rule_id": 5337,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the utilization-review provision and the section’s exclusion for supplemental policies."
+      },
+      {
+        "rule_id": 5339,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately restates the physical-presence provision and the section’s listed supplemental-policy exclusions."
+      },
+      {
+        "rule_id": 5340,
+        "rule_type": "private_payer_parity",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears in the source, but the source applies the provision to members under the named plans and does not establish the rule’s added “state members” or “private payer” characterization."
+      },
+      {
+        "rule_id": 5341,
+        "rule_type": "private_payer_parity",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, and the coverage statement matches the listed plans, but the rule labels MCHCP a private payer even though the source identifies it as the Missouri Consolidated Health Care Plan."
+      },
+      {
+        "rule_id": 5344,
+        "rule_type": "private_payer_parity",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the source excludes these fees for the named plans while allowing coverage only when expressly stated and to the extent expressly provided."
+      },
+      {
+        "rule_id": 5346,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately states the required prior parental or guardian authorization and its required duration and scope."
+      },
+      {
+        "rule_id": 5354,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule preserves the source’s coverage and condition for services provided via telemedicine."
+      },
+      {
+        "rule_id": 5356,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source assigns the reimbursement duty to the department of social services, not to MO HealthNet."
+      },
+      {
+        "rule_id": 5357,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule adds conditions and coverage details that the quoted reimbursement provision does not establish, and the omitted text is insufficient to verify them."
+      },
+      {
+        "rule_id": 5370,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and it states that a telemedicine service must meet the same standard of care as an in-person service and must not be provided if that standard cannot be met."
+      },
+      {
+        "rule_id": 5371,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately states the school telemedicine authorization requirements in the source."
+      },
+      {
+        "rule_id": 5378,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The headline supports the telemedicine restriction for nursing-home wheelchair examinations in the DME Program, but does not establish the added MO HealthNet coverage detail."
+      },
+      {
+        "rule_id": 5384,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the authorization conditions and the nonclinical-staff reimbursement exception in the source."
+      },
+      {
+        "rule_id": 5385,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule reflects the licensure, enrollment, PSYPACT, professional-board, and standard-of-care requirements stated there."
+      },
+      {
+        "rule_id": 5391,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule’s “any” modality is not established because the source incorporates a telehealth definition from another section that is not shown."
+      },
+      {
+        "rule_id": 5392,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states that the department may not restrict the originating site when the defined provider can ensure the in-person standard of care."
+      },
+      {
+        "rule_id": 5393,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the minimum-distance restriction alongside the provider eligibility and standard-of-care conditions in the section."
+      },
+      {
+        "rule_id": 5395,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears word for word, but the source does not state the added medical-necessity, standard-of-care, or school-authorization conditions in the rule."
+      },
+      {
+        "rule_id": 5402,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and the rule accurately states that the originating site may receive the fee, reimbursed according to the MO HealthNet Fee Schedule."
+      },
+      {
+        "rule_id": 5404,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears in the source, but the statute requires a statewide program permitting reimbursement under MO HealthNet, not establishment of a statewide MO HealthNet program."
+      },
+      {
+        "rule_id": 5405,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word in the source, and the rule accurately summarizes the diagnosis and risk-factor eligibility requirements for home telemonitoring."
+      },
+      {
+        "rule_id": 5406,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the source requires the program to ensure that this clinical information is shared with the participant’s physician."
+      },
+      {
+        "rule_id": 5407,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states that the program must not duplicate MO HealthNet disease management services."
+      },
+      {
+        "rule_id": 5408,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately summarizes the program’s appropriation condition, service definition, and eligibility requirements."
+      },
+      {
+        "rule_id": 5411,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states that the program must ensure the specified clinical information is shared with the participant’s physician."
+      },
+      {
+        "rule_id": 5413,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately describes the department’s discretionary authority and its condition."
+      },
+      {
+        "rule_id": 5414,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source allows reporting electronically or in person, while the rule describes coverage only for electronic reporting."
+      },
+      {
+        "rule_id": 5415,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately summarizes the coverage date, CPT 99473 submission limit and services, prescription requirement, and eligibility criteria."
+      },
+      {
+        "rule_id": 5416,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately reflects the device, prescription, cuff, frequency, code, and participant eligibility details stated there."
+      },
+      {
+        "rule_id": 5417,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the section requires reimbursement for qualifying telehealth services while allowing asynchronous store-and-forward reimbursement to be capped at the in-person rate."
+      },
+      {
+        "rule_id": 5418,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears in the source, but the rule adds an approved-benefit requirement and several conditions that are not established by the text shown."
+      },
+      {
+        "rule_id": 5423,
+        "rule_type": "consent",
+        "verdict": "wrong",
+        "quote_in_source": false,
+        "rule_matches_source": true,
+        "reason": "The rule accurately states the consent and documentation requirement, but the quote omits “the” before “patient’s,” so it does not appear word for word in the source."
+      },
+      {
+        "rule_id": 5424,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately captures the consent requirement and its application to a video examination under section 335.175, RSMo."
+      },
+      {
+        "rule_id": 5425,
+        "rule_type": "consent",
+        "verdict": "wrong",
+        "quote_in_source": false,
+        "rule_matches_source": false,
+        "reason": "The legal passage is present, but the quote’s page-header text does not appear in the source as quoted, and the rule narrows the consent requirement to telehealth replacing in-person presence rather than the source’s broader telehealth consent language."
+      },
+      {
+        "rule_id": 5426,
+        "rule_type": "consent",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source also requires telehealth providers to ensure confidentiality of medical information, which the rule omits."
+      },
+      {
+        "rule_id": 5427,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately states the licensure requirement and all three exceptions for treating patients in this state by telemedicine or telehealth."
+      },
+      {
+        "rule_id": 5428,
+        "rule_type": "cross_state_licensure",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source only exempts the specified consultation from subsection 3’s licensing requirement and does not itself authorize providing telehealth services."
+      },
+      {
+        "rule_id": 5429,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source exempts qualifying emergency or disaster services by an out-of-state licensed and located provider from the in-state licensure requirement, provided no charge is made."
+      },
+      {
+        "rule_id": 5430,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and subsection 4(3) excepts the described out-of-state episodic consultation from subsection 3’s Missouri licensure requirement."
+      },
+      {
+        "rule_id": 5431,
+        "rule_type": "cross_state_licensure",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule omits the oversight body’s duty to decide whether the application qualifies within 45 days of receiving a completed application."
+      },
+      {
+        "rule_id": 5432,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states that the oversight body must determine an applicant’s qualification within 45 days after receiving a completed application."
+      },
+      {
+        "rule_id": 5433,
+        "rule_type": "cross_state_licensure",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule narrows the examination requirement to a “profession” and omits that it also applies to occupations."
+      },
+      {
+        "rule_id": 5434,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states that an oversight body administering an examination on state law as part of its licensing requirements may require an applicant under the section to pass a state-law examination."
+      },
+      {
+        "rule_id": 5435,
+        "rule_type": "cross_state_licensure",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule narrows the revocation condition to a license in a profession and omits the source’s coverage of any license in a relevant occupation or profession."
+      },
+      {
+        "rule_id": 5436,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in subsection 4(1), and the rule accurately states that requirement and the therapeutic-massage exception in subsection 4(2)."
+      },
+      {
+        "rule_id": 5437,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately states the citizenship and proof-of-citizenship requirements for applicants in occupations regulated by the board of therapeutic massage."
+      },
+      {
+        "rule_id": 5438,
+        "rule_type": "cross_state_licensure",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the automatic-revocation rule is subject to the therapeutic-massage exception in subsection 4(2), which the rule does not reflect."
+      },
+      {
+        "rule_id": 5439,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the conditional approval and 60-day domicile-proof requirement for applicants not currently residing in Missouri."
+      },
+      {
+        "rule_id": 5440,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states that the oversight body may terminate the temporary license if a nonresident applicant fails to provide proof of domicile within 60 days, with reapplication permitted."
+      },
+      {
+        "rule_id": 5442,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and it requires the temporary-license holder to apply for a permanent license under the requirements for that occupation."
+      },
+      {
+        "rule_id": 5443,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately states that a license under this section is valid only in Missouri and does not make its holder eligible to be part of an interstate compact, notwithstanding contrary law."
+      },
+      {
+        "rule_id": 5444,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in subsection 8, and it makes applicants licensed in another state pursuant to an interstate compact ineligible for licensure under this section."
+      },
+      {
+        "rule_id": 5445,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately states the license’s in-state-only validity and lack of eligibility for reciprocity, notwithstanding contrary law."
+      },
+      {
+        "rule_id": 5446,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately states the provider’s eligibility, scope, telehealth terms, and continuing subjection to Missouri oversight and rules."
+      },
+      {
+        "rule_id": 5447,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately summarizes the application requirements and lists the relevant compact, political-subdivision, and occupation exclusions."
+      },
+      {
+        "rule_id": 5448,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in subsection 3(1), and the rule accurately states the waiver conditions, timing, exceptions, and compact-based exclusion."
+      },
+      {
+        "rule_id": 5449,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in subsection 3(1), which allows an oversight body to require an applicant under that waiver pathway to pass an examination specific to Missouri law."
+      },
+      {
+        "rule_id": 5450,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the spouse categories, application conditions, 30-day deadline, required waiver and license, and applicable statutory limits."
+      },
+      {
+        "rule_id": 5451,
+        "rule_type": "cross_state_licensure",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears in the source, but the source generally bars waiving requirements for disqualified applicants rather than requiring denial of their licenses; denial is only expressly permitted in the unresolved-discipline situation."
+      },
+      {
+        "rule_id": 5452,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states subsection 4(2)’s requirement for an applicant subject to disciplinary action in another jurisdiction."
+      },
+      {
+        "rule_id": 5453,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states that the oversight body may deny a license until the other jurisdiction resolves the disciplinary matter."
+      },
+      {
+        "rule_id": 5454,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states that the oversight body may deny an applicant’s license for a reason described in a section associated with the occupation or profession."
+      },
+      {
+        "rule_id": 5455,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states that section 324.009 does not waive fees, bonds, or proof-of-insurance requirements associated with the license sought."
+      },
+      {
+        "rule_id": 5456,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately captures the statute’s protections for Missouri-adopted compacts and existing reciprocity agreements, including interpreting the section to avoid conflict whenever possible."
+      },
+      {
+        "rule_id": 5457,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately states that a license issued under section 324.009 is valid only in Missouri and does not make the licensee eligible to participate in an interstate compact."
+      },
+      {
+        "rule_id": 5459,
+        "rule_type": "cross_state_licensure",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote matches the source, but the shown athletic trainer provisions do not establish the rule’s added claim that practice in Missouri may be provided by telehealth."
+      },
+      {
+        "rule_id": 5461,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source lists Missouri as a member while limiting currently available practice privileges to the specified Arizona, Minnesota, and Ohio pathways, none involving practice in Missouri."
+      },
+      {
+        "rule_id": 5462,
+        "rule_type": "cross_state_licensure",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the shown source does not establish the stated seventh-state effective-date condition."
+      },
+      {
+        "rule_id": 5465,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, which lists Missouri as a member state of the PA Compact."
+      },
+      {
+        "rule_id": 5466,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, which lists Missouri among the member states and describes the 38 member states as actively issuing and accepting compact privileges."
+      },
+      {
+        "rule_id": 5469,
+        "rule_type": "online_prescribing",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule omits applicants, whom subsection 1 also subjects to refusal or a probationary, restricted, or limited license based on the subsection 2 grounds."
+      },
+      {
+        "rule_id": 5470,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the sufficient-examination ground and its application to the listed forms of drug or treatment distribution, subject to the stated exception."
+      },
+      {
+        "rule_id": 5471,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states one listed ground for discipline, including its exception and application to the other listed forms of distributing treatment."
+      },
+      {
+        "rule_id": 5475,
+        "rule_type": "online_prescribing",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears in the source, but the rule narrows the requirement to prescribing and omits additional conditions in subsection 2 for establishing the relationship through telemedicine."
+      },
+      {
+        "rule_id": 5476,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the technology requirement for establishing a physician-patient relationship through telemedicine, including the conditional physical examination standard."
+      },
+      {
+        "rule_id": 5477,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately states the requirements for establishing a physician-patient relationship through telemedicine."
+      },
+      {
+        "rule_id": 5478,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately reflects the source’s requirements for questionnaires used to establish a telemedicine relationship before treatment, including prescribing."
+      },
+      {
+        "rule_id": 5479,
+        "rule_type": "online_prescribing",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source applies to any provider using a questionnaire to establish the relationship, not only telemedicine prescribing."
+      },
+      {
+        "rule_id": 5480,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately summarizes the reporting duty and its condition that the primary provider be supplied by the patient."
+      },
+      {
+        "rule_id": 5481,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word in the source, and the rule accurately summarizes the relationship requirements and the circumstances in which a designee may satisfy them."
+      },
+      {
+        "rule_id": 5482,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately describes when the prescribing physician’s designee may satisfy subsection 1’s requirements."
+      },
+      {
+        "rule_id": 5483,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately states the prohibition and the specified exception, including its scope-of-practice and relationship conditions."
+      },
+      {
+        "rule_id": 5484,
+        "rule_type": "online_prescribing",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule requires the advanced practice registered nurse and physician assistant to be in a collaborative practice arrangement, which the source does not expressly require of them."
+      },
+      {
+        "rule_id": 5485,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately restates the prohibition and its provider-patient relationship condition."
+      },
+      {
+        "rule_id": 5486,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately states the recordkeeping requirement and the HIPAA sharing provision."
+      },
+      {
+        "rule_id": 5487,
+        "rule_type": "online_prescribing",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word in the source, and the rule accurately states the telemedicine evaluation, history, examination, timing, and physician scope described there."
+      },
+      {
+        "rule_id": 5489,
+        "rule_type": "online_prescribing",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source requires the technology standard for establishing a relationship through telemedicine generally, not only for treatment that includes prescribing."
+      },
+      {
+        "rule_id": 5490,
+        "rule_type": "online_prescribing",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule omits the separate requirement that the technology be sufficient to establish an informed diagnosis as if the interview and examination were in person."
+      }
+    ],
+    "note": "A second model, different from the one that wrote the rules, checked each distinct rule against the stored law. This is an automated check, not a human review."
+  },
+  "human_approval": {
+    "distinct_rules": 100,
+    "approved": 70,
+    "approved_in_one_step": 70,
+    "rejected": 0,
+    "not_reviewed": 30,
+    "reviewers": [
+      "Aditya Kanbargi"
+    ],
+    "note": "Approvals are written only by a person using the rule review page."
+  },
+  "runs": [
+    {
+      "run_id": 33,
+      "started_at": "2026-11-27T10:22:30.324840+00:00",
+      "model": "gpt-6.2-sol",
+      "prompt_version": "v4",
+      "rules": 171,
+      "distinct_quoted_rules": 100,
+      "quotes_checked": 115,
+      "quotes_found_word_for_word": 110,
+      "answer_key_matched": 6,
+      "answer_key_wrong": 0,
+      "answer_key_total": 9,
+      "review_reviewed": 100,
+      "review_right": 70,
+      "review_wrong": 30,
+      "review_cannot_tell": 0,
+      "cost_usd": 0.884602
+    }
+  ]
+}

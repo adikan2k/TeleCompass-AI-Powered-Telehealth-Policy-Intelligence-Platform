@@ -171,3 +171,14 @@ def test_review_stops_at_the_runs_cost_cap(conn: Connection) -> None:
 
     assert dict(counts) == {"not_attempted_cap_reached": 1}
     assert model.calls == []
+
+
+def test_a_total_cap_leaves_each_run_only_what_is_left() -> None:
+    from decimal import Decimal
+
+    from telecompass.review import capped_at
+
+    assert capped_at(Decimal("5"), Decimal("2"), None) == Decimal("5")  # no total: the run's cap
+    assert capped_at(Decimal("5"), Decimal("2"), Decimal("0.40")) == Decimal("2.40")
+    assert capped_at(Decimal("5"), Decimal("4.90"), Decimal("1")) == Decimal("5")
+    assert capped_at(Decimal("5"), Decimal("2"), Decimal("-0.1")) == Decimal("2")  # spent: none

@@ -1,0 +1,579 @@
+{
+  "jurisdiction": "tennessee",
+  "generated_at": "2026-12-04T01:44:00.074163+00:00",
+  "not_legal_advice": "Not legal advice. Sources last fetched 2026-11-27.",
+  "run": {
+    "id": 48,
+    "model": "gpt-6.2-sol",
+    "prompt_version": "v4",
+    "started_at": "2026-11-27T10:23:43.945522+00:00",
+    "cap_usd": 5.0,
+    "parse_run_id": 45
+  },
+  "cost": {
+    "model_calls": 60,
+    "failed_calls": 0,
+    "input_tokens": 136598,
+    "cached_tokens": 67284,
+    "output_tokens": 7058,
+    "cost_usd": 0.080104
+  },
+  "entries": {
+    "in_scope": 99,
+    "by_outcome": {
+      "source_not_fetched": 38,
+      "source_not_fetchable": 2,
+      "silent_no_reference": 4,
+      "no_source_line": 1,
+      "silent_model": 49,
+      "rules": 5
+    },
+    "sources_cut_to_fit": 1,
+    "without_rules": [
+      {
+        "category": "Private Payer",
+        "topic": "Parity",
+        "subtopic": "SERVICE PARITY",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://publications.tnsosfiles.com/rules/0800/0800-02/0800-02-31.20211019.pdf"
+      },
+      {
+        "category": "Private Payer",
+        "topic": "Parity",
+        "subtopic": "SERVICE PARITY",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://publications.tnsosfiles.com/rules/0800/0800-02/0800-02-17.20260119.pdf"
+      },
+      {
+        "category": "Private Payer",
+        "topic": "Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://publications.tnsosfiles.com/rules/0800/0800-02/0800-02-31.20211019.pdf"
+      },
+      {
+        "category": "Private Payer",
+        "topic": "Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://publications.tnsosfiles.com/rules/0800/0800-02/0800-02-17.20260119.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Consent Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.tn.gov/behavioral-health/crisis/providers/minimal-standards-of-care/crisis-minimal-standards-of-care.html; failed: https://www.tn.gov/content/dam/tn/mentalhealth/documents/Telehealth_Guidelines.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.tn.gov/content/dam/tn/tenncare/documents/SchoolBasedServicesBillingManual.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.tn.gov/behavioral-health/crisis/providers/minimal-standards-of-care/crisis-minimal-standards-of-care.html"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.tn.gov/content/dam/tn/tenncare/documents/SchoolBasedServicesBillingManual.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.tn.gov/content/dam/tn/mentalhealth/documents/Telehealth_Guidelines.pdf; failed: https://www.tn.gov/behavioral-health/crisis/providers/minimal-standards-of-care/crisis-minimal-standards-of-care.html"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://publications.tnsosfiles.com/rules/0940/0940-05/0940-05-42.20250904.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.tn.gov/content/dam/tn/tenncare/documents/LactationConsultationBenefitUpdate.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://capitol.tn.gov/Bills/114/Bill/HB2498.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.tn.gov/content/dam/tn/tenncare/documents/TNT2FAQRevised.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.tn.gov/content/dam/tn/tenncare/documents/LactationConsultationBenefitUpdate.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SITES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.tn.gov/content/dam/tn/tenncare/documents/SchoolBasedServicesBillingManual.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SITES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.tn.gov/behavioral-health/crisis/providers/minimal-standards-of-care/crisis-minimal-standards-of-care.html; failed: https://www.tn.gov/content/dam/tn/mentalhealth/documents/Telehealth_Guidelines.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SITES",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.tn.gov/content/dam/tn/tenncare/documents/LactationConsultationBenefitUpdate.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Store and Forward",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "failed: https://www.tn.gov/behavioral-health/crisis/providers/minimal-standards-of-care/crisis-minimal-standards-of-care.html; failed: https://www.tn.gov/content/dam/tn/mentalhealth/documents/Telehealth_Guidelines.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Consent Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://publications.tnsosfiles.com/rules/0800/0800-02/0800-02-31.20211019.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Consent Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://publications.tnsosfiles.com/rules/1045/1045-02.20250804.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Consent Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://publications.tnsosfiles.com/rules/0260/0260-02.20260616.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Consent Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://publications.tnsosfiles.com/rules/0460/0460-01.20230919.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Consent Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://publications.tnsosfiles.com/rules/1370/1370-01.20260616.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Consent Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://publications.tnsosfiles.com/rules/1150/1150-01.20260820.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Consent Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://publications.tnsosfiles.com/rules/1370/1370-01.20260616.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Cross State Licensing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://publications.tnsosfiles.com/rules/0880/0880-02.20251113.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Cross State Licensing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://publications.tnsosfiles.com/rules/1050/1050-02.20251218.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Cross State Licensing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://publications.tnsosfiles.com/rules/0720/0720-14.20260408.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Cross State Licensing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://publications.tnsosfiles.com/rules/0460/0460-01.20230919.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Cross State Licensing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://publications.tnsosfiles.com/rules_filings/03-19-26.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Cross State Licensing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://publications.tnsosfiles.com/rules/1045/1045-02.20250804.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Cross State Licensing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://publications.tnsosfiles.com/rules/0260/0260-02.20260616.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Cross State Licensing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://publications.tnsosfiles.com/rules/1150/1150-01.20260820.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Cross State Licensing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://publications.tnsosfiles.com/rules/1370/1370-01.20260616.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Licensure Compacts",
+        "subtopic": null,
+        "outcome": "source_not_fetchable",
+        "note": "forbidden: https://dietitianscompact.org/?page_id=10"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Licensure Compacts",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://otcompact.gov/compact-map/"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Licensure Compacts",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://publications.tnsosfiles.com/acts/114/pub/pc0977.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Licensure Compacts",
+        "subtopic": null,
+        "outcome": "no_source_line",
+        "note": "The entry has text but no SOURCE line."
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Online Prescribing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://publications.tnsosfiles.com/rules/0880/0880-02.20251113.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Online Prescribing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://publications.tnsosfiles.com/rules/1045/1045-02.20250804.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Online Prescribing",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://publications.tnsosfiles.com/rules/0260/0260-02.20260616.pdf"
+      }
+    ]
+  },
+  "rules": {
+    "total": 59,
+    "silent": 53,
+    "by_status": {
+      "draft": 59
+    },
+    "by_rule_type": {
+      "medicaid_modality": 30,
+      "private_payer_parity": 10,
+      "consent": 4,
+      "cross_state_licensure": 13,
+      "online_prescribing": 2
+    },
+    "quote_check": {
+      "checked": 6,
+      "passed": 6,
+      "pass_rate": 1.0
+    }
+  },
+  "answer_key": {
+    "lines": [
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Live Video",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: an allow rule for live_video. no: a deny rule for it.",
+        "cause": "law_says_nothing"
+      },
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Store-and-Forward",
+        "rule_type": "medicaid_modality",
+        "cchp": "no",
+        "ours": "silent",
+        "outcome": "agree_nothing_found",
+        "how": "yes: an allow rule for store_and_forward. no: a deny rule for it.",
+        "cause": null
+      },
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Remote Patient Monitoring",
+        "rule_type": "medicaid_modality",
+        "cchp": "no",
+        "ours": "silent",
+        "outcome": "agree_nothing_found",
+        "how": "yes: an allow rule for remote_patient_monitoring. no: a deny rule for it.",
+        "cause": null
+      },
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Audio Only",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: an allow rule for audio_only. no: a deny rule for it.",
+        "cause": "law_says_nothing"
+      },
+      {
+        "section": "PRIVATE PAYER LAW",
+        "question": "Law Exists",
+        "rule_type": "private_payer_parity",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: any private payer rule that passed the quote check.",
+        "cause": "law_says_nothing"
+      },
+      {
+        "section": "PRIVATE PAYER LAW",
+        "question": "Payment Parity",
+        "rule_type": "private_payer_parity",
+        "cchp": "no",
+        "ours": "silent",
+        "outcome": "agree_nothing_found",
+        "how": "yes: a rule that requires payment parity. no: a rule that rules it out.",
+        "cause": null
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Limited Licensure Exceptions",
+        "rule_type": "cross_state_licensure",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: an allow rule with aspect licensure_exception.",
+        "cause": "law_says_nothing"
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Consent Requirements",
+        "rule_type": "consent",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: a rule that requires consent.",
+        "cause": null
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Licensure Compacts",
+        "rule_type": "cross_state_licensure",
+        "cchp": [
+          "ASLP",
+          "CC",
+          "EMS",
+          "IMLC",
+          "NLC",
+          "OT",
+          "PSYPACT",
+          "PT"
+        ],
+        "ours": [
+          "CC",
+          "EMS",
+          "PT"
+        ],
+        "outcome": "miss",
+        "untracked": [
+          "DDH",
+          "DLC",
+          "PA",
+          "RCIC",
+          "SW"
+        ],
+        "how": "agree: our verified compact_membership rules name exactly CCHP's compacts, among the ones the extraction can name. Compacts it cannot name are listed under untracked.",
+        "cause": "rules_do_not_answer"
+      }
+    ],
+    "counts": {
+      "agree": 1,
+      "agree_nothing_found": 3,
+      "miss": 5,
+      "wrong": 0
+    },
+    "matched": 4,
+    "total": 9,
+    "caveat": "One state and at most ten lines: too few for an interval. 'agree_nothing_found' means CCHP says No and we found no rule, which is agreement by absence. Online prescribing has no answer-key line; see the automated review and the labels."
+  },
+  "labels": {
+    "sample_size": 0,
+    "labelled": 0,
+    "right": 0,
+    "wrong": 0,
+    "cannot_tell": 0,
+    "labellers": [],
+    "items": [],
+    "note": "Labels are written only by a person using the labelling page."
+  },
+  "automated_review": {
+    "kind": "automated",
+    "models": [
+      "gpt-6-luna"
+    ],
+    "distinct_rules": 6,
+    "reviewed": 6,
+    "right": 4,
+    "wrong": 2,
+    "cannot_tell": 0,
+    "by_rule_type": {
+      "consent": {
+        "right": 2,
+        "wrong": 0,
+        "cannot_tell": 0
+      },
+      "cross_state_licensure": {
+        "right": 2,
+        "wrong": 2,
+        "cannot_tell": 0
+      }
+    },
+    "items": [
+      {
+        "rule_id": 8091,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately states the telehealth consent requirements and funding scope shown in the source."
+      },
+      {
+        "rule_id": 8092,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quoted documentation requirement appears verbatim, and the source applies it to telehealth crisis services funded in whole or in part by TDMHSAS."
+      },
+      {
+        "rule_id": 8125,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, which lists Tennessee as a member and says that currently only specified licensees from Arizona, Minnesota, and Ohio can apply for practice privileges."
+      },
+      {
+        "rule_id": 8127,
+        "rule_type": "cross_state_licensure",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source grants cross-state practice only to eligible clinicians meeting stated conditions, while the rule’s unrestricted allow effect omits those limits."
+      },
+      {
+        "rule_id": 8130,
+        "rule_type": "cross_state_licensure",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, and the source lists Tennessee as a member state, but it does not establish the rule’s broader “allow” effect."
+      },
+      {
+        "rule_id": 8131,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quoted member-state list appears verbatim, and it includes Tennessee as a PA Compact member state."
+      }
+    ],
+    "note": "A second model, different from the one that wrote the rules, checked each distinct rule against the stored law. This is an automated check, not a human review."
+  },
+  "human_approval": {
+    "distinct_rules": 6,
+    "approved": 4,
+    "approved_in_one_step": 4,
+    "rejected": 0,
+    "not_reviewed": 2,
+    "reviewers": [
+      "Aditya Kanbargi"
+    ],
+    "note": "Approvals are written only by a person using the rule review page."
+  },
+  "runs": [
+    {
+      "run_id": 48,
+      "started_at": "2026-11-27T10:23:43.945522+00:00",
+      "model": "gpt-6.2-sol",
+      "prompt_version": "v4",
+      "rules": 59,
+      "distinct_quoted_rules": 6,
+      "quotes_checked": 6,
+      "quotes_found_word_for_word": 6,
+      "answer_key_matched": 4,
+      "answer_key_wrong": 0,
+      "answer_key_total": 9,
+      "review_reviewed": 6,
+      "review_right": 4,
+      "review_wrong": 2,
+      "review_cannot_tell": 0,
+      "cost_usd": 0.080104
+    }
+  ]
+}

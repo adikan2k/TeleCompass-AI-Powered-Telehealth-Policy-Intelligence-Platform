@@ -1,7 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
+import company from "../data/results/company_harbor-lane.json";
 import states from "../data/results/states.json";
+import { mockApi } from "./fixtures";
 import summary from "../data/results/summary.json";
 
 // These pages read the committed results files, so the tests read them too and check the
@@ -97,7 +99,36 @@ test("the map has a table twin", async ({ page }) => {
   ).toBeVisible();
 });
 
-for (const path of ["/evals", "/findings"]) {
+test("the company demo shows each state it holds and opens the check on that visit", async ({
+  page,
+}) => {
+  await page.goto("/company");
+  await expect(
+    page.getByRole("heading", { name: company.profile.name, level: 1 }),
+  ).toBeVisible();
+  await expect(page.getByText("An invented company")).toBeVisible();
+  const read = company.states.find((state) => state.read_in_full);
+  expect(read).toBeDefined();
+  if (!read) return;
+  const unread = company.states.filter((state) => !state.read_in_full);
+  const first = page.getByRole("table").first();
+  await expect(first.getByRole("row")).toHaveCount(company.states.length + 1);
+  await expect(first.getByText("Not read yet")).toHaveCount(unread.length);
+
+  const calls = await mockApi(page);
+  await first
+    .getByRole("link", { name: new RegExp(`for visit A in ${read.name}$`) })
+    .click();
+  await expect(page.getByText("Opened from a link, not saved.")).toBeVisible();
+  const visit = company.profile.visits[0];
+  expect(calls.at(-1)?.store).toBe(false);
+  expect(calls.at(-1)?.body).toMatchObject({
+    patient_state: read.code,
+    profession: (visit as { profession: string }).profession,
+  });
+});
+
+for (const path of ["/evals", "/findings", "/company"]) {
   test(`${path} has no detectable accessibility problems`, async ({ page }) => {
     await page.goto(path);
     const results = await new AxeBuilder({ page })

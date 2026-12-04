@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-03T20:52:58+00:00",
+  "generated_at": "2026-12-04T01:44:00+00:00",
   "not_legal_advice": "Not legal advice.",
-  "visit_date": "2026-12-03",
+  "visit_date": "2026-12-04",
   "uses_only_approved_rules": false,
   "visits": {
     "out_of_state_video": {
@@ -1955,6 +1955,832 @@
       }
     },
     {
+      "code": "KY",
+      "name": "Kentucky",
+      "rules": 138,
+      "approved_by_a_person": 86,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no KY licence and no KY telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 4280,
+                "summary": "A nonresident lawfully licensed to practice medicine or osteopathy in their state of actual residence may practice infrequently in Kentucky without a Kentucky license or permit when called to see or attend particular patients in consultation and association with a physician licensed under the Kentucky chapter."
+              },
+              {
+                "rule_id": 4281,
+                "summary": "A nonresident licensed to practice medicine or osteopathy in their state of residence may provide charitable medical services in Kentucky without a Kentucky license or permit through a qualifying nonprofit, all-volunteer sponsoring organization, after confirming their license is in good standing to the board and receiving a written waiver, and only for the period specified in that waiver."
+              },
+              {
+                "rule_id": 4282,
+                "summary": "A Kentucky state agency authorized or required to regulate telehealth may not adopt a regulation barring a provider who participates in a recognized interstate compact from delivering telehealth to a person in Kentucky under that compact’s standards and provisions."
+              },
+              {
+                "rule_id": 4283,
+                "summary": "A Kentucky state agency authorized or required to regulate telehealth may not adopt a regulation barring a provider credentialed by a Kentucky professional licensure board from treating a permanent Kentucky resident who is temporarily outside Kentucky by telehealth."
+              },
+              {
+                "rule_id": 4284,
+                "summary": "A Kentucky state agency authorized or required to regulate telehealth may not adopt a regulation barring a provider credentialed by a professional licensure board in a nonresident patient’s state of permanent residence from treating that patient by telehealth while the patient is temporarily in Kentucky."
+              },
+              {
+                "rule_id": 4285,
+                "summary": "A Kentucky state agency authorized or required to regulate telehealth may not require a provider treating a permanent resident of the provider’s credentialing state to be physically located in that state, but this does not imply that Kentucky Medicaid must reimburse services provided in Kentucky by a provider it has not credentialed."
+              },
+              {
+                "rule_id": 4286,
+                "summary": "A Kentucky state agency authorized or required to regulate telehealth may make Kentucky licensure or authorization under a recognized interstate compact a condition of telehealth reimbursement, provided its regulations are no more restrictive than those for providers who deliver care in person."
+              },
+              {
+                "rule_id": 4302,
+                "summary": "Kentucky is a member of the Counseling Compact."
+              },
+              {
+                "rule_id": 4305,
+                "summary": "Kentucky is a member of the Physical Therapy Compact."
+              }
+            ]
+          },
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes live video.",
+            "rule_ids": [
+              4177,
+              4178,
+              4187
+            ],
+            "routes": [
+              {
+                "rule_id": 4168,
+                "summary": "Kentucky Medicaid reimburses eligible audio-only telehealth encounters at the lower of the telehealth and telephone rates when a telephone code exists for the same or a similar service, except that a scheduled and attempted telehealth encounter completed by phone because of a technology failure is paid at the telehealth rate."
+              },
+              {
+                "rule_id": 4169,
+                "summary": "Kentucky Medicaid reimburses a scheduled and attempted telehealth service at the telehealth encounter rate when it is completed by phone because the provider's or recipient's technology fails."
+              },
+              {
+                "rule_id": 4170,
+                "summary": "Kentucky Medicaid offers telephonic-code reimbursement as an alternative, not a replacement for statutory audio-only telehealth reimbursement, for services on the current Medicaid Physician Fee Schedule with evidence of safety and efficacy, subject to licensing-board restrictions and applicable synchronous-telehealth limits."
+              },
+              {
+                "rule_id": 4222,
+                "summary": "Kentucky Medicaid reimburses covered telehealth services and consultations delivered by asynchronous technology when the statutory definition of telehealth and the Medicaid reimbursement conditions are met."
+              },
+              {
+                "rule_id": 4226,
+                "summary": "Kentucky Medicaid covers remote patient monitoring in both fee-for-service and managed care, subject to the eligibility and participation requirements in Section 7."
+              },
+              {
+                "rule_id": 4229,
+                "summary": "The Kentucky Department for Medicaid Services may exclude remote patient monitoring equipment, equipment upgrades, or the internet connection needed to transmit monitoring results from the benefit."
+              },
+              {
+                "rule_id": 4231,
+                "summary": "Kentucky Medicaid covers remote patient monitoring in fee-for-service and managed care for the listed nonpregnancy conditions and for other conditions the department determines are appropriate and effective for monitoring, if the recipient meets the applicable eligibility requirements."
+              },
+              {
+                "rule_id": 4237,
+                "summary": "Providers that may furnish Kentucky Medicaid remote patient monitoring include the listed facilities, clinicians, and behavioral health organizations, subject to applicable Medicaid provider requirements."
+              },
+              {
+                "rule_id": 4240,
+                "summary": "Kentucky Medicaid reimburses qualifying store-and-forward services in the listed specialties or instances of care when the primary purpose of the interaction is high-quality digital data transfer."
+              },
+              {
+                "rule_id": 4241,
+                "summary": "Unless Section 6 otherwise prohibits it, Kentucky Medicaid reimburses an asynchronous service that supports an upcoming live audio-video or in-person visit with a provider furnishing a listed specialty or instance of care."
+              },
+              {
+                "rule_id": 4242,
+                "summary": "The Kentucky Department for Medicaid Services may identify additional asynchronous services as permissible when they meet Section 6 requirements, the evidence establishes safety and efficacy, and doing so is appropriate and funds are available."
+              }
+            ]
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes audio only.",
+            "rule_ids": [
+              4172,
+              4177,
+              4178,
+              4187
+            ],
+            "routes": [
+              {
+                "rule_id": 4222,
+                "summary": "Kentucky Medicaid reimburses covered telehealth services and consultations delivered by asynchronous technology when the statutory definition of telehealth and the Medicaid reimbursement conditions are met."
+              },
+              {
+                "rule_id": 4226,
+                "summary": "Kentucky Medicaid covers remote patient monitoring in both fee-for-service and managed care, subject to the eligibility and participation requirements in Section 7."
+              },
+              {
+                "rule_id": 4229,
+                "summary": "The Kentucky Department for Medicaid Services may exclude remote patient monitoring equipment, equipment upgrades, or the internet connection needed to transmit monitoring results from the benefit."
+              },
+              {
+                "rule_id": 4231,
+                "summary": "Kentucky Medicaid covers remote patient monitoring in fee-for-service and managed care for the listed nonpregnancy conditions and for other conditions the department determines are appropriate and effective for monitoring, if the recipient meets the applicable eligibility requirements."
+              },
+              {
+                "rule_id": 4237,
+                "summary": "Providers that may furnish Kentucky Medicaid remote patient monitoring include the listed facilities, clinicians, and behavioral health organizations, subject to applicable Medicaid provider requirements."
+              },
+              {
+                "rule_id": 4240,
+                "summary": "Kentucky Medicaid reimburses qualifying store-and-forward services in the listed specialties or instances of care when the primary purpose of the interaction is high-quality digital data transfer."
+              },
+              {
+                "rule_id": 4241,
+                "summary": "Unless Section 6 otherwise prohibits it, Kentucky Medicaid reimburses an asynchronous service that supports an upcoming live audio-video or in-person visit with a provider furnishing a listed specialty or instance of care."
+              },
+              {
+                "rule_id": 4242,
+                "summary": "The Kentucky Department for Medicaid Services may identify additional asynchronous services as permissible when they meet Section 6 requirements, the evidence establishes safety and efficacy, and doing so is appropriate and funds are available."
+              }
+            ]
+          },
+          "consent": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Consent is required.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "allowed_with_conditions",
+            "reason": "We hold no rule that bars prescribing a stimulant by telehealth.",
+            "rule_ids": [
+              4312,
+              4316,
+              4318,
+              4323
+            ],
+            "routes": []
+          },
+          "private_payer_parity": {
+            "verdict": "allowed",
+            "reason": "State law requires plans to cover or pay for telehealth as for in-person care.",
+            "rule_ids": [
+              4140,
+              4142
+            ],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
+      "code": "LA",
+      "name": "Louisiana",
+      "rules": 105,
+      "approved_by_a_person": 56,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no LA licence and no LA telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 999,
+                "summary": "Louisiana exempts consultations between a practicing physician licensed in Louisiana and a practicing physician licensed in another state or jurisdiction from the requirements of this Part, with no limit on the consultation stated."
+              }
+            ]
+          },
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes live video.",
+            "rule_ids": [
+              4371
+            ],
+            "routes": [
+              {
+                "rule_id": 983,
+                "summary": "Louisiana Medicaid must cover remote patient monitoring services provided for under the Louisiana Remote Patient Monitoring Program Law once implementation funding is available."
+              },
+              {
+                "rule_id": 4340,
+                "summary": "During the COVID-19 event, Louisiana Medicaid permits interactive audio-only delivery, including telephone, for eligible EPSDT telehealth services when interactive audio/video is not immediately available, unless the service expressly requires audio/video."
+              }
+            ]
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes audio only.",
+            "rule_ids": [
+              4343,
+              4371
+            ],
+            "routes": [
+              {
+                "rule_id": 983,
+                "summary": "Louisiana Medicaid must cover remote patient monitoring services provided for under the Louisiana Remote Patient Monitoring Program Law once implementation funding is available."
+              },
+              {
+                "rule_id": 4363,
+                "summary": "Louisiana Medicaid may reimburse licensed mental health professionals for assessments, evaluations, individual and family psychotherapy, and medication management in opioid treatment programs when delivered through HIPAA-compliant audio and video telehealth and billed as required."
+              },
+              {
+                "rule_id": 4372,
+                "summary": "Louisiana Medicaid permits all school-based EPSDT services eligible for telehealth to be delivered through an interactive audio/video system."
+              },
+              {
+                "rule_id": 4373,
+                "summary": "During the COVID-19 event, providers delivering eligible school-based EPSDT services by live video may use everyday audio/video technology if a HIPAA-compliant system is not immediately available when needed."
+              }
+            ]
+          },
+          "consent": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Consent is required.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "allowed",
+            "reason": "We hold no rule that bars prescribing a stimulant by telehealth.",
+            "rule_ids": [
+              1014
+            ],
+            "routes": []
+          },
+          "private_payer_parity": {
+            "verdict": "allowed",
+            "reason": "State law requires plans to cover or pay for telehealth as for in-person care.",
+            "rule_ids": [
+              947,
+              956
+            ],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
+      "code": "MA",
+      "name": "Massachusetts",
+      "rules": 136,
+      "approved_by_a_person": 93,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "silent",
+            "reason": "We hold no rule on treating a patient in MA without a MA licence.",
+            "rule_ids": [],
+            "routes": []
+          },
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes live video.",
+            "rule_ids": [
+              4912
+            ],
+            "routes": [
+              {
+                "rule_id": 4910,
+                "summary": "Massachusetts Medicaid covers health care services delivered by audio-only telephone through a contracted health care provider when the services are covered in person and can appropriately be provided by telephone, and coverage is not limited to services delivered by third-party providers."
+              },
+              {
+                "rule_id": 4911,
+                "summary": "MassHealth reimburses enrolled providers for medically necessary, covered outpatient services delivered by audio-only telehealth when the service is eligible for telehealth and the provider meets clinical, consent, licensing, and billing requirements."
+              },
+              {
+                "rule_id": 4926,
+                "summary": "MassHealth covers telephone evaluation and management under code 99441 for 5–10 minutes of medical discussion with an established patient, parent, or guardian by a physician or other qualified health care professional who may report evaluation and management services, subject to the timing and billing conditions below."
+              },
+              {
+                "rule_id": 4927,
+                "summary": "MassHealth covers telephone evaluation and management under code 99442 for 11–20 minutes of medical discussion with an established patient, parent, or guardian by a physician or other qualified health care professional who may report evaluation and management services, subject to the timing and billing conditions below."
+              },
+              {
+                "rule_id": 4928,
+                "summary": "MassHealth covers telephone evaluation and management under code 99443 for 21–30 minutes of medical discussion with an established patient, parent, or guardian by a physician or other qualified health care professional who may report evaluation and management services, subject to the timing and billing conditions below."
+              },
+              {
+                "rule_id": 4947,
+                "summary": "MassHealth allows acute outpatient hospitals to bill otherwise payable synchronous telemedicine services with modifier 93 when delivered by telephone or another real-time interactive audio-only system."
+              },
+              {
+                "rule_id": 4949,
+                "summary": "MassHealth allows acute outpatient hospitals to bill otherwise payable services with modifier FQ when furnished using audio-only telecommunications."
+              },
+              {
+                "rule_id": 4950,
+                "summary": "MassHealth allows acute outpatient hospitals to bill otherwise payable services with modifier GQ when delivered through asynchronous telehealth."
+              },
+              {
+                "rule_id": 5053,
+                "summary": "MassHealth reimburses enrolled providers for medically necessary, covered outpatient services delivered through asynchronous visits when the service is eligible for telehealth and the provider meets the clinical, consent, billing, and other applicable requirements."
+              }
+            ]
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes audio only.",
+            "rule_ids": [
+              4912
+            ],
+            "routes": [
+              {
+                "rule_id": 4948,
+                "summary": "MassHealth allows acute outpatient hospitals to bill otherwise payable synchronous telemedicine services with modifier 95 when delivered through a real-time interactive audio and video system."
+              },
+              {
+                "rule_id": 4950,
+                "summary": "MassHealth allows acute outpatient hospitals to bill otherwise payable services with modifier GQ when delivered through asynchronous telehealth."
+              },
+              {
+                "rule_id": 4951,
+                "summary": "MassHealth allows acute outpatient hospitals to bill otherwise payable services with modifier GT when delivered through an interactive audio and video telecommunications system."
+              },
+              {
+                "rule_id": 5034,
+                "summary": "MassHealth covers individual, couple, family, and group psychotherapy by live video when an eligible licensed independent behavioral health clinician personally provides it to an eligible member, subject to MassHealth coverage and payment limits."
+              },
+              {
+                "rule_id": 5043,
+                "summary": "Massachusetts Medicaid covers otherwise eligible live-video services without restricting the type of setting where they are provided, and patients may decline telehealth to receive in-person services."
+              },
+              {
+                "rule_id": 5053,
+                "summary": "MassHealth reimburses enrolled providers for medically necessary, covered outpatient services delivered through asynchronous visits when the service is eligible for telehealth and the provider meets the clinical, consent, billing, and other applicable requirements."
+              }
+            ]
+          },
+          "consent": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Consent is required.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "silent",
+            "reason": "We hold no rule on prescribing by telehealth for this visit.",
+            "rule_ids": [],
+            "routes": []
+          },
+          "private_payer_parity": {
+            "verdict": "allowed",
+            "reason": "State law requires plans to cover or pay for telehealth as for in-person care.",
+            "rule_ids": [
+              4870,
+              4874,
+              4875,
+              4876,
+              4877,
+              4878,
+              4880,
+              4882,
+              4884,
+              4886,
+              4888,
+              4890,
+              4893,
+              4898
+            ],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
+      "code": "MD",
+      "name": "Maryland",
+      "rules": 298,
+      "approved_by_a_person": 215,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no MD licence and no MD telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 4812,
+                "summary": "Subject to Board rules, regulations, and orders, a physician licensed by and residing in another jurisdiction may consult without a Maryland license with a Maryland-licensed physician about a particular patient if the consulting physician does not direct patient care."
+              },
+              {
+                "rule_id": 4813,
+                "summary": "Subject to Board rules, regulations, and orders, a physician licensed by and residing in another jurisdiction may provide limited care in Maryland without a Maryland license as the designated physician of an out-of-state athletic or sports team at a specified Maryland sporting event, if all license, agreement, patient, time, and facility limits are met."
+              },
+              {
+                "rule_id": 4814,
+                "summary": "Subject to Board rules, regulations, and orders, a physician employed by the federal government may practice without a Maryland license while acting within the scope of that employment."
+              },
+              {
+                "rule_id": 4815,
+                "summary": "Subject to Board rules, regulations, and orders, a physician who lives and is authorized to practice in a state adjoining Maryland may prescribe home health services without a Maryland license for a Maryland resident if the physician has no office or other regular place to meet patients in Maryland and has performed an in-person physical examination of the patient in that adjoining state."
+              },
+              {
+                "rule_id": 4816,
+                "summary": "Physicians who have never held a Maryland medical license may apply for expedited licensure by endorsement, which allows the Board to accept their current license as evidence that they meet some or all licensing requirements."
+              },
+              {
+                "rule_id": 4817,
+                "summary": "Physicians who have never held a Maryland medical license may apply for expedited licensure by reciprocity using a current Virginia or District of Columbia license, but the Virginia pathway is limited to graduates of American medical schools."
+              },
+              {
+                "rule_id": 4820,
+                "summary": "A trainee may provide clinical alcohol and drug counseling by telehealth without a license for a limited period set by the Board while completing the specified experiential or course-of-study requirements under the supervision of an approved alcohol and drug supervisor."
+              },
+              {
+                "rule_id": 4821,
+                "summary": "A trainee may provide alcohol and drug counseling by telehealth without certification for a limited period set by the Board while completing the specified experiential or course-of-study requirements under the supervision of an approved alcohol and drug supervisor."
+              }
+            ]
+          },
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes live video.",
+            "rule_ids": [
+              4521,
+              4523,
+              4526,
+              4622,
+              4686
+            ],
+            "routes": [
+              {
+                "rule_id": 4510,
+                "summary": "Maryland Medicaid reimburses medically necessary somatic, dental, or behavioral health services appropriately delivered by an audio-only telephone conversation between a distant-site health care provider and a Medicaid recipient when the conversation results in a billable, covered service."
+              },
+              {
+                "rule_id": 4514,
+                "summary": "Maryland Medicaid permanently covers health care services delivered by audio-only telephone regardless of the participant’s location, subject to the reimbursement restrictions for freestanding clinics and facility, room, or board charges."
+              },
+              {
+                "rule_id": 4516,
+                "summary": "Maryland Medicaid continues to cover audio-only telephone conversations as a telehealth flexibility through at least June 30, 2025."
+              },
+              {
+                "rule_id": 4518,
+                "summary": "Maryland Medicaid reimburses certain covered services delivered by synchronous audio-only communication, including telephone conversations, when the applicable program covers the service in that modality."
+              },
+              {
+                "rule_id": 4522,
+                "summary": "Providers may bill Maryland Medicaid for a visit as audio-only when bandwidth or network problems prevent two-way video and force a switch, if the service is covered by the applicable program for audio-only delivery and is appropriate for and can be fully delivered that way."
+              },
+              {
+                "rule_id": 4534,
+                "summary": "Maryland fee-for-service Medicaid allows audio-only telephone telehealth for services that can be fully and appropriately delivered without video."
+              },
+              {
+                "rule_id": 4621,
+                "summary": "Maryland Medicaid fee-for-service continues to cover IEP/IFSP psychiatric diagnostic evaluation and individual psychotherapy under codes 90791, 90832, and 90834 when the service includes an audio-only component."
+              },
+              {
+                "rule_id": 4701,
+                "summary": "Maryland Medicaid covers remote patient monitoring effective January 1, 2018."
+              },
+              {
+                "rule_id": 4743,
+                "summary": "Maryland Medicaid managed care covers medically necessary remote patient monitoring services for MCO enrollees as described in COMAR 10.09.96."
+              },
+              {
+                "rule_id": 4744,
+                "summary": "Maryland Medicaid permanently covers remote patient monitoring for qualifying participants whose conditions and medical histories can be monitored remotely, and no longer requires prior authorization in fee-for-service Medicaid."
+              },
+              {
+                "rule_id": 4767,
+                "summary": "Maryland Medicaid covers remote patient monitoring provided by physicians for qualifying participants who are enrolled in Medicaid, consent to monitoring, have the necessary internet connection, and can use the monitoring tools at home."
+              },
+              {
+                "rule_id": 4774,
+                "summary": "The Department may preauthorize remote patient monitoring if the provider submits adequate documentation showing that the participant’s condition meets Regulation .05 criteria and that the participant has not already been preauthorized for two episodes during the past rolling calendar year."
+              },
+              {
+                "rule_id": 4775,
+                "summary": "Maryland Medicaid reimburses fee-for-service remote patient monitoring under revenue code 0581 at an all-inclusive rate of $125 per 30 days, covering equipment installation, participant training on the equipment, and daily review of transmitted readings for abnormalities."
+              }
+            ]
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes audio only.",
+            "rule_ids": [
+              4511,
+              4521,
+              4523,
+              4526,
+              4529,
+              4539,
+              4551,
+              4622,
+              4686
+            ],
+            "routes": [
+              {
+                "rule_id": 4517,
+                "summary": "Maryland Medicaid reimburses eligible services delivered through secure, real-time, two-way audiovisual communication between the originating and distant sites."
+              },
+              {
+                "rule_id": 4536,
+                "summary": "Maryland fee-for-service Medicaid permits billing for certain services delivered through live two-way audio-video telehealth, and providers should use the -GT modifier."
+              },
+              {
+                "rule_id": 4671,
+                "summary": "Maryland Medicaid reimburses covered live-video telehealth services furnished by enrolled distant-site providers who are licensed, certified, or otherwise authorized and whose scope of practice permits telehealth."
+              },
+              {
+                "rule_id": 4682,
+                "summary": "Maryland Medicaid allows otherwise covered live-video telehealth when the participant is at home or at another secure location that both the participant and the provider approve."
+              },
+              {
+                "rule_id": 4683,
+                "summary": "Maryland fee-for-service Medicaid reimburses certain services delivered by live audio-video telehealth, and providers should submit claims as they would for in-person services and add the -GT modifier, which does not change the reimbursement rate."
+              },
+              {
+                "rule_id": 4692,
+                "summary": "Maryland Medicaid covers eligible services delivered by live video without a geographic restriction on the participant."
+              },
+              {
+                "rule_id": 4701,
+                "summary": "Maryland Medicaid covers remote patient monitoring effective January 1, 2018."
+              },
+              {
+                "rule_id": 4743,
+                "summary": "Maryland Medicaid managed care covers medically necessary remote patient monitoring services for MCO enrollees as described in COMAR 10.09.96."
+              },
+              {
+                "rule_id": 4744,
+                "summary": "Maryland Medicaid permanently covers remote patient monitoring for qualifying participants whose conditions and medical histories can be monitored remotely, and no longer requires prior authorization in fee-for-service Medicaid."
+              },
+              {
+                "rule_id": 4774,
+                "summary": "The Department may preauthorize remote patient monitoring if the provider submits adequate documentation showing that the participant’s condition meets Regulation .05 criteria and that the participant has not already been preauthorized for two episodes during the past rolling calendar year."
+              },
+              {
+                "rule_id": 4775,
+                "summary": "Maryland Medicaid reimburses fee-for-service remote patient monitoring under revenue code 0581 at an all-inclusive rate of $125 per 30 days, covering equipment installation, participant training on the equipment, and daily review of transmitted readings for abnormalities."
+              }
+            ]
+          },
+          "consent": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Consent is required.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Prescribing a stimulant by telehealth is barred unless an exception applies.",
+            "rule_ids": [
+              4845,
+              4853
+            ],
+            "routes": [
+              {
+                "rule_id": 4846,
+                "summary": "The ban on telehealth prescribing of a Schedule II opiate listed under § 5–403 of the Criminal Law Article to treat pain does not apply when the recipient is a patient in a health care facility as defined in § 19–114 of the Health – General Article."
+              },
+              {
+                "rule_id": 4847,
+                "summary": "The ban on telehealth prescribing of a Schedule II opiate listed under § 5–403 of the Criminal Law Article to treat pain does not apply when the Governor has declared a state of emergency due to a catastrophic health emergency."
+              },
+              {
+                "rule_id": 4848,
+                "summary": "The ban on telehealth prescribing of a Schedule II opiate listed under § 5–403 of the Criminal Law Article to treat pain does not apply when an established bona fide practitioner–patient relationship gives the prescribing practitioner ongoing responsibility for the patient's assessment, care, and treatment and that practitioner or another health care practitioner in the same group practice previously assessed the patient in person."
+              },
+              {
+                "rule_id": 4854,
+                "summary": "The prohibition on prescribing an opiate listed in Schedule II under Maryland Criminal Law §5-403 through telehealth to treat pain does not apply when the patient is in a health care facility as defined by Maryland Health-General §19-114(d)(1)."
+              },
+              {
+                "rule_id": 4855,
+                "summary": "The prohibition on prescribing an opiate listed in Schedule II under Maryland Criminal Law §5-403 through telehealth to treat pain does not apply when the Governor has declared a state of emergency due to a catastrophic health emergency."
+              },
+              {
+                "rule_id": 4856,
+                "summary": "The prohibition on prescribing an opiate listed in Schedule II under Maryland Criminal Law §5-403 through telehealth to treat pain does not apply if the telehealth practitioner has an established bona fide relationship with the patient and ongoing responsibility for the patient's assessment, care, and treatment, and the practitioner or another health care practitioner in the same legally defined group practice previously assessed the patient in person."
+              }
+            ]
+          },
+          "private_payer_parity": {
+            "verdict": "allowed",
+            "reason": "State law requires plans to cover or pay for telehealth as for in-person care.",
+            "rule_ids": [
+              4486
+            ],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
+      "code": "ME",
+      "name": "Maine",
+      "rules": 46,
+      "approved_by_a_person": 39,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no ME licence and no ME telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 4467,
+                "summary": "A physician licensed in another state may order up to 90 days of home health care for a Maine resident without a Maine medical or osteopathic license if the physician, the order, and the home health care provider meet the requirements of §2145-A."
+              },
+              {
+                "rule_id": 4469,
+                "summary": "After consulting the appropriate licensing authority, the Director of Maine’s Office of Professional and Occupational Regulation may waive licensure documentation requirements case by case for applicants educated, experienced, or licensed in another jurisdiction if they demonstrate extreme hardship and the waiver does not lower proficiency standards."
+              },
+              {
+                "rule_id": 4470,
+                "summary": "After consulting the appropriate licensing authority, the Director of Maine’s Office of Professional and Occupational Regulation may waive examination and license fees set under paragraph D case by case for applicants educated, experienced, or licensed in another jurisdiction who demonstrate extreme hardship."
+              },
+              {
+                "rule_id": 4471,
+                "summary": "Unless its governing law expressly prohibits it, Maine’s Office of Professional and Occupational Regulation or a board or commission within it may grant a provisional license for a defined period to an applicant educated, experienced, or licensed in another jurisdiction, subject to established conditions for keeping the provisional license or obtaining full licensure."
+              },
+              {
+                "rule_id": 4478,
+                "summary": "Maine belongs to the PA Licensure Compact, which allows physician assistants with a valid, unencumbered license from another member state to obtain a privilege to practice in Maine, subject to Maine laws and regulations."
+              }
+            ]
+          },
+          "medicaid_modality": {
+            "verdict": "silent",
+            "reason": "We hold no rule that says whether live video is paid in general. It is paid for a named service only: case management; group therapy for behavioral health or addiction services.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 4450,
+                "summary": "MaineCare rules must allow group therapy for behavioral health or addiction services already covered by MaineCare to be delivered by telehealth, including interactive live video."
+              },
+              {
+                "rule_id": 4451,
+                "summary": "MaineCare rules must allow at least some portion of covered case management services to be delivered by telehealth, including interactive live video, without requiring the member to be at risk of hospitalization or emergency room admission."
+              }
+            ]
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "silent",
+            "reason": "We hold no rule that says whether audio only is paid.",
+            "rule_ids": [],
+            "routes": []
+          },
+          "consent": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Consent is required.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "allowed_with_conditions",
+            "reason": "We hold no rule that bars prescribing a stimulant by telehealth.",
+            "rule_ids": [],
+            "routes": []
+          },
+          "private_payer_parity": {
+            "verdict": "allowed",
+            "reason": "State law requires plans to cover or pay for telehealth as for in-person care.",
+            "rule_ids": [
+              4415,
+              4419,
+              4428,
+              4430,
+              4432,
+              4433
+            ],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
+      "code": "MI",
+      "name": "Michigan",
+      "rules": 228,
+      "approved_by_a_person": 161,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no MI licence and no MI telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 7112,
+                "summary": "Michigan is a member of the PA Licensure Compact, which lets physician assistants with a valid, unencumbered license from another member state obtain a compact privilege to practice in Michigan."
+              }
+            ]
+          },
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes live video.",
+            "rule_ids": [
+              5162
+            ],
+            "routes": [
+              {
+                "rule_id": 5093,
+                "summary": "Michigan Medicaid covers audio-only telemedicine for designated procedure codes when the beneficiary cannot access simultaneous audio and video because of technology constraints or other concerns and prefers audio-only care."
+              },
+              {
+                "rule_id": 5970,
+                "summary": "Michigan Medicaid covers asynchronous telemedicine services under the codes listed on the applicable provider-specific fee schedule, with additional program-specific coverage identified on individual program fee schedules and in the applicable program sections."
+              }
+            ]
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes audio only.",
+            "rule_ids": [
+              5162,
+              5963
+            ],
+            "routes": [
+              {
+                "rule_id": 5091,
+                "summary": "Michigan’s medical assistance and Healthy Michigan programs cover telemedicine when the distant provider interacts with the recipient in real time using audio and video, with reimbursement contingent on federal financial participation."
+              },
+              {
+                "rule_id": 5134,
+                "summary": "Michigan Medicaid covers live-video telemedicine as a form of real-time telemedicine when an MDHHS-enrolled provider meets all applicable telemedicine policy requirements."
+              },
+              {
+                "rule_id": 5135,
+                "summary": "Michigan Medicaid reimburses allowable live-video telemedicine services at the same rate as in-person services, regardless of the beneficiary’s physical location during the visit."
+              },
+              {
+                "rule_id": 5151,
+                "summary": "Michigan Medicaid covers synchronous telemedicine, including live video, when a Medicaid-enrolled health care professional in a different location provides an eligible service and meets all applicable general and program-specific telemedicine requirements."
+              },
+              {
+                "rule_id": 5211,
+                "summary": "Michigan’s medical assistance program and Healthy Michigan program cover telemedicine when a distant provider interacts with the recipient in real time using audio and video."
+              },
+              {
+                "rule_id": 5226,
+                "summary": "Michigan Medicaid allows a qualifying live audio-video visit to count as a medical, dental, or behavioral health encounter at an FQHC when the treating provider exercises independent clinical judgment and documents the encounter in the medical record."
+              },
+              {
+                "rule_id": 5922,
+                "summary": "A Medicaid telemedicine service furnished at a distant-site FQHC may qualify for prospective payment if it counts as a face-to-face visit, which can occur by live audio and video."
+              },
+              {
+                "rule_id": 5970,
+                "summary": "Michigan Medicaid covers asynchronous telemedicine services under the codes listed on the applicable provider-specific fee schedule, with additional program-specific coverage identified on individual program fee schedules and in the applicable program sections."
+              }
+            ]
+          },
+          "consent": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Consent is required.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "allowed",
+            "reason": "We hold no rule that bars prescribing a stimulant by telehealth.",
+            "rule_ids": [
+              7115,
+              7116,
+              7119
+            ],
+            "routes": []
+          },
+          "private_payer_parity": {
+            "verdict": "allowed",
+            "reason": "State law requires plans to cover or pay for telehealth as for in-person care.",
+            "rule_ids": [
+              5077
+            ],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
       "code": "MN",
       "name": "Minnesota",
       "rules": 74,
@@ -2059,6 +2885,1292 @@
               1020,
               1021,
               1025
+            ],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
+      "code": "MO",
+      "name": "Missouri",
+      "rules": 100,
+      "approved_by_a_person": 70,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no MO licence and no MO telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 5428,
+                "summary": "A health care provider licensed in another state may provide informal telehealth consultation involving a Missouri patient without a full Missouri license if the consultation is irregular or infrequent, occurs outside a contractual relationship, and involves no expectation or exchange of direct or indirect compensation."
+              },
+              {
+                "rule_id": 5429,
+                "summary": "A health care provider licensed and located in another state may provide telehealth services to a Missouri patient without a full Missouri license in an emergency or disaster if no charge is made for the medical assistance."
+              },
+              {
+                "rule_id": 5430,
+                "summary": "A health care provider licensed and located in another state may provide episodic telehealth consultation without a full Missouri license when the consultation is requested by and provided to a physician in Missouri."
+              },
+              {
+                "rule_id": 5431,
+                "summary": "A person with at least three years of experience in another state or the District of Columbia in a profession that requires a license in Missouri but did not require one where the person worked may apply for a one-time, nonrenewable, two-year Missouri temporary license in that profession."
+              },
+              {
+                "rule_id": 5434,
+                "summary": "A Missouri oversight body that uses a Missouri-law examination in its licensing process may require a section 324.004 temporary-license applicant to take and pass that examination."
+              },
+              {
+                "rule_id": 5440,
+                "summary": "The oversight body may terminate a section 324.004 temporary license if an applicant who did not reside in Missouri fails to provide proof of Missouri domicile within 60 days after receiving the license."
+              },
+              {
+                "rule_id": 5446,
+                "summary": "A health care provider who obtains a Missouri license through section 324.009 is fully licensed within the profession’s scope of practice and may provide telehealth in Missouri on the same terms as a provider licensed without a waiver."
+              },
+              {
+                "rule_id": 5447,
+                "summary": "A person with a valid current license from a qualifying jurisdiction and at least one year of licensure there may apply to the relevant Missouri oversight body for a license in the same occupation or profession at the same practice level."
+              },
+              {
+                "rule_id": 5449,
+                "summary": "A Missouri oversight body that administers a state-law examination as part of its licensing application process may require a reciprocity applicant under the ordinary waiver pathway to take and pass that examination."
+              },
+              {
+                "rule_id": 5453,
+                "summary": "Missouri’s oversight body may deny a reciprocity license until the jurisdiction that took disciplinary action against the applicant resolves the matter."
+              },
+              {
+                "rule_id": 5454,
+                "summary": "The Missouri reciprocity pathway does not prevent the oversight body from denying a license on grounds stated in laws governing the occupation or profession for which the applicant seeks licensure."
+              },
+              {
+                "rule_id": 5459,
+                "summary": "Missouri’s Athletic Trainer Compact allows an athletic trainer with a qualifying license from another member state to provide athletic training services in Missouri, including by telehealth, under a compact privilege if the trainer meets the compact’s requirements and follows Missouri’s scope-of-practice laws when the patient is in Missouri."
+              },
+              {
+                "rule_id": 5465,
+                "summary": "Missouri is a member of the PA Licensure Compact."
+              },
+              {
+                "rule_id": 5466,
+                "summary": "Missouri is a member of the Physical Therapy Compact and actively issues and accepts compact privileges."
+              }
+            ]
+          },
+          "medicaid_modality": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Payable for live video, with conditions.",
+            "rule_ids": [
+              5354,
+              5356,
+              5357,
+              5391,
+              5392,
+              5393,
+              5395
+            ],
+            "routes": []
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Payable for audio only, with conditions.",
+            "rule_ids": [
+              5354,
+              5356,
+              5357,
+              5391,
+              5392,
+              5393,
+              5395
+            ],
+            "routes": []
+          },
+          "consent": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Consent is required.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Prescribing a stimulant by telehealth is barred unless an exception applies.",
+            "rule_ids": [
+              5483,
+              5485
+            ],
+            "routes": [
+              {
+                "rule_id": 5484,
+                "summary": "A physician, the physician's on-call designee, or an advanced practice registered nurse, physician assistant, or assistant physician in a collaborative practice arrangement with that physician may prescribe a drug, controlled substance, or other treatment based solely on a telemedicine evaluation if it is within the prescriber's scope of practice and the physician has a previously established and ongoing relationship with the patient."
+              }
+            ]
+          },
+          "private_payer_parity": {
+            "verdict": "allowed",
+            "reason": "State law requires plans to cover or pay for telehealth as for in-person care.",
+            "rule_ids": [
+              5323,
+              5331,
+              5332,
+              5340,
+              5341
+            ],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
+      "code": "MS",
+      "name": "Mississippi",
+      "rules": 53,
+      "approved_by_a_person": 40,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no MS licence and no MS telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 5281,
+                "summary": "A physician without Mississippi licensure may interpret clinical laboratory, pathology, and histopathology studies without the work counting as telemedicine if a Mississippi-licensed provider is responsible for accepting, rejecting, or modifying the interpretation and retains exclusive control over any subsequent therapy or additional diagnostics."
+              },
+              {
+                "rule_id": 5296,
+                "summary": "Mississippi is a member of the Counseling Compact."
+              }
+            ]
+          },
+          "medicaid_modality": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Payable for live video, with conditions.",
+            "rule_ids": [
+              5255,
+              5256,
+              5258,
+              5259,
+              5260,
+              5262
+            ],
+            "routes": []
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Payable for audio only, with conditions.",
+            "rule_ids": [
+              5256,
+              5258,
+              5260,
+              5262
+            ],
+            "routes": []
+          },
+          "consent": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Consent is required.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "not_allowed",
+            "reason": "A rule bars prescribing a stimulant by telehealth.",
+            "rule_ids": [
+              5313
+            ],
+            "routes": []
+          },
+          "private_payer_parity": {
+            "verdict": "silent",
+            "reason": "We hold no rule that makes a private plan cover or pay for telehealth at parity.",
+            "rule_ids": [],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
+      "code": "MT",
+      "name": "Montana",
+      "rules": 96,
+      "approved_by_a_person": 67,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no MT licence and no MT telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 5615,
+                "summary": "A physician lawfully practicing medicine in another state or territory may render services in Montana without a Montana medical license if the services are limited to an occasional case and the physician has neither established or regularly used hospital connections in Montana nor an office or other service location in Montana maintained by or provided to the physician for regular use."
+              },
+              {
+                "rule_id": 5617,
+                "summary": "Montana's medical licensing chapter does not prohibit or require a Montana medical license for the practice of medicine by a physician licensed in another state and employed by the federal government."
+              },
+              {
+                "rule_id": 5624,
+                "summary": "Montana is a member of the Physician Assistant Licensure Compact."
+              },
+              {
+                "rule_id": 5625,
+                "summary": "Montana is a member of the PT Compact."
+              }
+            ]
+          },
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes live video.",
+            "rule_ids": [
+              5527
+            ],
+            "routes": [
+              {
+                "rule_id": 5502,
+                "summary": "Effective January 1, 2025, Montana Medicaid reimburses audio-only evaluation and management services billed either with codes 98000–98015 and the appropriate revenue code if applicable to the provider type, or with an evaluation and management code and the appropriate modifier and revenue code if applicable to the provider type."
+              },
+              {
+                "rule_id": 5503,
+                "summary": "Effective May 12, 2023, Montana Medicaid reimburses qualified providers for covered services delivered by telephone to Montana Healthcare Programs members when the services are medically necessary and clinically appropriate for telehealth, follow the applicable provider manual, and are not specifically required by that manual to be delivered face-to-face."
+              },
+              {
+                "rule_id": 5510,
+                "summary": "Montana Medicaid reimburses enrolled providers for medically necessary telephone telehealth at the in-person rate when the service is clinically appropriate for telehealth under department rule or policy, follows the applicable Medicaid provider manual, is not required by that manual to be face-to-face, and is provided in a setting and manner authorized by law."
+              },
+              {
+                "rule_id": 5515,
+                "summary": "Montana Medicaid permits telephone delivery of Community Based Psychiatric Rehabilitation Services when clinically indicated or when the youth lacks access to face-to-face services, which remain preferred, and requires case notes to document the reason and any attempts to identify local supports when access is the reason."
+              },
+              {
+                "rule_id": 5602,
+                "summary": "Montana Medicaid reimburses covered services delivered by qualified providers via asynchronous store-and-forward telehealth when the services are medically necessary, clinically appropriate for telehealth, comply with the applicable provider manual, and are not specifically required by that manual to be delivered face-to-face."
+              }
+            ]
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Payable for audio only, with conditions.",
+            "rule_ids": [
+              5503,
+              5510,
+              5544
+            ],
+            "routes": []
+          },
+          "consent": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Consent is required.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "silent",
+            "reason": "We hold no rule on prescribing by telehealth for this visit.",
+            "rule_ids": [],
+            "routes": []
+          },
+          "private_payer_parity": {
+            "verdict": "allowed",
+            "reason": "State law requires plans to cover or pay for telehealth as for in-person care.",
+            "rule_ids": [
+              5492,
+              5493,
+              5494
+            ],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
+      "code": "NC",
+      "name": "North Carolina",
+      "rules": 295,
+      "approved_by_a_person": 211,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no NC licence and no NC telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 6897,
+                "summary": "A reputable, nonregistered physician or surgeon may consult in North Carolina on an irregular basis, in person or by electronic or other means, with a resident registered physician or with medical school personnel about educational or medical training, but the exception does not apply to physicians who reside in a neighboring state and regularly practice in North Carolina."
+              },
+              {
+                "rule_id": 6898,
+                "summary": "A nonregistered physician who resides in another state or country may treat a regular patient by any method of communication if the patient contacts the physician for treatment while temporarily in North Carolina."
+              },
+              {
+                "rule_id": 6906,
+                "summary": "North Carolina is a member of the Physical Therapy Compact."
+              },
+              {
+                "rule_id": 7122,
+                "summary": "North Carolina is a member of the Physician Assistant Licensure Compact."
+              }
+            ]
+          },
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes live video.",
+            "rule_ids": [
+              6599,
+              6656,
+              6663,
+              6665,
+              6666,
+              6828
+            ],
+            "routes": [
+              {
+                "rule_id": 6520,
+                "summary": "NC Medicaid covers audio-only telephone services for remote evaluation and consultation support between a provider and a beneficiary or between providers, as specified in Attachment A and program-specific coverage policies."
+              },
+              {
+                "rule_id": 6530,
+                "summary": "North Carolina Medicaid covers audio-only evaluation and management at federally qualified health centers and rural health clinics as a non-core, fee-for-service visit billed under HCPCS G0071 when furnished by a physician, nurse practitioner, psychiatric nurse practitioner, physician assistant, or certified nurse midwife."
+              },
+              {
+                "rule_id": 6865,
+                "summary": "Federally qualified health center lookalikes may bill NC Medicaid for the remote patient monitoring services marked with a plus sign in Attachment A."
+              },
+              {
+                "rule_id": 6867,
+                "summary": "NC Medicaid may cover remote patient monitoring, including videos submitted by an established patient, asynchronous store-and-forward, or both, subject to the applicable clinical coverage policy."
+              }
+            ]
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "silent",
+            "reason": "We hold no rule that says whether audio only is paid in general. It is paid for a named service only: CDSA services billed under codes +90785, 90832, 90834, 90837, 90839, +90840, 90846, 90847, or 90849; Community Support Team (CST); Medical or counseling portions of office-based opioid treatment; Mobile Crisis Management immediate crisis response; Opioid Treatment Program behavioral health crisis response; Opioid Treatment Program clinical services; Opioid Treatment Program counseling; Opioid Treatment Program physician medical services; RB-BHT caregiver services (CPT 97156 and 97157); antepartum and postpartum care visits; diagnostic assessment; face-to-face encounter for home health eligibility certification; family planning services; individual peer support services (H0038); originating-site facility fee for hybrid antepartum or postpartum care; outpatient behavioral health services; outpatient specialized therapy; remote evaluation and consultation support; select NC Innovations waiver services listed in Attachment A; select enhanced mental health and substance abuse services under Policy 8A; select outpatient behavioral health services under Policy 8C; selected obstetrical services; supported living; synchronous audio-only services (CPT 98008–98016); telehealth-eligible family planning visits; telephonic evaluation and management.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 6520,
+                "summary": "NC Medicaid covers audio-only telephone services for remote evaluation and consultation support between a provider and a beneficiary or between providers, as specified in Attachment A and program-specific coverage policies."
+              },
+              {
+                "rule_id": 6521,
+                "summary": "Effective January 1, 2025, NC Medicaid covers synchronous audio-only services billed under CPT codes 98008–98016 by the provider types listed in Attachment A."
+              },
+              {
+                "rule_id": 6525,
+                "summary": "NC Medicaid covers audio-only delivery of RB-BHT caregiver services billed under CPT 97156 or 97157, and providers must offer those services by telephone when the criteria in subsections 3.1.2 and 3.2.5 are met."
+              },
+              {
+                "rule_id": 6527,
+                "summary": "NC Medicaid covers audio-only telephone delivery of select outpatient behavioral health services listed in Attachment A only when the beneficiary’s physical or behavioral health status, or a transportation or telehealth technology barrier, prevents participation in person or via telehealth."
+              },
+              {
+                "rule_id": 6530,
+                "summary": "North Carolina Medicaid covers audio-only evaluation and management at federally qualified health centers and rural health clinics as a non-core, fee-for-service visit billed under HCPCS G0071 when furnished by a physician, nurse practitioner, psychiatric nurse practitioner, physician assistant, or certified nurse midwife."
+              },
+              {
+                "rule_id": 6547,
+                "summary": "NC Medicaid allows individual Peer Support Services billed under H0038 in 15-minute units by an eligible North Carolina Certified Peer Support Specialist to be delivered by telephone to eligible beneficiaries when the policy’s coverage and audio-only criteria are met."
+              },
+              {
+                "rule_id": 6553,
+                "summary": "NC Medicaid permits telephone delivery of select enhanced mental health and substance abuse services identified in Attachments A and D of Policy 8A, subject to Policy 1-H."
+              },
+              {
+                "rule_id": 6554,
+                "summary": "NC Medicaid covers immediate telephone response as a component of Mobile Crisis Management to assess an acute crisis and determine risk, mental status, medical stability, and the appropriate response."
+              },
+              {
+                "rule_id": 6557,
+                "summary": "North Carolina Medicaid’s covered Opioid Treatment Program may provide clinically appropriate behavioral health crisis response by telephone as part of its required round-the-clock support."
+              },
+              {
+                "rule_id": 6567,
+                "summary": "NC Medicaid allows eligible providers to conduct antepartum and postpartum care visits by telehealth, but not by virtual patient communication, and requires an in-person follow-up within the first trimester if the initial antepartum visit is conducted by telehealth."
+              },
+              {
+                "rule_id": 6569,
+                "summary": "North Carolina Medicaid covers telephone contact with the beneficiary as part of Community Support Team services, but at least 75 percent of the services delivered by each credentialed provider site must be face-to-face with the beneficiary, with only the remaining time available for phone or collateral contact."
+              },
+              {
+                "rule_id": 6573,
+                "summary": "NC Medicaid permits audio-only telephone delivery under the Children’s Developmental Service Agencies policy for codes +90785, 90832, 90834, 90837, 90839, +90840, 90846, 90847, and 90849 when the service meets Policy 8-J coverage criteria and follows Policy 1-H."
+              },
+              {
+                "rule_id": 6610,
+                "summary": "NC Medicaid permits select outpatient behavioral health services under Policy 8C to be delivered by telehealth when Attachment A and Clinical Coverage Policy 1-H allow it."
+              },
+              {
+                "rule_id": 6649,
+                "summary": "NC Medicaid permits telehealth for the medical or counseling portions of office-based opioid treatment under clinical coverage policy 1H, but for medical management the beneficiary must be at a facility where a nurse practitioner, physician assistant, or MD can conduct a physical exam at the time of the visit."
+              },
+              {
+                "rule_id": 6651,
+                "summary": "NC Medicaid’s Opioid Treatment Program policy permits clinical staff to provide counseling as needed, either in person or by telehealth, and requires staff to be available five days per week."
+              },
+              {
+                "rule_id": 6653,
+                "summary": "NC Medicaid’s Opioid Treatment Program policy permits program physicians or qualified physician extenders to deliver other physician medical services by telehealth when medically appropriate, but this permission does not extend to intakes, induction services, or ongoing beneficiary care."
+              },
+              {
+                "rule_id": 6654,
+                "summary": "NC Medicaid’s Opioid Treatment Program policy permits clinical services by telehealth based on the beneficiary’s needs if the services are identified, meet medical necessity criteria based on the clinical assessment, and are documented in the beneficiary’s individualized person-centered plan."
+              },
+              {
+                "rule_id": 6670,
+                "summary": "NC Medicaid permits only selected outpatient specialized therapy services to be delivered by telehealth, subject to the policy’s clinical and beneficiary safeguards."
+              },
+              {
+                "rule_id": 6683,
+                "summary": "NC Medicaid permits selected family planning services to be delivered by telehealth when they are listed in Attachment A and follow Clinical Coverage Policy 1-H."
+              },
+              {
+                "rule_id": 6684,
+                "summary": "Providers eligible under Policy 1E-7 may furnish the family planning services listed as telehealth-eligible in Attachment A to new and established Family Planning Medicaid beneficiaries."
+              },
+              {
+                "rule_id": 6689,
+                "summary": "NC Medicaid allows telehealth to satisfy the face-to-face encounter requirement for home health eligibility certification when the encounter complies with federal rules and Clinical Coverage Policy 1H."
+              },
+              {
+                "rule_id": 6711,
+                "summary": "North Carolina Medicaid covers medically necessary Diagnostic Assessment by telehealth when the beneficiary, service, and provider meet the policy’s coverage requirements."
+              },
+              {
+                "rule_id": 6713,
+                "summary": "NC Medicaid permits select NC Innovations waiver services listed in Attachment A to be delivered by telehealth when clinically indicated for the beneficiary, the beneficiary needs only verbal cueing or prompting to complete tasks, and the service follows Clinical Coverage Policy 1-H."
+              },
+              {
+                "rule_id": 6715,
+                "summary": "NC Innovations Supported Living may use telecare to address safety during assessed periods without on-site staff if the Individual Support Plan includes a specific plan for health and safety and the provider maintains staffing for emergencies or crises."
+              },
+              {
+                "rule_id": 6731,
+                "summary": "NC Medicaid permits selected obstetrical services to be delivered by telehealth if they follow Clinical Coverage Policy 1-H."
+              },
+              {
+                "rule_id": 6740,
+                "summary": "Eligible providers billing global or package obstetrical codes may bill a separate originating-site facility fee for each medically necessary hybrid telehealth visit with a qualifying supporting home visit."
+              },
+              {
+                "rule_id": 6579,
+                "summary": "NC Medicaid covers eligible live-video services under Policy 1H when they are medically necessary, tailored to the beneficiary’s needs, safe to furnish, and not primarily for convenience, and no equally effective and more conservative or less costly treatment is available statewide."
+              },
+              {
+                "rule_id": 6583,
+                "summary": "NC Medicaid does not require prior authorization or an initial in-person exam merely because care is delivered by live video, but service-specific prior approval requirements still apply and providers establishing a new patient relationship must meet the applicable examination and documentation standards."
+              },
+              {
+                "rule_id": 6588,
+                "summary": "NC Medicaid covers and reimburses two-way, real-time interactive audio and video visits at the in-person rate when the service is allowed under the applicable clinical coverage policy, meets the standard of care, and uses secure, HIPAA-compliant technology with live audio and video."
+              },
+              {
+                "rule_id": 6590,
+                "summary": "NC Medicaid covers eligible live-video services when the provider meets the policy’s pre-service safeguards."
+              },
+              {
+                "rule_id": 6638,
+                "summary": "NC Medicaid lists psychotherapy for crisis add-on code 90840 as eligible for live video when used with code 90839."
+              },
+              {
+                "rule_id": 6766,
+                "summary": "NC Medicaid does not restrict where a provider may furnish live-video telehealth, but the provider must protect the beneficiary’s privacy."
+              },
+              {
+                "rule_id": 6767,
+                "summary": "Federally Qualified Health Centers, FQHC Look-Alikes, and Rural Health Centers are eligible distant sites for NC Medicaid live-video telehealth and must follow Attachment A’s coding and billing guidelines."
+              },
+              {
+                "rule_id": 6774,
+                "summary": "Federally qualified health centers and rural health centers may bill NC Medicaid for live-video telehealth services that meet the core-service billing requirements in Clinical Coverage Policy 1D-4."
+              },
+              {
+                "rule_id": 6803,
+                "summary": "NC Medicaid does not restrict where a beneficiary may be located when receiving covered live-video telehealth."
+              },
+              {
+                "rule_id": 6865,
+                "summary": "Federally qualified health center lookalikes may bill NC Medicaid for the remote patient monitoring services marked with a plus sign in Attachment A."
+              },
+              {
+                "rule_id": 6867,
+                "summary": "NC Medicaid may cover remote patient monitoring, including videos submitted by an established patient, asynchronous store-and-forward, or both, subject to the applicable clinical coverage policy."
+              }
+            ]
+          },
+          "consent": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Consent is required.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "silent",
+            "reason": "We hold no rule on prescribing by telehealth for this visit.",
+            "rule_ids": [],
+            "routes": []
+          },
+          "private_payer_parity": {
+            "verdict": "silent",
+            "reason": "We hold no rule that makes a private plan cover or pay for telehealth at parity.",
+            "rule_ids": [],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
+      "code": "ND",
+      "name": "North Dakota",
+      "rules": 180,
+      "approved_by_a_person": 142,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no ND licence and no ND telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 7089,
+                "summary": "A qualifying out-of-state physician may continue previously provided care by telehealth without a North Dakota license for a North Dakota resident while the patient is in North Dakota, subject to the established-relationship, referral, and one-year limits."
+              },
+              {
+                "rule_id": 7090,
+                "summary": "A qualifying out-of-state physician may provide temporary care by telehealth without a North Dakota license to an established patient who is temporarily in North Dakota and needs care from that physician as their primary provider."
+              },
+              {
+                "rule_id": 7091,
+                "summary": "A qualifying out-of-state physician may provide telehealth services without a North Dakota license to prepare for a scheduled in-person care visit."
+              },
+              {
+                "rule_id": 7092,
+                "summary": "A qualifying physician licensed in another state may consult by telemedicine or other means without a North Dakota license at the request of a North Dakota-licensed physician who has been and remains responsible for the patient's diagnosis and treatment in North Dakota."
+              },
+              {
+                "rule_id": 7093,
+                "summary": "A qualifying out-of-state physician may provide gratuitous emergency care by telehealth without a North Dakota license."
+              },
+              {
+                "rule_id": 7096,
+                "summary": "A physician with a permanent, unrestricted license to practice medicine or osteopathy in a U.S. state or territory, the District of Columbia, or a Canadian province may practice medicine or osteopathy in North Dakota without first obtaining a North Dakota Board of Medicine license when acting as a member of an organ harvest team."
+              },
+              {
+                "rule_id": 7097,
+                "summary": "A physician with a permanent, unrestricted license to practice medicine or osteopathy in a U.S. state or territory, the District of Columbia, or a Canadian province may practice medicine or osteopathy in North Dakota without first obtaining a North Dakota Board of Medicine license when on board an air ambulance as part of its treatment team."
+              },
+              {
+                "rule_id": 7098,
+                "summary": "A physician with a permanent, unrestricted license to practice medicine or osteopathy in a U.S. state or territory, the District of Columbia, or a Canadian province may provide a one-time consultation on a patient's diagnosis to a North Dakota-licensed physician without first obtaining a North Dakota Board of Medicine license."
+              },
+              {
+                "rule_id": 7100,
+                "summary": "A physician with a permanent, unrestricted license to practice medicine or osteopathy in a U.S. state or territory, the District of Columbia, or a Canadian province may provide consultation or teaching assistance for a charitable organization without first obtaining a North Dakota Board of Medicine license if the board approved the assistance in advance."
+              },
+              {
+                "rule_id": 7101,
+                "summary": "A physician with a permanent, unrestricted license to practice medicine or osteopathy in a U.S. state or territory, the District of Columbia, or a Canadian province may practice medicine or osteopathy in North Dakota without first obtaining a North Dakota Board of Medicine license when permitted under rules adopted by the board."
+              },
+              {
+                "rule_id": 7103,
+                "summary": "A foreign practitioner may provide remote nutrition care to treat or manage a disease or medical condition in North Dakota without a North Dakota license if the care stays within the scope of the practitioner’s license and title 43 and continues a relationship formed in the jurisdiction where the practitioner is currently licensed."
+              },
+              {
+                "rule_id": 7104,
+                "summary": "A foreign practitioner may provide nutrition care to treat or manage a disease or medical condition in North Dakota without a North Dakota license if the care stays within the practitioner’s licensed scope and title 43, is provided in consultation with a board licensee, and involves no direct communication in North Dakota with the recipient except in that licensee’s presence, with both practitioners responsible for the care."
+              },
+              {
+                "rule_id": 7105,
+                "summary": "With prior written application and board approval, a foreign practitioner may provide medical nutrition therapy or nutrition care to treat or manage a disease or medical condition in North Dakota under section 43-51-05, without a board license, within the practitioner’s licensed scope and title 43 for no more than 30 full or partial days in the year beginning on the approval date."
+              },
+              {
+                "rule_id": 7110,
+                "summary": "North Dakota is a member of the Physician Assistant Licensure Compact."
+              },
+              {
+                "rule_id": 7111,
+                "summary": "A physician assistant with a valid, unencumbered license issued by another compact member state may obtain a compact privilege to practice in North Dakota and must follow North Dakota's laws and regulations when practicing under that privilege."
+              },
+              {
+                "rule_id": 7129,
+                "summary": "North Dakota is a member of the Physical Therapy Compact."
+              }
+            ]
+          },
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes live video.",
+            "rule_ids": [
+              6928,
+              6980,
+              7007,
+              7080
+            ],
+            "routes": [
+              {
+                "rule_id": 6922,
+                "summary": "North Dakota Medicaid covers eligible telehealth services by two-way, real-time audio-only communication when the member is at home, the distant-site physician or practitioner is technically capable of using an interactive telecommunications system, and the member cannot use or does not consent to video."
+              },
+              {
+                "rule_id": 6925,
+                "summary": "North Dakota Medicaid lists modifier 93 for synchronous telephone or other real-time interactive audio-only services on professional claims."
+              },
+              {
+                "rule_id": 6926,
+                "summary": "North Dakota Medicaid lists modifier 93 for synchronous telephone or other real-time interactive audio-only services on institutional claims, with modifiers not required on Medicare-primary claims."
+              }
+            ]
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes audio only.",
+            "rule_ids": [
+              6980,
+              7007
+            ],
+            "routes": []
+          },
+          "consent": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Consent is required.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "allowed_with_conditions",
+            "reason": "We hold no rule that bars prescribing a stimulant by telehealth.",
+            "rule_ids": [
+              7133,
+              7134,
+              7141,
+              7146,
+              7148
+            ],
+            "routes": []
+          },
+          "private_payer_parity": {
+            "verdict": "allowed",
+            "reason": "State law requires plans to cover or pay for telehealth as for in-person care.",
+            "rule_ids": [
+              6907,
+              6911,
+              6915
+            ],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
+      "code": "NE",
+      "name": "Nebraska",
+      "rules": 47,
+      "approved_by_a_person": 39,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no NE licence and no NE telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 5713,
+                "summary": "A physician licensed and in good standing in another state may, if eligible for the exception, consult with a Nebraska-licensed physician without a Nebraska license when incidentally called into Nebraska or contacted electronically or through another medium, but a radiology specialist’s interpretation of a radiological image does not qualify."
+              },
+              {
+                "rule_id": 5714,
+                "summary": "A physician licensed and in good standing in another state may, if eligible for the exception, order diagnostic or therapeutic services from that state for a person in Nebraska on an irregular or occasional basis without a Nebraska license, provided the physician has no Nebraska office or other location maintained or furnished for regular use in providing professional services or receiving calls."
+              },
+              {
+                "rule_id": 5721,
+                "summary": "Nebraska is a member of the Physical Therapy Compact."
+              },
+              {
+                "rule_id": 5722,
+                "summary": "Nebraska is a member of the Physician Assistant Licensure Compact, under which a physician assistant with a valid, unencumbered license from another member state may practice in Nebraska by obtaining a Nebraska compact privilege and following Nebraska law and regulations."
+              }
+            ]
+          },
+          "medicaid_modality": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Payable for live video, with conditions.",
+            "rule_ids": [
+              5666
+            ],
+            "routes": []
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Payable for audio only, with conditions.",
+            "rule_ids": [
+              5666
+            ],
+            "routes": []
+          },
+          "consent": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Consent is required.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "allowed",
+            "reason": "We hold no rule that bars prescribing a stimulant by telehealth.",
+            "rule_ids": [
+              5725
+            ],
+            "routes": []
+          },
+          "private_payer_parity": {
+            "verdict": "allowed",
+            "reason": "State law requires plans to cover or pay for telehealth as for in-person care.",
+            "rule_ids": [
+              5630,
+              5631,
+              5635,
+              5636,
+              5637,
+              5639
+            ],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
+      "code": "NH",
+      "name": "New Hampshire",
+      "rules": 128,
+      "approved_by_a_person": 108,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no NH licence and no NH telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 6097,
+                "summary": "An out-of-state physician who provides telemedicine consultation services pursuant to RSA 329:21, II, is exempt from the licensure requirement in RSA 329:1-d, II."
+              },
+              {
+                "rule_id": 6099,
+                "summary": "Out-of-state radiologists providing teleradiology consultations under RSA 329:21, II are exempt from the licensure requirement in RSA 329:1-b."
+              },
+              {
+                "rule_id": 6100,
+                "summary": "A legally qualified physician in another state or country may consult without a New Hampshire license when called by a New Hampshire licensee who is responsible for the patient's diagnosis and treatment, unless the licensing board determines that the consultation is regular or frequent."
+              },
+              {
+                "rule_id": 6101,
+                "summary": "A physician who lives on the border in a neighboring state and is authorized to practice there may extend that practice into New Hampshire without a New Hampshire license if the physician does not open an office or designate a place in New Hampshire to see patients or receive calls."
+              },
+              {
+                "rule_id": 6102,
+                "summary": "A nonresident's regular or family physician may attend the patient without a New Hampshire license when called during the patient's temporary stay in New Hampshire, provided that such family physicians are legally registered in some state."
+              },
+              {
+                "rule_id": 6103,
+                "summary": "A physician licensed in another state may care for a patient in New Hampshire without a New Hampshire license if the physician-patient relationship exists in the physician's home state of licensure and the physician examines the patient in person as often as appropriate for the patient and their condition, but at least annually."
+              },
+              {
+                "rule_id": 6106,
+                "summary": "Despite contrary laws or regulations, any health care provider physically located in New Hampshire may conduct a telehealth prescreening with a patient in any state or jurisdiction if a physician has diagnosed the patient with a terminal illness."
+              },
+              {
+                "rule_id": 6109,
+                "summary": "New Hampshire is a member of the Counseling Compact."
+              },
+              {
+                "rule_id": 6113,
+                "summary": "New Hampshire is a member of the Physician Assistant Licensure Compact."
+              }
+            ]
+          },
+          "medicaid_modality": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Payable for live video, with conditions.",
+            "rule_ids": [
+              6038,
+              6039,
+              6047,
+              6048,
+              6049,
+              6055,
+              6061,
+              6062,
+              6063,
+              6064,
+              6065,
+              6067
+            ],
+            "routes": []
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Payable for audio only, with conditions.",
+            "rule_ids": [
+              5905,
+              5906,
+              6038,
+              6047,
+              6048,
+              6064
+            ],
+            "routes": []
+          },
+          "consent": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Consent is required.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Prescribing a stimulant by telehealth is barred unless an exception applies.",
+            "rule_ids": [
+              6136
+            ],
+            "routes": [
+              {
+                "rule_id": 6125,
+                "summary": "A physician licensed under RSA chapter 329 may prescribe Schedule II through IV non-opioid or opioid controlled drugs by telemedicine, subject to follow-up evaluation and compliance with all federal and state laws and regulations."
+              },
+              {
+                "rule_id": 6137,
+                "summary": "Prescribers defined in RSA 329:1-d, I and RSA 326-B:2, XII(a) may prescribe a Schedule II through IV non-opioid controlled drug by telemedicine if they are licensed to prescribe it, comply with federal law, and meet the follow-up examination requirement."
+              },
+              {
+                "rule_id": 6138,
+                "summary": "Prescribers defined in RSA 329:1-d, I and RSA 326-B:2, XII(a) may prescribe a Schedule II through IV opioid controlled drug by telemedicine if they are licensed to prescribe it, comply with federal law, and meet the follow-up examination requirement."
+              },
+              {
+                "rule_id": 6150,
+                "summary": "A physician associate licensed under this chapter may prescribe opioid and non-opioid Schedule II through IV controlled drugs by telemedicine, subject to follow-up evaluation and compliance with federal and state law."
+              }
+            ]
+          },
+          "private_payer_parity": {
+            "verdict": "allowed",
+            "reason": "State law requires plans to cover or pay for telehealth as for in-person care.",
+            "rule_ids": [
+              5869,
+              5870,
+              5874,
+              5879,
+              5884,
+              5885,
+              5888
+            ],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
+      "code": "NJ",
+      "name": "New Jersey",
+      "rules": 15,
+      "approved_by_a_person": 11,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no NJ licence and no NJ telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 6212,
+                "summary": "New Jersey is a member of the Physical Therapy Compact."
+              }
+            ]
+          },
+          "medicaid_modality": {
+            "verdict": "silent",
+            "reason": "We hold no rule that says whether live video is paid in general. It is paid for a named service only: Medicaid-covered behavioral health services for students.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 6191,
+                "summary": "The Division of Medical Assistance and Health Services or its contracted Medicaid managed care organization must reimburse a local education agency for Medicaid-covered behavioral health services delivered via telehealth to a Medicaid-eligible student by a Medicaid-approved licensed medical practitioner or a Medicaid-approved local education agency."
+              },
+              {
+                "rule_id": 6183,
+                "summary": "NJ FamilyCare permits asynchronous store-and-forward technology combined with interactive, real-time, two-way audio instead of live video when the provider determines that the accepted standard of care for a face-to-face visit can be met."
+              }
+            ]
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "silent",
+            "reason": "We hold no rule that says whether audio only is paid in general. It is paid for a named service only: Medicaid-covered behavioral health services for students.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 6191,
+                "summary": "The Division of Medical Assistance and Health Services or its contracted Medicaid managed care organization must reimburse a local education agency for Medicaid-covered behavioral health services delivered via telehealth to a Medicaid-eligible student by a Medicaid-approved licensed medical practitioner or a Medicaid-approved local education agency."
+              },
+              {
+                "rule_id": 6183,
+                "summary": "NJ FamilyCare permits asynchronous store-and-forward technology combined with interactive, real-time, two-way audio instead of live video when the provider determines that the accepted standard of care for a face-to-face visit can be met."
+              }
+            ]
+          },
+          "consent": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Consent is required.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "silent",
+            "reason": "We hold no rule on prescribing by telehealth for this visit.",
+            "rule_ids": [],
+            "routes": []
+          },
+          "private_payer_parity": {
+            "verdict": "allowed",
+            "reason": "State law requires plans to cover or pay for telehealth as for in-person care.",
+            "rule_ids": [
+              6156
+            ],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
+      "code": "NM",
+      "name": "New Mexico",
+      "rules": 87,
+      "approved_by_a_person": 77,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no NM licence and no NM telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 6306,
+                "summary": "The New Mexico board may require a telemedicine-license applicant with prior disciplinary or other action against them to meet with the full board."
+              },
+              {
+                "rule_id": 6307,
+                "summary": "The New Mexico board may issue a license to practice medicine across state lines to a physician with prior disciplinary or other action if it finds that the action does not indicate a potential threat to the public."
+              },
+              {
+                "rule_id": 6309,
+                "summary": "A New Mexico board member or agent reviews a completed telemedicine-license application and may approve it, with no personal interview required unless an application discrepancy cannot be resolved."
+              },
+              {
+                "rule_id": 6311,
+                "summary": "A physician licensed in another state may consult with a New Mexico-licensed physician without New Mexico licensure if the consultations are irregular or infrequent and involve no more than ten patients per year."
+              },
+              {
+                "rule_id": 6317,
+                "summary": "A New Mexico limited telemedicine license allows an osteopathic physician located outside the state to practice osteopathic medicine on patients located in New Mexico."
+              },
+              {
+                "rule_id": 6320,
+                "summary": "The board may require an osteopathic physician with prior disciplinary or other action to meet with the full board and may grant the cross-state license if it finds that the prior action does not indicate a potential threat to the public."
+              },
+              {
+                "rule_id": 6321,
+                "summary": "A board member or agent may approve a completed osteopathic telemedicine license application, and a personal interview is not required under the ordinary review process unless an application discrepancy cannot be resolved."
+              },
+              {
+                "rule_id": 6323,
+                "summary": "New Mexico’s limited telemedicine license allows a physician located outside New Mexico to practice medicine on patients located in New Mexico."
+              },
+              {
+                "rule_id": 6327,
+                "summary": "New Mexico has passed the Interstate Medical Licensure Compact for physicians, but implementation is still in progress."
+              }
+            ]
+          },
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes live video.",
+            "rule_ids": [
+              6247,
+              6263
+            ],
+            "routes": []
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Payable for audio only, with conditions.",
+            "rule_ids": [
+              6264
+            ],
+            "routes": []
+          },
+          "consent": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Consent is required.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "allowed_with_conditions",
+            "reason": "We hold no rule that bars prescribing a stimulant by telehealth.",
+            "rule_ids": [
+              6331,
+              6332,
+              6333,
+              6334,
+              6335,
+              6336,
+              6339
+            ],
+            "routes": []
+          },
+          "private_payer_parity": {
+            "verdict": "allowed",
+            "reason": "State law requires plans to cover or pay for telehealth as for in-person care.",
+            "rule_ids": [
+              6220
+            ],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
+      "code": "NV",
+      "name": "Nevada",
+      "rules": 116,
+      "approved_by_a_person": 85,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no NV licence and no NV telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 5827,
+                "summary": "A distant-site health care provider furnishing services within the scope of employment by or under a contract with an urban Indian organization as defined in 25 U.S.C. § 1603 is exempt from the Nevada license or certificate requirement in NRS 629.515(1) when using telehealth to direct or manage care, diagnose, or write a treatment order or prescription for a patient at an originating site in Nevada."
+              },
+              {
+                "rule_id": 5832,
+                "summary": "The Nevada Board of Medical Examiners may, subject to NRS 630.161, issue a telemedicine license to a physician licensed in another state to perform the acts listed in NRS 630.020(1) and (2) for a patient in Nevada using equipment that transmits information about the patient's medical condition electronically, by telephone, or by fiber optics, including through telehealth."
+              },
+              {
+                "rule_id": 5833,
+                "summary": "The Nevada Board of Medical Examiners may renew or modify a physician's telemedicine license issued under NRS 630.261(1), except as otherwise provided in that section."
+              },
+              {
+                "rule_id": 5840,
+                "summary": "Nevada is a member of the Counseling Compact, but the source does not list Nevada among the states where compact practice privileges are currently available."
+              },
+              {
+                "rule_id": 5841,
+                "summary": "Nevada is a member of the Emergency Medical Services Compact."
+              }
+            ]
+          },
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes live video.",
+            "rule_ids": [
+              5766,
+              5767,
+              5787,
+              5793
+            ],
+            "routes": [
+              {
+                "rule_id": 5744,
+                "summary": "For dates of service on or after October 1, 2022, Nevada Medicaid allows the listed provider types to bill codes 98966–98968 for non-physician audio-only telephone evaluation and management outside the COVID-19 public health emergency."
+              },
+              {
+                "rule_id": 5745,
+                "summary": "For dates of service on or after October 1, 2022, Nevada Medicaid allows the listed provider types to bill codes 99441–99443 for physician audio-only telephone evaluation and management outside the COVID-19 public health emergency."
+              },
+              {
+                "rule_id": 5748,
+                "summary": "Nevada Medicaid allows synchronous audio-only telehealth billing with modifier 93 when the service can appropriately be provided by that modality and is within the provider’s scope of practice."
+              },
+              {
+                "rule_id": 5751,
+                "summary": "Nevada Medicaid allows all behavioral health services to be delivered by audio-only telehealth for dates of service on or after November 29, 2023."
+              },
+              {
+                "rule_id": 5820,
+                "summary": "Nevada Medicaid and Nevada Check Up providers may bill eligible store-and-forward telehealth services using modifier GQ when they work within their scope of practice and the technology is appropriate for the service."
+              }
+            ]
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes audio only.",
+            "rule_ids": [
+              5766,
+              5767,
+              5787,
+              5793
+            ],
+            "routes": [
+              {
+                "rule_id": 5760,
+                "summary": "Nevada Medicaid and Nevada Check Up providers may use live video for services that can appropriately be delivered that way and are within the provider’s scope of practice."
+              },
+              {
+                "rule_id": 5794,
+                "summary": "Under Nevada Medicaid’s School Health Services program, any Nevada Medicaid provider may use interactive audio and video to deliver services that are within the provider’s scope of practice and appropriate for telehealth."
+              },
+              {
+                "rule_id": 5820,
+                "summary": "Nevada Medicaid and Nevada Check Up providers may bill eligible store-and-forward telehealth services using modifier GQ when they work within their scope of practice and the technology is appropriate for the service."
+              }
+            ]
+          },
+          "consent": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Consent is required.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "allowed_with_conditions",
+            "reason": "We hold no rule that bars prescribing a stimulant by telehealth.",
+            "rule_ids": [
+              5847,
+              5848
+            ],
+            "routes": []
+          },
+          "private_payer_parity": {
+            "verdict": "allowed",
+            "reason": "State law requires plans to cover or pay for telehealth as for in-person care.",
+            "rule_ids": [
+              5726,
+              5727,
+              5728,
+              5729,
+              5730,
+              5731,
+              5732,
+              5733
+            ],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
+      "code": "NY",
+      "name": "New York",
+      "rules": 127,
+      "approved_by_a_person": 78,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no NY licence and no NY telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 6468,
+                "summary": "Physicians licensed in their home state may provide occasional medical consultations through telepractice in New York under the consultation exception in Education Law Section 6526(3)."
+              }
+            ]
+          },
+          "medicaid_modality": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Payable for live video, with conditions.",
+            "rule_ids": [
+              6396,
+              6401,
+              6424
+            ],
+            "routes": []
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Payable for audio only, with conditions.",
+            "rule_ids": [
+              6377,
+              6396,
+              6424
+            ],
+            "routes": []
+          },
+          "consent": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Consent is required.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "allowed_with_conditions",
+            "reason": "We hold no rule that bars prescribing a stimulant by telehealth.",
+            "rule_ids": [
+              6488,
+              6496,
+              6510,
+              6513
+            ],
+            "routes": []
+          },
+          "private_payer_parity": {
+            "verdict": "allowed",
+            "reason": "State law requires plans to cover or pay for telehealth as for in-person care.",
+            "rule_ids": [
+              6341,
+              6342,
+              6343,
+              6344,
+              6353
             ],
             "routes": []
           }
@@ -2180,6 +4292,94 @@
             "rule_ids": [
               1205
             ],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
+      "code": "OK",
+      "name": "Oklahoma",
+      "rules": 87,
+      "approved_by_a_person": 60,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no OK licence and no OK telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 7278,
+                "summary": "A nonresident may provide consulting or other psychological services in Oklahoma without an Oklahoma psychology license for no more than five days total in any year if authorized to provide those services under the laws of their state or country of residence and if they notify the Board before starting."
+              },
+              {
+                "rule_id": 7279,
+                "summary": "A nonresident may provide consulting or other psychological services in Oklahoma without an Oklahoma psychology license in cooperation with the American Red Cross or as a member of the American Psychological Association's Disaster Response Network if the Board is informed before services begin."
+              },
+              {
+                "rule_id": 7280,
+                "summary": "A person who recently became an Oklahoma resident may provide psychological services without an Oklahoma psychology license for one year if the Board has accepted their licensing application and the laws of their former state or country of residence authorized them to provide those services."
+              },
+              {
+                "rule_id": 7286,
+                "summary": "Oklahoma is a member of the United States EMS Compact."
+              },
+              {
+                "rule_id": 7289,
+                "summary": "Oklahoma is a member of the PT Compact."
+              },
+              {
+                "rule_id": 7290,
+                "summary": "Oklahoma is a member of the Physician Assistant Licensure Compact."
+              }
+            ]
+          },
+          "medicaid_modality": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Payable for live video, with conditions.",
+            "rule_ids": [
+              7181,
+              7188,
+              7191,
+              7192,
+              7194,
+              7227
+            ],
+            "routes": []
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Payable for audio only, with conditions.",
+            "rule_ids": [
+              7161,
+              7171,
+              7188,
+              7194,
+              7196
+            ],
+            "routes": []
+          },
+          "consent": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Consent is required.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "silent",
+            "reason": "We hold no rule on prescribing by telehealth for this visit.",
+            "rule_ids": [],
+            "routes": []
+          },
+          "private_payer_parity": {
+            "verdict": "silent",
+            "reason": "We hold no rule that makes a private plan cover or pay for telehealth at parity.",
+            "rule_ids": [],
             "routes": []
           }
         }
@@ -2391,6 +4591,1418 @@
               1382,
               1383,
               1399
+            ],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
+      "code": "PA",
+      "name": "Pennsylvania",
+      "rules": 155,
+      "approved_by_a_person": 91,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no PA licence and no PA telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 7494,
+                "summary": "The board may grant a physician an extraterritorial license to practice medicine and surgery, with or without restrictions, for patients in Pennsylvania when the physician lives or maintains a practice office in an adjoining state near the Pennsylvania border and the physician’s practice extends into Pennsylvania."
+              },
+              {
+                "rule_id": 7502,
+                "summary": "Pennsylvania is a Physical Therapy Compact member and actively issues and accepts compact privileges."
+              },
+              {
+                "rule_id": 7503,
+                "summary": "Pennsylvania has enacted the Emergency Medical Services Compact and is still implementing it."
+              },
+              {
+                "rule_id": 7504,
+                "summary": "Pennsylvania law authorizes the Commonwealth to join the Occupational Therapy Licensure Compact."
+              }
+            ]
+          },
+          "medicaid_modality": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Payable for live video, with conditions.",
+            "rule_ids": [
+              7336,
+              7342,
+              7369,
+              7378,
+              7395,
+              7397,
+              7400,
+              7409,
+              7414,
+              7428,
+              7439
+            ],
+            "routes": []
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Payable for audio only, with conditions.",
+            "rule_ids": [
+              7314,
+              7320,
+              7322,
+              7342,
+              7369,
+              7378,
+              7395,
+              7397,
+              7409,
+              7414
+            ],
+            "routes": []
+          },
+          "consent": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Consent is required.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "allowed",
+            "reason": "We hold no rule that bars prescribing a stimulant by telehealth.",
+            "rule_ids": [
+              7505,
+              7506
+            ],
+            "routes": []
+          },
+          "private_payer_parity": {
+            "verdict": "silent",
+            "reason": "We hold no rule that makes a private plan cover or pay for telehealth at parity.",
+            "rule_ids": [],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
+      "code": "RI",
+      "name": "Rhode Island",
+      "rules": 89,
+      "approved_by_a_person": 68,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no RI licence and no RI telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 7605,
+                "summary": "A physician licensed and in good standing in another state or states, but not licensed in Rhode Island, may practice medicine for a patient located in Rhode Island if employed by one of the listed federal entities or a similar federal entity."
+              },
+              {
+                "rule_id": 7606,
+                "summary": "A physician licensed and in good standing in another state or states, but not licensed in Rhode Island, may be consulted on a single occasion by a Rhode Island-licensed physician for a patient located in Rhode Island, whether or not the consulting physician is physically in Rhode Island."
+              },
+              {
+                "rule_id": 7610,
+                "summary": "A physician practicing under the consultation or medical teaching assistance exception may be permitted to continue beyond seven consecutive days if a Rhode Island-licensed physician obtains prior written permission and shows good cause, with a maximum of 30 days in any one year."
+              },
+              {
+                "rule_id": 7613,
+                "summary": "The cross-state telepractice licensing requirement does not apply to people who commercially fit and sell hearing aids if they do not receive a separate or additional fee for hearing tests or their interpretation and do not represent themselves as audiologists."
+              },
+              {
+                "rule_id": 7615,
+                "summary": "Rhode Island is a member of the Counseling Compact."
+              },
+              {
+                "rule_id": 7616,
+                "summary": "Rhode Island has passed the Interstate Medical Licensure Compact for physicians, but implementation is still in progress."
+              }
+            ]
+          },
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes live video.",
+            "rule_ids": [
+              7546,
+              7547,
+              7565,
+              7579,
+              7589
+            ],
+            "routes": [
+              {
+                "rule_id": 7536,
+                "summary": "Rhode Island Medicaid may reimburse a telephone-only visit as a federally qualified health center (FQHC) encounter under the Prospective Payment System (PPS) or Alternative Payment Methodology (APM) if it is with a listed practitioner, meets chart documentation standards, and is provided to a patient eligible for Medicaid on the date of service, subject to the same-day encounter limits."
+              }
+            ]
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes audio only.",
+            "rule_ids": [
+              7546,
+              7547,
+              7565,
+              7589
+            ],
+            "routes": [
+              {
+                "rule_id": 7561,
+                "summary": "Rhode Island Medicaid, including its contracted managed care entities, must cover otherwise covered healthcare services delivered by live video when they are medically necessary and clinically appropriate for telemedicine, and may not exclude them solely because there is no in-person consultation or contact."
+              }
+            ]
+          },
+          "consent": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Consent is required.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Prescribing a stimulant by telehealth is barred unless an exception applies.",
+            "rule_ids": [
+              7632
+            ],
+            "routes": [
+              {
+                "rule_id": 7633,
+                "summary": "A covering physician may prescribe a controlled substance without an established in-person physician-patient relationship if an established coverage agreement is in place and the quantity prescribed reflects a short duration."
+              }
+            ]
+          },
+          "private_payer_parity": {
+            "verdict": "allowed",
+            "reason": "State law requires plans to cover or pay for telehealth as for in-person care.",
+            "rule_ids": [
+              7508,
+              7511,
+              7512
+            ],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
+      "code": "SC",
+      "name": "South Carolina",
+      "rules": 198,
+      "approved_by_a_person": 128,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no SC licence and no SC telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 7830,
+                "summary": "An out-of-state physician may provide an informal consultation or second opinion without a South Carolina medical license if a South Carolina-licensed physician requests it and retains authority and responsibility for the patient's care."
+              },
+              {
+                "rule_id": 7831,
+                "summary": "An out-of-state physician may provide ongoing specialty care by telehealth to a patient in South Carolina without a South Carolina medical license when the physician-patient relationship was established in person in another state and the care follows an existing treatment plan between in-person visits."
+              },
+              {
+                "rule_id": 7868,
+                "summary": "Subject to statutory exclusions, an out-of-state provider may continue ongoing specialty care by telehealth for a patient in South Carolina without a South Carolina license if the physician-patient relationship was established in person in another state and the same provider follows an existing treatment plan between in-person visits."
+              },
+              {
+                "rule_id": 7876,
+                "summary": "South Carolina is a member of the Physical Therapy Compact."
+              }
+            ]
+          },
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes live video.",
+            "rule_ids": [
+              7663,
+              7708,
+              7725
+            ],
+            "routes": [
+              {
+                "rule_id": 7653,
+                "summary": "Starting January 1, 2025, South Carolina Healthy Connections Medicaid reimburses synchronous audio-only evaluation and management visits under CPT codes 98012–98015 only when audio/video telehealth is unavailable and a physician, nurse practitioner, or physician assistant treats an established patient."
+              },
+              {
+                "rule_id": 7659,
+                "summary": "South Carolina Medicaid reimburses eligible audio-only telehealth services for established patients only."
+              },
+              {
+                "rule_id": 7666,
+                "summary": "Beginning January 1, 2025, South Carolina Medicaid permanently reimburses federally qualified health centers and rural health clinics for synchronous audio-only evaluation and management visits under CPT 98012–98015 when audio/video telehealth is unavailable and a physician, nurse practitioner, or physician assistant sees an established patient."
+              },
+              {
+                "rule_id": 7667,
+                "summary": "For one year after the federal COVID-19 public health emergency ended, South Carolina Medicaid reimbursed qualifying audio-only telephone assessment and management or evaluation and management services through federally qualified health centers and rural health clinics for established patients when audio/video telehealth was unavailable."
+              }
+            ]
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes audio only.",
+            "rule_ids": [
+              7665
+            ],
+            "routes": [
+              {
+                "rule_id": 7696,
+                "summary": "South Carolina Medicaid reimburses eligible covered services delivered through real-time, interactive audio and video on a HIPAA-compliant system, unless the manual specifies another modality."
+              },
+              {
+                "rule_id": 7700,
+                "summary": "South Carolina Medicaid fee-for-service allows federally qualified health centers to deliver certain already-covered services by secure interactive live video when the applicable telehealth and service-specific criteria are met."
+              },
+              {
+                "rule_id": 7701,
+                "summary": "South Carolina Medicaid fee-for-service allows rural health clinics to deliver certain already-covered services by secure interactive live video when the applicable telehealth and service-specific criteria are met."
+              },
+              {
+                "rule_id": 7734,
+                "summary": "An FQHC may serve as the consulting site for covered Medicaid telehealth services, including synchronous interactive audio/video, subject to Medicaid coverage and practitioner requirements."
+              },
+              {
+                "rule_id": 7735,
+                "summary": "Under the RHC manual, credentialed and enrolled providers may bill Healthy Connections Medicaid for covered services delivered by synchronous interactive audio/video within their scope of practice and SCDHHS coverage policies."
+              },
+              {
+                "rule_id": 7745,
+                "summary": "South Carolina Medicaid covers live audio-video delivery of eligible Local Education Agency services identified by a GT modifier in the manual’s Procedure Codes section, unless a different modality is expressly specified."
+              },
+              {
+                "rule_id": 7763,
+                "summary": "A federally qualified health center may bill South Carolina Medicaid fee-for-service as the consulting site for covered services delivered by live interactive audio and video."
+              },
+              {
+                "rule_id": 7766,
+                "summary": "A rural health clinic may bill South Carolina Medicaid fee-for-service as the consulting site for covered services delivered by live interactive audio and video."
+              },
+              {
+                "rule_id": 7775,
+                "summary": "South Carolina Healthy Connections Medicaid covers otherwise covered LIP behavioral health services by live video when the member is at an approved referring site within the SCMSA, including the patient’s home."
+              }
+            ]
+          },
+          "consent": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Consent is required.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "allowed_with_conditions",
+            "reason": "We hold no rule that bars prescribing a stimulant by telehealth.",
+            "rule_ids": [],
+            "routes": []
+          },
+          "private_payer_parity": {
+            "verdict": "silent",
+            "reason": "We hold no rule that makes a private plan cover or pay for telehealth at parity.",
+            "rule_ids": [],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
+      "code": "SD",
+      "name": "South Dakota",
+      "rules": 134,
+      "approved_by_a_person": 99,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no SD licence and no SD telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 8069,
+                "summary": "South Dakota is a member of the Counseling Compact."
+              },
+              {
+                "rule_id": 8070,
+                "summary": "South Dakota participates in the EMS Compact, which recognizes qualified licenses held by EMTs, advanced EMTs, and paramedics from participating home states as a privilege to practice, subject to the Compact’s eligibility and remote-state practice requirements."
+              },
+              {
+                "rule_id": 8073,
+                "summary": "South Dakota is a member of the Physician Assistant Licensure Compact."
+              },
+              {
+                "rule_id": 8074,
+                "summary": "South Dakota is a member of the PT Compact."
+              }
+            ]
+          },
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes live video.",
+            "rule_ids": [
+              7906,
+              7980
+            ],
+            "routes": [
+              {
+                "rule_id": 8055,
+                "summary": "South Dakota Medicaid covers only the listed CDT services through store-and-forward teledentistry for eligible recipients, and covers only D0140 for providers who primarily or exclusively see South Dakota Medicaid recipients through teledentistry."
+              }
+            ]
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes audio only.",
+            "rule_ids": [
+              7980
+            ],
+            "routes": [
+              {
+                "rule_id": 7950,
+                "summary": "South Dakota Medicaid allows otherwise covered psychotherapy to be delivered by interactive live video and treats telehealth as face-to-face."
+              },
+              {
+                "rule_id": 7970,
+                "summary": "A provider’s home may serve as the distant site for live-video telemedicine unless prohibited by law or regulation."
+              },
+              {
+                "rule_id": 7972,
+                "summary": "Only the provider types listed in the manual’s Distant Site section may furnish covered South Dakota Medicaid services by live-video telemedicine at a distant site."
+              },
+              {
+                "rule_id": 7975,
+                "summary": "South Dakota Medicaid limits reimbursement for covered distant-site live-video telemedicine to the individual practitioner’s professional fees or, if the service qualifies as an FQHC, RHC, IHS, or Tribal 638 clinic service, the encounter rate."
+              },
+              {
+                "rule_id": 7984,
+                "summary": "South Dakota Medicaid allows any site in the United States, including the patient's home, to serve as the originating site for an otherwise covered live-video telemedicine service if the patient is there when the service is provided."
+              },
+              {
+                "rule_id": 7985,
+                "summary": "South Dakota Medicaid covers otherwise eligible live-video telemedicine services even when the patient and provider are in the same community, with the patient and provider deciding whether telemedicine is appropriate."
+              },
+              {
+                "rule_id": 8055,
+                "summary": "South Dakota Medicaid covers only the listed CDT services through store-and-forward teledentistry for eligible recipients, and covers only D0140 for providers who primarily or exclusively see South Dakota Medicaid recipients through teledentistry."
+              }
+            ]
+          },
+          "consent": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Consent is required.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "silent",
+            "reason": "We hold no rule on prescribing by telehealth for this visit.",
+            "rule_ids": [],
+            "routes": []
+          },
+          "private_payer_parity": {
+            "verdict": "silent",
+            "reason": "We hold no rule that makes a private plan cover or pay for telehealth at parity.",
+            "rule_ids": [],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
+      "code": "TN",
+      "name": "Tennessee",
+      "rules": 6,
+      "approved_by_a_person": 4,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no TN licence and no TN telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 8127,
+                "summary": "Tennessee participates in the Emergency Medical Services Compact."
+              },
+              {
+                "rule_id": 8131,
+                "summary": "Tennessee is a member of the Physician Assistant Licensure Compact."
+              }
+            ]
+          },
+          "medicaid_modality": {
+            "verdict": "silent",
+            "reason": "We hold no rule that says whether live video is paid.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "silent",
+            "reason": "We hold no rule that says whether audio only is paid.",
+            "rule_ids": [],
+            "routes": []
+          },
+          "consent": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Consent is required.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "silent",
+            "reason": "We hold no rule on prescribing by telehealth for this visit.",
+            "rule_ids": [],
+            "routes": []
+          },
+          "private_payer_parity": {
+            "verdict": "silent",
+            "reason": "We hold no rule that makes a private plan cover or pay for telehealth at parity.",
+            "rule_ids": [],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
+      "code": "TX",
+      "name": "Texas",
+      "rules": 255,
+      "approved_by_a_person": 175,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no TX licence and no TX telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 8581,
+                "summary": "Texas participates in the EMS Compact."
+              }
+            ]
+          },
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes live video.",
+            "rule_ids": [
+              8445
+            ],
+            "routes": [
+              {
+                "rule_id": 8221,
+                "summary": "Texas Medicaid allows established-patient office and other outpatient evaluation and management services under codes 99212–99215 by synchronous telephone for mental health, substance use, and non-behavioral health conditions when the provider determines that telephone delivery is clinically appropriate and safe and the client agrees."
+              },
+              {
+                "rule_id": 8222,
+                "summary": "Texas Medicaid allows office or other outpatient services under code 99211 by synchronous telephone only during certain public health emergencies, when the provider determines that telephone delivery is clinically appropriate and safe and the client agrees."
+              },
+              {
+                "rule_id": 8243,
+                "summary": "During a declared state of disaster, HHSC may direct SHARS providers to use synchronous audio-only telephone for covered telehealth or telemedicine services beyond the handbook's usual allowances, to the extent Texas law permits."
+              },
+              {
+                "rule_id": 8560,
+                "summary": "A Texas Medicaid managed care organization may prohibit delivery of a covered service by store-and-forward combined with synchronous audio-only based on clinical and cost-effectiveness determinations without that prohibition counting as a denial, limit, or reduction in reimbursement."
+              }
+            ]
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Payable for audio only, with conditions.",
+            "rule_ids": [
+              8243
+            ],
+            "routes": []
+          },
+          "consent": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Consent is required.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "silent",
+            "reason": "We hold no rule on prescribing by telehealth for this visit.",
+            "rule_ids": [],
+            "routes": []
+          },
+          "private_payer_parity": {
+            "verdict": "silent",
+            "reason": "We hold no rule that makes a private plan cover or pay for telehealth at parity.",
+            "rule_ids": [],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
+      "code": "UT",
+      "name": "Utah",
+      "rules": 12,
+      "approved_by_a_person": 8,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no UT licence and no UT telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 8621,
+                "summary": "Utah participates in the Emergency Medical Services Compact."
+              },
+              {
+                "rule_id": 8624,
+                "summary": "Utah is a member of the Physical Therapy Compact."
+              },
+              {
+                "rule_id": 8625,
+                "summary": "Utah is a member of the Physician Assistant Licensure Compact."
+              }
+            ]
+          },
+          "medicaid_modality": {
+            "verdict": "silent",
+            "reason": "We hold no rule that says whether live video is paid in general. It is paid for a named service only: applied behavior analysis services under CPT 97151 or 97153; home health and hospice interventions; home health and hospice visits.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 8607,
+                "summary": "During the federal public health emergency, Utah Medicaid allowed home health and hospice interventions by telehealth when restrictions on facility or community access prevented home visits."
+              },
+              {
+                "rule_id": 8608,
+                "summary": "Utah Medicaid continues to allow telehealth visits for home health and hospice services for members living in a facility when it is closed due to infection control measures."
+              },
+              {
+                "rule_id": 8610,
+                "summary": "After the federal public health emergency, Utah Medicaid allows applied behavior analysis services billed under CPT 97151 or 97153 by telehealth only in limited circumstances, such as when access to care is an issue."
+              }
+            ]
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "silent",
+            "reason": "We hold no rule that says whether audio only is paid in general. It is paid for a named service only: applied behavior analysis services under CPT 97151 or 97153; home health and hospice interventions; home health and hospice visits.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 8607,
+                "summary": "During the federal public health emergency, Utah Medicaid allowed home health and hospice interventions by telehealth when restrictions on facility or community access prevented home visits."
+              },
+              {
+                "rule_id": 8608,
+                "summary": "Utah Medicaid continues to allow telehealth visits for home health and hospice services for members living in a facility when it is closed due to infection control measures."
+              },
+              {
+                "rule_id": 8610,
+                "summary": "After the federal public health emergency, Utah Medicaid allows applied behavior analysis services billed under CPT 97151 or 97153 by telehealth only in limited circumstances, such as when access to care is an issue."
+              }
+            ]
+          },
+          "consent": {
+            "verdict": "silent",
+            "reason": "We hold no UT rule that requires consent for a telehealth visit.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "silent",
+            "reason": "We hold no rule on prescribing by telehealth for this visit.",
+            "rule_ids": [],
+            "routes": []
+          },
+          "private_payer_parity": {
+            "verdict": "silent",
+            "reason": "We hold no rule that makes a private plan cover or pay for telehealth at parity.",
+            "rule_ids": [],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
+      "code": "VA",
+      "name": "Virginia",
+      "rules": 217,
+      "approved_by_a_person": 168,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no VA licence and no VA telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 9075,
+                "summary": "A physician licensed in Virginia or an adjoining state, or a licensed advanced practice registered nurse, may use telecommunications to give medical advice or information to emergency medical personnel acting in an emergency."
+              },
+              {
+                "rule_id": 9076,
+                "summary": "Qualifying out-of-state doctors of medicine or osteopathy, physician assistants, and advanced practice registered nurses may use telemedicine without Virginia Board of Medicine licensure to continue behavioral health care for an established patient in Virginia for up to one year after starting those services for that patient."
+              },
+              {
+                "rule_id": 9077,
+                "summary": "Qualifying practitioners licensed in another state or the District of Columbia may use telemedicine without Virginia Board of Medicine licensure to continue care for their current patients in Virginia if they have an established relationship and examined the patient in person within the previous 12 months."
+              },
+              {
+                "rule_id": 9078,
+                "summary": "When a Virginia patient's qualifying practitioner is unavailable, an eligible practitioner in the same practice group and subspecialty who can access the patient's treatment history may temporarily continue the patient's care by telemedicine until the original practitioner becomes available."
+              },
+              {
+                "rule_id": 9079,
+                "summary": "For the telemedicine continuity-of-care exception, a qualifying health maintenance organization enrollee is treated as a current patient of each practitioner in the contracted multispecialty group who has established a practitioner-patient relationship with the enrollee."
+              },
+              {
+                "rule_id": 9080,
+                "summary": "Physicians with a current, unrestricted Maryland or District of Columbia license who meet Virginia’s other eligibility and application requirements may apply for a full Virginia license by reciprocity instead of using the traditional pathway."
+              },
+              {
+                "rule_id": 9084,
+                "summary": "Virginia is a member of the Counseling Compact."
+              },
+              {
+                "rule_id": 9088,
+                "summary": "Virginia is a member of the Physical Therapy Compact."
+              },
+              {
+                "rule_id": 9089,
+                "summary": "Virginia is a member of the Physician Assistant Licensure Compact."
+              }
+            ]
+          },
+          "medicaid_modality": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Payable for live video, with conditions.",
+            "rule_ids": [
+              8877,
+              8878,
+              8879,
+              8907,
+              8909,
+              8910,
+              8911,
+              8912,
+              8918,
+              8923,
+              8924,
+              8951,
+              8952,
+              8955,
+              8956,
+              8962,
+              8964,
+              8968
+            ],
+            "routes": []
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes audio only.",
+            "rule_ids": [
+              8833
+            ],
+            "routes": [
+              {
+                "rule_id": 8906,
+                "summary": "Virginia Medicaid reimburses medically necessary ASAM Level 1 individual psychotherapy between the member and a credentialed addiction treatment professional when provided through live audio-video telemedicine and indicated in the member’s individualized service plan."
+              },
+              {
+                "rule_id": 8955,
+                "summary": "Licensed health care providers who deliver health care services exclusively through live-video telemedicine may qualify for Virginia Medicaid enrollment without a physical presence in Virginia, but they must meet Virginia licensing requirements and, if out of state, their own state’s licensing requirements."
+              },
+              {
+                "rule_id": 8956,
+                "summary": "Live-video telemedicine groups with licensed health care providers may qualify to enroll as Virginia Medicaid vendors or provider groups without an in-state service address, but their telemedicine providers must meet Virginia licensing requirements and, if out of state, their own state’s licensing requirements."
+              },
+              {
+                "rule_id": 8986,
+                "summary": "Virginia Medicaid covers remote patient monitoring for high-risk pregnant patients, including those with maternal diabetes or maternal hypertension."
+              },
+              {
+                "rule_id": 8987,
+                "summary": "Virginia Medicaid covers remote patient monitoring for patients with chronic or acute health conditions."
+              },
+              {
+                "rule_id": 9016,
+                "summary": "Virginia Medicaid permits reauthorization for select remote patient monitoring services when appropriate and when the criteria in DMAS-P268 are met."
+              },
+              {
+                "rule_id": 9017,
+                "summary": "Virginia Medicaid does not require a billing modifier on claims for remote patient monitoring."
+              }
+            ]
+          },
+          "consent": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Consent is required.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "allowed",
+            "reason": "We hold no rule that bars prescribing a stimulant by telehealth.",
+            "rule_ids": [
+              9092,
+              9093,
+              9108
+            ],
+            "routes": []
+          },
+          "private_payer_parity": {
+            "verdict": "allowed",
+            "reason": "State law requires plans to cover or pay for telehealth as for in-person care.",
+            "rule_ids": [
+              8820
+            ],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
+      "code": "VT",
+      "name": "Vermont",
+      "rules": 133,
+      "approved_by_a_person": 95,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no VT licence and no VT telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 8774,
+                "summary": "Vermont’s Interim Telehealth Registration allows a healthcare professional with an active out-of-state license in good standing to provide licensed telehealth services to patients or clients located in Vermont after registering with the Office of Professional Regulation."
+              },
+              {
+                "rule_id": 8776,
+                "summary": "A healthcare professional with an active conventional Vermont license does not need an Interim Telehealth Registration to practice telehealth in Vermont."
+              },
+              {
+                "rule_id": 8781,
+                "summary": "Vermont’s draft rules would let an eligible out-of-state healthcare professional obtain a Telehealth Registration to serve up to 10 unique patients or clients in Vermont by telehealth for up to 120 consecutive days from issuance."
+              },
+              {
+                "rule_id": 8785,
+                "summary": "Vermont’s draft rules would let an eligible out-of-state healthcare professional obtain a Telehealth License to serve up to 20 unique patients or clients located in Vermont by telehealth during the two-year license term."
+              },
+              {
+                "rule_id": 8787,
+                "summary": "Under Vermont’s draft rules, a healthcare professional could renew a Vermont Telehealth License every two years."
+              },
+              {
+                "rule_id": 8789,
+                "summary": "Vermont’s FAQ says a professional who relocates to Vermont and keeps an out-of-state license in good standing may continue caring for an existing Vermont patient or client by telehealth only, subject to the interim registration requirement if the professional lacks an active conventional Vermont license."
+              },
+              {
+                "rule_id": 8791,
+                "summary": "A Vermont telehealth license or registration issued under the chapter authorizes care for Vermont patients or clients only by telehealth and does not authorize opening a Vermont office or providing in-person care to those patients or clients."
+              },
+              {
+                "rule_id": 8793,
+                "summary": "A health care professional without other Vermont practice credentials may obtain a telehealth license to serve no more than 20 unique patients or clients located in Vermont during the two-year license term."
+              },
+              {
+                "rule_id": 8795,
+                "summary": "A health care professional may renew a Vermont telehealth license every two years by applying and paying the required fee."
+              },
+              {
+                "rule_id": 8797,
+                "summary": "A health care professional without other Vermont practice credentials may obtain a telehealth registration to serve no more than 10 unique patients or clients located in Vermont over a period of no more than 120 consecutive days from issuance."
+              },
+              {
+                "rule_id": 8799,
+                "summary": "A health care professional may reactivate a Vermont telehealth registration no more than once every three years, but not upon expiration."
+              },
+              {
+                "rule_id": 8801,
+                "summary": "A qualified health care professional who wants to provide telehealth to a patient or client located in Vermont may register or apply for a full Vermont license under the laws applicable to their profession."
+              },
+              {
+                "rule_id": 8804,
+                "summary": "A health care professional with practice credentials in at least one U.S. jurisdiction may consult with another health care professional about a patient or client located in Vermont without obtaining a Vermont telehealth license or registration if the consultation is based on records and the consultant has no in-person or remote contact with the patient or client."
+              }
+            ]
+          },
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes live video.",
+            "rule_ids": [
+              8696
+            ],
+            "routes": [
+              {
+                "rule_id": 8668,
+                "summary": "To the extent permitted by the Centers for Medicare and Medicaid Services, Vermont Medicaid covers medically necessary, clinically appropriate services delivered remotely by audio-only telephone to the same extent as in-person consultations, including services covered when home health agencies provide them in the home."
+              },
+              {
+                "rule_id": 8669,
+                "summary": "To the extent permitted by the Centers for Medicare and Medicaid Services, Vermont Medicaid cannot make an existing relationship between a qualifying health care provider and a covered individual a condition of reimbursement for audio-only telephone services."
+              },
+              {
+                "rule_id": 8682,
+                "summary": "Vermont Medicaid reimburses medically necessary, clinically appropriate Medicaid-covered services delivered by telephone when the claim is submitted with modifier 93."
+              },
+              {
+                "rule_id": 8729,
+                "summary": "Vermont Medicaid covers remote patient monitoring only when it is clinically appropriate, medically necessary, and limited to a diagnosis of congestive heart failure, hypertension, or diabetes."
+              },
+              {
+                "rule_id": 8751,
+                "summary": "Vermont Medicaid covers clinically appropriate and medically necessary store-and-forward services when the transmission meets the rule’s definition and the applicable provider, coverage, and prior authorization requirements are met."
+              },
+              {
+                "rule_id": 8761,
+                "summary": "Vermont Medicaid must reimburse health care and dental services delivered by store-and-forward, but it is not required to reimburse the distant-site provider if that provider lacks enough information to render an opinion."
+              }
+            ]
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes audio only.",
+            "rule_ids": [
+              8671,
+              8684
+            ],
+            "routes": [
+              {
+                "rule_id": 8687,
+                "summary": "Vermont Medicaid covers health care and dental services delivered by a distant-site health care provider to a covered individual at an originating site through secure, live interactive audio and video to the same extent it would cover those services in an in-person consultation."
+              },
+              {
+                "rule_id": 8692,
+                "summary": "Vermont Medicaid may limit live-video coverage to medically necessary services that are clinically appropriate for telemedicine, subject to the covered individual's policy terms and conditions."
+              },
+              {
+                "rule_id": 8694,
+                "summary": "Vermont Medicaid covers a service by live video if a provider would typically deliver it face to face, it is clinically appropriate for live video and medically necessary, and it meets the same program restrictions, limitations, and coverage rules as when it is not delivered by telemedicine."
+              },
+              {
+                "rule_id": 8697,
+                "summary": "Vermont Medicaid reimburses synchronous audio-video telehealth services under its fee schedule at the same rate as in-person services when the claim uses the correct place of service and includes modifier 95."
+              },
+              {
+                "rule_id": 8702,
+                "summary": "Vermont Medicaid covers health care and dental services delivered by a distant-site health care provider to a covered patient through live, interactive audio and video to the same extent it covers those services in an in-person consultation."
+              },
+              {
+                "rule_id": 8722,
+                "summary": "Vermont Medicaid covers health care and dental services delivered by a distant-site health care provider through secure live interactive audio and video to a covered patient at a medical or nonmedical site, with or without a health care provider present, to the same extent as an in-person consultation."
+              },
+              {
+                "rule_id": 8723,
+                "summary": "For Vermont Medicaid live-video telemedicine, the beneficiary may receive care at home, in another nonmedical setting such as a school or workplace, or at a provider’s office, facility, or hospital, with or without a health care provider present."
+              },
+              {
+                "rule_id": 8729,
+                "summary": "Vermont Medicaid covers remote patient monitoring only when it is clinically appropriate, medically necessary, and limited to a diagnosis of congestive heart failure, hypertension, or diabetes."
+              },
+              {
+                "rule_id": 8751,
+                "summary": "Vermont Medicaid covers clinically appropriate and medically necessary store-and-forward services when the transmission meets the rule’s definition and the applicable provider, coverage, and prior authorization requirements are met."
+              },
+              {
+                "rule_id": 8761,
+                "summary": "Vermont Medicaid must reimburse health care and dental services delivered by store-and-forward, but it is not required to reimburse the distant-site provider if that provider lacks enough information to render an opinion."
+              }
+            ]
+          },
+          "consent": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Consent is required.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "allowed_with_conditions",
+            "reason": "We hold no rule that bars prescribing a stimulant by telehealth.",
+            "rule_ids": [
+              8813,
+              8816,
+              8817,
+              8818
+            ],
+            "routes": []
+          },
+          "private_payer_parity": {
+            "verdict": "allowed",
+            "reason": "State law requires plans to cover or pay for telehealth as for in-person care.",
+            "rule_ids": [
+              8634,
+              8635,
+              8636,
+              8637,
+              8638
+            ],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
+      "code": "WA",
+      "name": "Washington",
+      "rules": 349,
+      "approved_by_a_person": 228,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no WA licence and no WA telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 9289,
+                "summary": "An out-of-state health care practitioner may provide telehealth to a patient located in Washington if the practitioner holds the current license or certification required to provide care in Washington or is otherwise authorized to provide care there, including through a multistate compact to which Washington belongs."
+              },
+              {
+                "rule_id": 9290,
+                "summary": "An out-of-state health care practitioner with a license or certification in good standing in another state may provide a telehealth consultation for a patient located in Washington with a practitioner who has a practitioner-patient relationship with the patient and remains responsible for diagnosing and treating the patient in Washington."
+              },
+              {
+                "rule_id": 9291,
+                "summary": "An out-of-state health care practitioner with a license or certification in good standing in another state may provide a specialty assessment, diagnosis, or treatment recommendation by telehealth to a patient located in Washington, but this exception does not extend to providing treatment."
+              },
+              {
+                "rule_id": 9292,
+                "summary": "An out-of-state primary care practitioner, mental health practitioner, or recognized clinical specialist with a license or certification in good standing in another state may provide telehealth follow-up to maintain continuity of care for an established patient temporarily in Washington who received treatment in the state where the practitioner is located and licensed."
+              },
+              {
+                "rule_id": 9294,
+                "summary": "Washington’s osteopathic licensing chapter does not prohibit a practitioner licensed in another state or territory where they reside from consulting by telemedicine or other means with a Washington-licensed practitioner who is responsible for diagnosing and treating the patient in Washington."
+              },
+              {
+                "rule_id": 9300,
+                "summary": "Washington is a member of the PT Compact."
+              },
+              {
+                "rule_id": 9302,
+                "summary": "Washington is a member of the Physician Assistant Licensure Compact."
+              }
+            ]
+          },
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes live video.",
+            "rule_ids": [
+              1774,
+              1776
+            ],
+            "routes": [
+              {
+                "rule_id": 1682,
+                "summary": "Washington Apple Health reimburses medically necessary, covered audio-only telemedicine services when an Apple Health provider delivers them within the provider’s scope of practice and meets the applicable audio-only billing and service requirements."
+              },
+              {
+                "rule_id": 1690,
+                "summary": "Medicaid fee-for-service rules must reimburse rural health clinics for qualifying audio-only telemedicine at the rural health clinic encounter rate."
+              },
+              {
+                "rule_id": 1695,
+                "summary": "For dates of service on or after August 1, 2022, Apple Health allows audio-only behavioral health services for approved procedure codes when the services are provided and billed as directed in HCA’s provider billing guides."
+              },
+              {
+                "rule_id": 1709,
+                "summary": "Washington Medicaid managed care organizations under contract with the Health Care Authority must reimburse providers for qualifying real-time audio-only health care services delivered to covered enrollees."
+              },
+              {
+                "rule_id": 1710,
+                "summary": "Upon initiation or renewal of a contract with the Health Care Authority, behavioral health administrative services organizations and managed care organizations must reimburse providers for qualifying real-time audio-only behavioral health services delivered to covered enrollees."
+              },
+              {
+                "rule_id": 1721,
+                "summary": "Washington Medicaid managed care organizations must reimburse rural health clinics at the rural health clinic encounter rate for audio-only telemedicine that meets the statutory reimbursement conditions."
+              },
+              {
+                "rule_id": 1722,
+                "summary": "Washington Medicaid’s School-Based Health Care Services (SBHS) program reimburses audio-only telemedicine only for codes 92507, 92521, 92522, 92523, and S9445."
+              },
+              {
+                "rule_id": 1729,
+                "summary": "Washington Medicaid’s SBHS program allows billing for an otherwise covered audio-only service when the student is present and the provider speaks with the parent while the parent helps the student perform activities that are part of the service."
+              },
+              {
+                "rule_id": 1746,
+                "summary": "For medication abortion services provided by audio-only telemedicine, Washington Medicaid permits billing only the appropriate evaluation and management code and the codes for medications dispensed, rather than the S0199 bundle."
+              },
+              {
+                "rule_id": 1763,
+                "summary": "Washington Apple Health covers audio-only speech evaluations under the neurodevelopmental center program only after an initial in-person evaluation with the same provider and for less than 50% of the patient’s visits per year."
+              },
+              {
+                "rule_id": 9235,
+                "summary": "Washington Medicaid may pay for agency-approved store-and-forward services that are covered when provided in person by the provider, medically necessary, safe and effective by generally accepted health care standards, and delivered using technology that meets state and federal privacy and security requirements."
+              },
+              {
+                "rule_id": 9241,
+                "summary": "Washington Medicaid managed care organizations must reimburse providers for qualifying store-and-forward services specified in their negotiated agreements with the providers."
+              },
+              {
+                "rule_id": 9253,
+                "summary": "When a contract with the authority starts or is renewed, behavioral health administrative services organizations and managed care organizations must reimburse providers for medically necessary store-and-forward behavioral health services that the enrollee’s organization covers when provided in person by that provider, if the service is specified in the negotiated agreement and the enrollee has an associated visit with the referring provider."
+              }
+            ]
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Payable for audio only, with conditions.",
+            "rule_ids": [
+              1682,
+              1690,
+              1695,
+              1709,
+              1710,
+              1721,
+              1729,
+              9146,
+              9159,
+              9161,
+              9165
+            ],
+            "routes": []
+          },
+          "consent": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Consent is required.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "silent",
+            "reason": "We hold no rule on prescribing by telehealth for this visit.",
+            "rule_ids": [],
+            "routes": []
+          },
+          "private_payer_parity": {
+            "verdict": "allowed",
+            "reason": "State law requires plans to cover or pay for telehealth as for in-person care.",
+            "rule_ids": [
+              1621,
+              1622,
+              1623,
+              1624,
+              1626,
+              1627,
+              1628,
+              1629,
+              1630,
+              1631,
+              1633,
+              1634
+            ],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
+      "code": "WI",
+      "name": "Wisconsin",
+      "rules": 76,
+      "approved_by_a_person": 57,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no WI licence and no WI telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 9582,
+                "summary": "An eligible out-of-state health care provider may treat a patient located in Wisconsin by telehealth without a permanent Wisconsin credential if the provider meets the temporary credential requirements and practices within the scope of both credentials."
+              },
+              {
+                "rule_id": 9595,
+                "summary": "Wisconsin is a member of the Physical Therapy Compact."
+              },
+              {
+                "rule_id": 9596,
+                "summary": "Wisconsin is a member of the PA Licensure Compact."
+              },
+              {
+                "rule_id": 9597,
+                "summary": "A physician assistant with a valid, unencumbered license from another PA Compact member state can obtain a compact privilege to practice in Wisconsin and must follow Wisconsin's laws and regulations when using that privilege."
+              }
+            ]
+          },
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes live video.",
+            "rule_ids": [
+              9461
+            ],
+            "routes": [
+              {
+                "rule_id": 9430,
+                "summary": "Wisconsin Medicaid allows some covered services by audio-only phone when they can be delivered with the same quality and effectiveness as in person and the provider determines that phone is appropriate for the appointment."
+              },
+              {
+                "rule_id": 9441,
+                "summary": "Wisconsin may reimburse a Medicaid telehealth service delivered solely by audio-only telephone if the service falls under Wis. Stat. § 49.45(61)(b), (c)1., or (c)2. and the department specifies by rule that it is reimbursable."
+              },
+              {
+                "rule_id": 9472,
+                "summary": "Wisconsin Medicaid reimburses remote patient monitoring of a Medicaid recipient unless a department rule provides otherwise and subject to section 49.45(61)(e)."
+              },
+              {
+                "rule_id": 9540,
+                "summary": "Wisconsin Medicaid reimburses remote patient monitoring of a Medicaid recipient unless the department excludes it by rule."
+              },
+              {
+                "rule_id": 9543,
+                "summary": "Wisconsin Medicaid reimburses remote evaluation of prerecorded patient information covered by Medicare and eligible for federal Medicaid funding, subject to departmental exclusions and the statutory waiting period."
+              },
+              {
+                "rule_id": 9548,
+                "summary": "Beginning January 1, 2023, ForwardHealth reimburses certain asynchronous telehealth services, including covered store-and-forward services."
+              }
+            ]
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes audio only.",
+            "rule_ids": [
+              9439,
+              9461,
+              9477
+            ],
+            "routes": [
+              {
+                "rule_id": 9454,
+                "summary": "Subject to Wis. Stat. § 49.45(61)(e), Wisconsin Medicaid reimburses benefits covered under § 49.46(2) when a certified Medicaid provider delivers them through interactive telehealth, including live video that meets the statutory definition."
+              },
+              {
+                "rule_id": 9472,
+                "summary": "Wisconsin Medicaid reimburses remote patient monitoring of a Medicaid recipient unless a department rule provides otherwise and subject to section 49.45(61)(e)."
+              },
+              {
+                "rule_id": 9540,
+                "summary": "Wisconsin Medicaid reimburses remote patient monitoring of a Medicaid recipient unless the department excludes it by rule."
+              },
+              {
+                "rule_id": 9548,
+                "summary": "Beginning January 1, 2023, ForwardHealth reimburses certain asynchronous telehealth services, including covered store-and-forward services."
+              }
+            ]
+          },
+          "consent": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Consent is required.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "allowed_with_conditions",
+            "reason": "We hold no rule that bars prescribing a stimulant by telehealth.",
+            "rule_ids": [],
+            "routes": []
+          },
+          "private_payer_parity": {
+            "verdict": "silent",
+            "reason": "We hold no rule that makes a private plan cover or pay for telehealth at parity.",
+            "rule_ids": [],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
+      "code": "WV",
+      "name": "West Virginia",
+      "rules": 49,
+      "approved_by_a_person": 37,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no WV licence and no WV telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 9406,
+                "summary": "West Virginia is a member of the Counseling Compact."
+              },
+              {
+                "rule_id": 9410,
+                "summary": "West Virginia is a member of the Physician Assistant Licensure Compact, which lets physician assistants with a valid, unencumbered license from another member state obtain a West Virginia compact privilege and practice subject to West Virginia law."
+              }
+            ]
+          },
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes live video.",
+            "rule_ids": [
+              9320,
+              9339,
+              9367
+            ],
+            "routes": []
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "not_allowed",
+            "reason": "Not payable: a rule excludes audio only.",
+            "rule_ids": [
+              9314
+            ],
+            "routes": [
+              {
+                "rule_id": 9330,
+                "summary": "West Virginia Medicaid covers and reimburses live-video telehealth for services that the applicable BMS policy identifies as appropriate for delivery by telehealth."
+              },
+              {
+                "rule_id": 9338,
+                "summary": "West Virginia Medicaid covers and reimburses live-video telehealth for services that the applicable BMS policies identify as appropriate for that modality."
+              },
+              {
+                "rule_id": 9362,
+                "summary": "West Virginia Medicaid covers live-video services identified as appropriate for telehealth in the applicable BMS policy when furnished by an authorized distant-site practitioner or center to a member at an approved originating site using technology that lets the practitioner perform an examination in place of an in-person encounter."
+              },
+              {
+                "rule_id": 9363,
+                "summary": "West Virginia Medicaid reimburses a federally qualified health center or rural health clinic at the encounter rate as a distant site only when a psychiatrist or psychologist furnishes an eligible live-video service to a member at an approved originating site."
+              },
+              {
+                "rule_id": 9372,
+                "summary": "West Virginia Medicaid pays an originating-site facility fee to an enrolled federally qualified health center or rural health clinic when the member is there for a live telehealth visit in which they can see and interact with the off-site provider in real time, except that services delivered by videophone or webcam are not covered."
+              },
+              {
+                "rule_id": 9374,
+                "summary": "West Virginia Medicaid does not restrict coverage of otherwise covered live-video telehealth services to members in non-metropolitan statistical professional shortage areas as defined by CMS telehealth guidance."
+              }
+            ]
+          },
+          "consent": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Consent is required.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "silent",
+            "reason": "We hold no rule on prescribing by telehealth for this visit.",
+            "rule_ids": [],
+            "routes": []
+          },
+          "private_payer_parity": {
+            "verdict": "silent",
+            "reason": "We hold no rule that makes a private plan cover or pay for telehealth at parity.",
+            "rule_ids": [],
+            "routes": []
+          }
+        }
+      }
+    },
+    {
+      "code": "WY",
+      "name": "Wyoming",
+      "rules": 86,
+      "approved_by_a_person": 60,
+      "answers": {
+        "out_of_state_video": {
+          "cross_state_licensure": {
+            "verdict": "not_allowed",
+            "reason": "The clinician has no WY licence and no WY telehealth registration. The law gives the routes below; none is met as the visit is described.",
+            "rule_ids": [],
+            "routes": [
+              {
+                "rule_id": 9727,
+                "summary": "Wyoming is a member of the EMS Compact for EMS clinicians."
+              }
+            ]
+          },
+          "medicaid_modality": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Payable for live video, with conditions.",
+            "rule_ids": [
+              9635
+            ],
+            "routes": []
+          }
+        },
+        "audio_only_therapy": {
+          "medicaid_modality": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Payable for audio only, with conditions.",
+            "rule_ids": [
+              9635
+            ],
+            "routes": []
+          },
+          "consent": {
+            "verdict": "allowed_with_conditions",
+            "reason": "Consent is required.",
+            "rule_ids": [],
+            "routes": []
+          }
+        },
+        "stimulant_renewal": {
+          "online_prescribing": {
+            "verdict": "allowed_with_conditions",
+            "reason": "We hold no rule that bars prescribing a stimulant by telehealth.",
+            "rule_ids": [],
+            "routes": []
+          },
+          "private_payer_parity": {
+            "verdict": "allowed",
+            "reason": "State law requires plans to cover or pay for telehealth as for in-person care.",
+            "rule_ids": [
+              9603,
+              9607
             ],
             "routes": []
           }

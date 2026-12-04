@@ -1,0 +1,1100 @@
+{
+  "jurisdiction": "wyoming",
+  "generated_at": "2026-12-04T01:44:00.074163+00:00",
+  "not_legal_advice": "Not legal advice. Sources last fetched 2026-11-27.",
+  "run": {
+    "id": 55,
+    "model": "gpt-6.2-sol",
+    "prompt_version": "v4",
+    "started_at": "2026-11-27T10:24:26.866687+00:00",
+    "cap_usd": 5.0,
+    "parse_run_id": 52
+  },
+  "cost": {
+    "model_calls": 137,
+    "failed_calls": 0,
+    "input_tokens": 1154541,
+    "cached_tokens": 58562,
+    "output_tokens": 69480,
+    "cost_usd": 0.861358
+  },
+  "entries": {
+    "in_scope": 78,
+    "by_outcome": {
+      "no_source_line": 2,
+      "source_not_fetched": 21,
+      "silent_no_reference": 4,
+      "rules": 27,
+      "silent_model": 24
+    },
+    "sources_cut_to_fit": 17,
+    "without_rules": [
+      {
+        "category": "Private Payer",
+        "topic": "Parity",
+        "subtopic": "SERVICE PARITY",
+        "outcome": "no_source_line",
+        "note": "The entry has text but no SOURCE line."
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Consent Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_CMS-1500%20Provider%20Manual_N_2026.10.01_v20.0.pdf; unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_Institutional%20Provider%20Manual_N_2026.10.01_v20.0.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Consent Requirements",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_Wyoming%20Medicaid%20School-Based%20Services%20Program%20Provider%20Manual_N_2026.04.01_v14.0.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_CMS-1500%20Provider%20Manual_N_2026.10.01_v20.0.pdf; unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_Institutional%20Provider%20Manual_N_2026.10.01_v20.0.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_Wyoming%20Medicaid%20School-Based%20Services%20Program%20Provider%20Manual_N_2026.04.01_v14.0.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_CMS-1500%20Provider%20Manual_N_2026.10.01_v20.0.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Email, Phone & Fax",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_CMS-1500%20Provider%20Manual_N_2026.10.01_v20.0.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_CMS-1500%20Provider%20Manual_N_2026.10.01_v20.0.pdf; unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_Wyoming%20Medicaid%20School-Based%20Services%20Program%20Provider%20Manual_N_2026.04.01_v14.0.pdf; unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_Institutional%20Provider%20Manual_N_2026.10.01_v20.0.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_CMS-1500%20Provider%20Manual_N_2026.10.01_v20.0.pdf; unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_Institutional%20Provider%20Manual_N_2026.10.01_v20.0.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_CMS-1500%20Provider%20Manual_N_2026.10.01_v20.0.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_Wyoming%20Medicaid%20School-Based%20Services%20Program%20Provider%20Manual_N_2026.04.01_v14.0.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SERVICES/SPECIALTIES",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_CMS-1500%20Provider%20Manual_N_2026.10.01_v20.0.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_CMS-1500%20Provider%20Manual_N_2026.10.01_v20.0.pdf; unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_Institutional%20Provider%20Manual_N_2026.10.01_v20.0.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE PROVIDERS",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_CMS-1500%20Provider%20Manual_N_2026.10.01_v20.0.pdf; unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_Institutional%20Provider%20Manual_N_2026.10.01_v20.0.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SITES",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_CMS-1500%20Provider%20Manual_N_2026.10.01_v20.0.pdf; unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_Institutional%20Provider%20Manual_N_2026.10.01_v20.0.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "ELIGIBLE SITES",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_Wyoming%20Medicaid%20School-Based%20Services%20Program%20Provider%20Manual_N_2026.04.01_v14.0.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "FACILITY/TRANSMISSION FEE",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_CMS-1500%20Provider%20Manual_N_2026.10.01_v20.0.pdf; unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_Wyoming%20Medicaid%20School-Based%20Services%20Program%20Provider%20Manual_N_2026.04.01_v14.0.pdf; unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_Institutional%20Provider%20Manual_N_2026.10.01_v20.0.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "FACILITY/TRANSMISSION FEE",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_CMS-1500%20Provider%20Manual_N_2026.10.01_v20.0.pdf; unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_Institutional%20Provider%20Manual_N_2026.10.01_v20.0.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Live Video",
+        "subtopic": "FACILITY/TRANSMISSION FEE",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_Institutional%20Provider%20Manual_N_2026.10.01_v20.0.pdf; unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_CMS-1500%20Provider%20Manual_N_2026.10.01_v20.0.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Store and Forward",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_CMS-1500%20Provider%20Manual_N_2026.10.01_v20.0.pdf; unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_Institutional%20Provider%20Manual_N_2026.10.01_v20.0.pdf"
+      },
+      {
+        "category": "Medicaid",
+        "topic": "Store and Forward",
+        "subtopic": "POLICY",
+        "outcome": "source_not_fetched",
+        "note": "unreadable: https://www.wyomingmedicaid.com/portal/sites/default/files/inline-files/Manuals_and_Bulletins/BMS_Acentra%20Health_Wyoming%20Medicaid%20School-Based%20Services%20Program%20Provider%20Manual_N_2026.04.01_v14.0.pdf"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Licensure Compacts",
+        "subtopic": null,
+        "outcome": "source_not_fetched",
+        "note": "failed: https://otcompact.gov/compact-map/"
+      },
+      {
+        "category": "Professional Requirements",
+        "topic": "Licensure Compacts",
+        "subtopic": null,
+        "outcome": "no_source_line",
+        "note": "The entry has text but no SOURCE line."
+      }
+    ]
+  },
+  "rules": {
+    "total": 133,
+    "silent": 28,
+    "by_status": {
+      "draft": 133
+    },
+    "by_rule_type": {
+      "medicaid_modality": 87,
+      "private_payer_parity": 12,
+      "consent": 21,
+      "cross_state_licensure": 12,
+      "online_prescribing": 1
+    },
+    "quote_check": {
+      "checked": 105,
+      "passed": 105,
+      "pass_rate": 1.0
+    }
+  },
+  "answer_key": {
+    "lines": [
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Live Video",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: an allow rule for live_video. no: a deny rule for it.",
+        "cause": null
+      },
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Store-and-Forward",
+        "rule_type": "medicaid_modality",
+        "cchp": "no",
+        "ours": "silent",
+        "outcome": "agree_nothing_found",
+        "how": "yes: an allow rule for store_and_forward. no: a deny rule for it.",
+        "cause": null
+      },
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Remote Patient Monitoring",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: an allow rule for remote_patient_monitoring. no: a deny rule for it.",
+        "cause": null
+      },
+      {
+        "section": "MEDICAID REIMBURSEMENT",
+        "question": "Audio Only",
+        "rule_type": "medicaid_modality",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: an allow rule for audio_only. no: a deny rule for it.",
+        "cause": null
+      },
+      {
+        "section": "PRIVATE PAYER LAW",
+        "question": "Law Exists",
+        "rule_type": "private_payer_parity",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: any private payer rule that passed the quote check.",
+        "cause": null
+      },
+      {
+        "section": "PRIVATE PAYER LAW",
+        "question": "Payment Parity",
+        "rule_type": "private_payer_parity",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: a rule that requires payment parity. no: a rule that rules it out.",
+        "cause": null
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Limited Licensure Exceptions",
+        "rule_type": "cross_state_licensure",
+        "cchp": "yes",
+        "ours": "silent",
+        "outcome": "miss",
+        "how": "yes: an allow rule with aspect licensure_exception.",
+        "cause": "law_says_nothing"
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Consent Requirements",
+        "rule_type": "consent",
+        "cchp": "yes",
+        "ours": "yes",
+        "outcome": "agree",
+        "how": "yes: a rule that requires consent.",
+        "cause": null
+      },
+      {
+        "section": "PROFESSIONAL REQUIREMENTS",
+        "question": "Licensure Compacts",
+        "rule_type": "cross_state_licensure",
+        "cchp": [
+          "ASLP",
+          "CC",
+          "EMS",
+          "IMLC",
+          "NLC",
+          "OT",
+          "PSYPACT"
+        ],
+        "ours": [
+          "CC",
+          "EMS",
+          "PSYPACT"
+        ],
+        "outcome": "miss",
+        "untracked": [],
+        "how": "agree: our verified compact_membership rules name exactly CCHP's compacts, among the ones the extraction can name. Compacts it cannot name are listed under untracked.",
+        "cause": "rules_do_not_answer"
+      }
+    ],
+    "counts": {
+      "agree": 6,
+      "agree_nothing_found": 1,
+      "miss": 2,
+      "wrong": 0
+    },
+    "matched": 7,
+    "total": 9,
+    "caveat": "One state and at most ten lines: too few for an interval. 'agree_nothing_found' means CCHP says No and we found no rule, which is agreement by absence. Online prescribing has no answer-key line; see the automated review and the labels."
+  },
+  "labels": {
+    "sample_size": 0,
+    "labelled": 0,
+    "right": 0,
+    "wrong": 0,
+    "cannot_tell": 0,
+    "labellers": [],
+    "items": [],
+    "note": "Labels are written only by a person using the labelling page."
+  },
+  "automated_review": {
+    "kind": "automated",
+    "models": [
+      "gpt-6-luna"
+    ],
+    "distinct_rules": 86,
+    "reviewed": 86,
+    "right": 54,
+    "wrong": 26,
+    "cannot_tell": 6,
+    "by_rule_type": {
+      "private_payer_parity": {
+        "right": 0,
+        "wrong": 3,
+        "cannot_tell": 0
+      },
+      "consent": {
+        "right": 8,
+        "wrong": 5,
+        "cannot_tell": 0
+      },
+      "medicaid_modality": {
+        "right": 45,
+        "wrong": 16,
+        "cannot_tell": 5
+      },
+      "cross_state_licensure": {
+        "right": 1,
+        "wrong": 2,
+        "cannot_tell": 0
+      },
+      "online_prescribing": {
+        "right": 0,
+        "wrong": 0,
+        "cannot_tell": 1
+      }
+    },
+    "items": [
+      {
+        "rule_id": 9603,
+        "rule_type": "private_payer_parity",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source does not establish that the provision applies specifically to private policies or contracts, as the rule asserts."
+      },
+      {
+        "rule_id": 9605,
+        "rule_type": "private_payer_parity",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The source also covers audio-visual delivery systems and does not limit the covered policies or contracts to private payers."
+      },
+      {
+        "rule_id": 9607,
+        "rule_type": "private_payer_parity",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears word for word, but the rule narrows the source’s coverage to private policies and remote audio, while the source also covers remote audio-visual delivery and does not limit the rule to private policies."
+      },
+      {
+        "rule_id": 9615,
+        "rule_type": "consent",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears in the source, but the rule limits virtual support to telephone-based services even though the source includes both telephonic and video conferencing technology."
+      },
+      {
+        "rule_id": 9617,
+        "rule_type": "consent",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears in the source, but the source defines virtual support as using telephonic or video conferencing technology, while the rule limits it to telephone-based support."
+      },
+      {
+        "rule_id": 9619,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately reflects the eligibility, choice, assessment, documentation, and consent requirements shown there."
+      },
+      {
+        "rule_id": 9620,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quoted text appears verbatim, and the rule accurately states the annual consent requirement and its stated conditions."
+      },
+      {
+        "rule_id": 9621,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately states the annual consent requirement for other individuals who may be affected by remote monitoring."
+      },
+      {
+        "rule_id": 9622,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim apart from line breaks, and the rule accurately states the choice and documentation requirements and the related eligibility and service conditions."
+      },
+      {
+        "rule_id": 9623,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the required discussion, timing, team participation, and scope described in the source."
+      },
+      {
+        "rule_id": 9624,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states who must be educated and informed about virtual support."
+      },
+      {
+        "rule_id": 9625,
+        "rule_type": "consent",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule omits the separate requirement to obtain informed consent from other participants in the setting who may be affected by the virtual support."
+      },
+      {
+        "rule_id": 9626,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the consent and IPC documentation requirements and the related scope described in the source."
+      },
+      {
+        "rule_id": 9627,
+        "rule_type": "consent",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and it requires providers delivering telehealth under the stated conditions to follow consent requirements, as the rule says."
+      },
+      {
+        "rule_id": 9628,
+        "rule_type": "consent",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source does not establish the rule’s specific texting purposes or its Medicaid-provider scope."
+      },
+      {
+        "rule_id": 9629,
+        "rule_type": "consent",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule adds specific texting purposes—scheduling, reminders, and general coordination—that the source does not state."
+      },
+      {
+        "rule_id": 9630,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule adds a requirement that services cannot be entirely virtual, which the source states for remote monitoring rather than the described Community Living Services virtual support."
+      },
+      {
+        "rule_id": 9631,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source says virtual support may use telephonic or video-conferencing technology, while the rule classifies the modality as audio-only."
+      },
+      {
+        "rule_id": 9632,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, and the source supports phone monitoring and a monthly in-home face-to-face visit, but it does not say the Case Management Monthly Review must be submitted before billing Medicaid."
+      },
+      {
+        "rule_id": 9635,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately states the coverage, provider, and online-visit conditions described in the source."
+      },
+      {
+        "rule_id": 9636,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quoted text appears in the source, which states that audio-only communication does not qualify as telehealth in this Wyoming High Fidelity Wraparound handbook."
+      },
+      {
+        "rule_id": 9639,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word in the source, and the rule’s telehealth criteria and related provider conditions match the source’s requirements."
+      },
+      {
+        "rule_id": 9642,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and the rule accurately captures the visit timing, documentation, telehealth option, and renewal waiver for the stated equipment and supplies."
+      },
+      {
+        "rule_id": 9643,
+        "rule_type": "medicaid_modality",
+        "verdict": "cannot_tell",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quoted criteria appear in the source, but the documentation passage is partly omitted, so the source shown does not establish whether the rule’s additional documentation requirements are accurate."
+      },
+      {
+        "rule_id": 9644,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately captures the visit timing, telehealth option, documentation condition, and new-provider provision stated in the source."
+      },
+      {
+        "rule_id": 9645,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source defines virtual support as using telephonic or video technology, so limiting the rule to live video leaves out telephonic support."
+      },
+      {
+        "rule_id": 9646,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source applies the restriction to virtual support generally, including telephonic services, not only live-video support."
+      },
+      {
+        "rule_id": 9650,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word apart from line breaks, and the rule accurately reflects the source’s coverage, eligibility, and service conditions."
+      },
+      {
+        "rule_id": 9651,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, which requires in-person interaction every 24 hours for CLS reimbursement and states the related service-index and in-person-support limits on remote monitoring."
+      },
+      {
+        "rule_id": 9652,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source states that RM is part of CLS rather than a stand-alone service, with reimbursement through the CLS service rate."
+      },
+      {
+        "rule_id": 9653,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source says technology used by participants receiving Basic 15-minute units is a support that must be written into the IPC and does not meet the criteria for remote monitoring."
+      },
+      {
+        "rule_id": 9654,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source says CLS Levels 5 and 6 are not reimbursed when remote monitoring services are provided."
+      },
+      {
+        "rule_id": 9659,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quoted text appears verbatim, and the source identifies those four codes as reimbursed in the context of remote monitoring reimbursement."
+      },
+      {
+        "rule_id": 9660,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and the rule accurately states that Wyoming Medicaid HCBS waivers allow remote monitoring for the listed codes and service levels."
+      },
+      {
+        "rule_id": 9661,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears word for word, but the rule adds Basic-tier face-to-face staffing and emergency-plan requirements that are not established by the source shown."
+      },
+      {
+        "rule_id": 9662,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and it says participants receiving the Level 5 Community Living Services tier are not eligible for remote monitoring."
+      },
+      {
+        "rule_id": 9663,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and it states that participants receiving the Level 6 service tier are not eligible for remote monitoring."
+      },
+      {
+        "rule_id": 9664,
+        "rule_type": "medicaid_modality",
+        "verdict": "cannot_tell",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the SOURCE omits portions of the remote-monitoring requirements, so it is insufficient to verify all the additional conditions in the RULE."
+      },
+      {
+        "rule_id": 9665,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quoted text appears in the source, and the rule accurately reflects the remote-monitoring eligibility, assessment, informed-choice, documentation, and consent requirements stated there."
+      },
+      {
+        "rule_id": 9666,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source says remote monitoring must fit the scope and definition of the community living service received, with the stated age and service-tier eligibility conditions."
+      },
+      {
+        "rule_id": 9667,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears in the source, but the stated age and service-level limits are not established by the source shown."
+      },
+      {
+        "rule_id": 9668,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim apart from line breaks, and the source requires participants using remote monitoring to have control of the devices and be able to turn them off and end services at any time, for the stated age and service tiers."
+      },
+      {
+        "rule_id": 9669,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and the rule accurately states the annual consent requirement and the stated eligibility conditions for remote monitoring."
+      },
+      {
+        "rule_id": 9670,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, and it supports the stated limits on remote monitoring for the specified Community Living Services participants."
+      },
+      {
+        "rule_id": 9671,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately reflects that remote monitoring is not an option when it does not facilitate the participant’s wishes and desires."
+      },
+      {
+        "rule_id": 9672,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word in the source, and the rule accurately states the remote-monitoring requirement and its stated eligibility conditions."
+      },
+      {
+        "rule_id": 9673,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule omits that remote monitoring is available only to participants who choose it, complete a risk assessment, and give informed consent."
+      },
+      {
+        "rule_id": 9674,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quoted Level 5 Community Living Services text appears in the source and states that participants receiving this tier are not eligible for remote monitoring."
+      },
+      {
+        "rule_id": 9675,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the surrounding Level 6 description says participants in that tier are not eligible for remote monitoring."
+      },
+      {
+        "rule_id": 9676,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source states that all providers delivering remote monitoring must meet Division requirements and that the option is available to participants age 18 or older receiving CLS at the listed tiers."
+      },
+      {
+        "rule_id": 9677,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quoted privacy-policy requirement appears verbatim, and the source limits remote monitoring to participants age 18 or older receiving CLS at the Basic Daily, Level 3, or Level 4 tier."
+      },
+      {
+        "rule_id": 9678,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source requires this of all providers delivering remote monitoring and does not limit the requirement to the stated age and service tiers."
+      },
+      {
+        "rule_id": 9679,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule omits that the platform must be a telehealth service delivery platform approved by the Division."
+      },
+      {
+        "rule_id": 9680,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source requires providers serving the remote-monitoring option to receive participant-specific training, with remote monitoring available to participants age 18 or older at the stated tiers."
+      },
+      {
+        "rule_id": 9681,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the source requires the policy for providers delivering remote monitoring without limiting it to participants age 18 or older at the specified tiers."
+      },
+      {
+        "rule_id": 9682,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source says providers are ultimately responsible for remote monitoring, which must be conducted in real time by someone awake; it also states the listed age and service-tier eligibility conditions."
+      },
+      {
+        "rule_id": 9683,
+        "rule_type": "medicaid_modality",
+        "verdict": "cannot_tell",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quoted sentence appears verbatim, but the SOURCE shown does not establish whether the stated age and service-tier conditions are complete and accurate."
+      },
+      {
+        "rule_id": 9684,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the provider response requirement and the stated age, service, and tier limits for remote monitoring."
+      },
+      {
+        "rule_id": 9685,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the backup-system requirement for remote monitoring, including the stated participant eligibility and renewal discussion."
+      },
+      {
+        "rule_id": 9686,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately captures the on-site support process required during electrical outages for the stated remote-monitoring option and eligible participants."
+      },
+      {
+        "rule_id": 9687,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, which requires participant-specific outage-support information to be included in the participant’s remote monitoring protocol."
+      },
+      {
+        "rule_id": 9688,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule adds age and service-tier limitations that the source does not state for this prohibition."
+      },
+      {
+        "rule_id": 9689,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately states the device-control requirement and the stated age and service-tier conditions for remote monitoring."
+      },
+      {
+        "rule_id": 9690,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quoted consent requirement appears verbatim, and the rule accurately states it for remote monitoring, which the source makes available to participants age 18 or older receiving the specified Community Living Services tiers."
+      },
+      {
+        "rule_id": 9691,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source limits remote monitoring to the stated participants and says it is not an option if it does not facilitate their wishes and desires."
+      },
+      {
+        "rule_id": 9692,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the remote-monitoring requirement and the participant group identified in the source."
+      },
+      {
+        "rule_id": 9693,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule omits that remote monitoring is available only to participants who choose it, complete a risk assessment, and provide informed consent."
+      },
+      {
+        "rule_id": 9694,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the remote-monitoring requirements, which apply to remote-monitoring participants; the source also limits availability to participants age 18 or older receiving CLS at the Basic Daily, Level 3, or Level 4 tier."
+      },
+      {
+        "rule_id": 9695,
+        "rule_type": "medicaid_modality",
+        "verdict": "cannot_tell",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the omitted portions of the source prevent verifying whether the stated age and service-tier eligibility conditions are accurate."
+      },
+      {
+        "rule_id": 9696,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately states the restriction on continuous live and recorded audio/video feeds as remote support in the remote monitoring option."
+      },
+      {
+        "rule_id": 9697,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quoted prohibition appears verbatim in the source, which bars providers delivering remote monitoring from using video monitoring in participant bedrooms or bathrooms."
+      },
+      {
+        "rule_id": 9698,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule adds age and service-tier limits that the source passage does not state."
+      },
+      {
+        "rule_id": 9699,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule adds age, waiver, service-tier, and service limits that the cited source passage does not state."
+      },
+      {
+        "rule_id": 9700,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word in the source, and the rule accurately states that the listed review is required as part of the initial three- and six-month assessments and subsequent assessments at least every six months."
+      },
+      {
+        "rule_id": 9701,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the rule accurately describes the upload requirement for remote-monitoring assessment records, including the applicable participant and service conditions."
+      },
+      {
+        "rule_id": 9702,
+        "rule_type": "medicaid_modality",
+        "verdict": "cannot_tell",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, and the age and service-tier conditions are stated, but the excerpt does not establish that this requirement applies specifically under the Comprehensive Waiver."
+      },
+      {
+        "rule_id": 9703,
+        "rule_type": "medicaid_modality",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, but the rule adds specific age, waiver, service, and tier limits that the source shown does not establish."
+      },
+      {
+        "rule_id": 9704,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim in the source, which requires the participant to sign the informed-consent form and says it must be maintained in EMWS; the stated age and service-tier limits match the source’s remote-monitoring eligibility description."
+      },
+      {
+        "rule_id": 9705,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the annual informed-consent requirement is stated for remote monitoring, which the source makes available to participants age 18 or older receiving the specified Community Living Services tiers."
+      },
+      {
+        "rule_id": 9707,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears verbatim, and the source requires in-person interaction meeting the Service Index parameters each 24-hour period and makes it necessary for CLS reimbursement when remote monitoring is used."
+      },
+      {
+        "rule_id": 9710,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears in the source, and the rule accurately states that providers cannot be reimbursed for these remote-monitoring business expenses or pass them on to participants."
+      },
+      {
+        "rule_id": 9711,
+        "rule_type": "medicaid_modality",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears word for word, and the rule accurately summarizes the payment option, applicable limits, and participant ownership stated in the source."
+      },
+      {
+        "rule_id": 9726,
+        "rule_type": "cross_state_licensure",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears in the source, but membership alone does not establish that Wyoming allows licensed professional counselors to practice across state lines."
+      },
+      {
+        "rule_id": 9727,
+        "rule_type": "cross_state_licensure",
+        "verdict": "right",
+        "quote_in_source": true,
+        "rule_matches_source": true,
+        "reason": "The quote appears exactly in the source, and Wyoming is listed among current commissioners while the source says participating states are represented in the Compact, which creates a privilege to practice for EMS clinicians."
+      },
+      {
+        "rule_id": 9730,
+        "rule_type": "cross_state_licensure",
+        "verdict": "wrong",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim, and Wyoming is listed, but the source does not establish that the compact allows cross-state practice for psychologists across any payer or modality."
+      },
+      {
+        "rule_id": 9731,
+        "rule_type": "online_prescribing",
+        "verdict": "cannot_tell",
+        "quote_in_source": true,
+        "rule_matches_source": false,
+        "reason": "The quote appears verbatim and supports the documented-relationship condition, but the shown text does not establish whether violating it is grounds for board discipline."
+      }
+    ],
+    "note": "A second model, different from the one that wrote the rules, checked each distinct rule against the stored law. This is an automated check, not a human review."
+  },
+  "human_approval": {
+    "distinct_rules": 86,
+    "approved": 60,
+    "approved_in_one_step": 60,
+    "rejected": 0,
+    "not_reviewed": 26,
+    "reviewers": [
+      "Aditya Kanbargi"
+    ],
+    "note": "Approvals are written only by a person using the rule review page."
+  },
+  "runs": [
+    {
+      "run_id": 55,
+      "started_at": "2026-11-27T10:24:26.866687+00:00",
+      "model": "gpt-6.2-sol",
+      "prompt_version": "v4",
+      "rules": 133,
+      "distinct_quoted_rules": 86,
+      "quotes_checked": 105,
+      "quotes_found_word_for_word": 105,
+      "answer_key_matched": 7,
+      "answer_key_wrong": 0,
+      "answer_key_total": 9,
+      "review_reviewed": 86,
+      "review_right": 54,
+      "review_wrong": 26,
+      "review_cannot_tell": 6,
+      "cost_usd": 0.861358
+    }
+  ]
+}

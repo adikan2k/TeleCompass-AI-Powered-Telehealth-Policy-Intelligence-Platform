@@ -151,6 +151,7 @@ export function changes(care: string) {
           changes: [
             pageChange("added", "Remote Patient Monitoring", "rule added"),
             pageChange("removed", "Store and Forward", "waiting for review"),
+            pageChange("changed", "Live Video", "the cited law could not be read"),
           ],
         },
         rule_changes: [
@@ -161,6 +162,14 @@ export function changes(care: string) {
             rule: card(9, "Medicaid pays for remote monitoring.", "The programme reimburses remote monitoring."),
           },
         ],
+        dates: [],
+        law_changed: [],
+      },
+      {
+        code: "GA",
+        name: "Georgia",
+        page: null,
+        rule_changes: [],
         dates: [],
         law_changed: [],
       },

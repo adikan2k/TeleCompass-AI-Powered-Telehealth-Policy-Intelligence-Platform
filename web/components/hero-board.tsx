@@ -1,7 +1,14 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 
 import type { BoardTile } from "@/components/hero-board-three";
 import { VERDICTS, VerdictGlyph } from "@/components/verdict";
@@ -12,7 +19,9 @@ import shapes from "@/lib/us-shapes.json";
 
 // The three.js board loads after the page, in its own chunk. Until then, and wherever WebGL
 // is missing, a flat drawing of the same tiles stands in.
-const HeroBoardThree = dynamic(() => import("@/components/hero-board-three"), { ssr: false });
+const HeroBoardThree = dynamic(() => import("@/components/hero-board-three"), {
+  ssr: false,
+});
 
 const CYCLE_MS = 5200;
 // State outlines, pre-projected (Albers USA, Alaska and Hawaii inset) by scripts/build-us-shapes.mjs.
@@ -29,16 +38,31 @@ const FLAT: Record<Verdict | "none", string> = {
 
 const LEGEND: { verdict: Verdict; swatch: string; height: string }[] = [
   { verdict: "allowed", swatch: "bg-map-ok text-ink", height: "tallest" },
-  { verdict: "allowed_with_conditions", swatch: "bg-map-warn text-ink", height: "half height" },
-  { verdict: "not_allowed", swatch: "bg-[#c0392b] text-white", height: "almost flat" },
-  { verdict: "silent", swatch: "border border-dotted border-white/70 text-white", height: "an outline" },
+  {
+    verdict: "allowed_with_conditions",
+    swatch: "bg-map-warn text-ink",
+    height: "half height",
+  },
+  {
+    verdict: "not_allowed",
+    swatch: "bg-[#c0392b] text-white",
+    height: "almost flat",
+  },
+  {
+    verdict: "silent",
+    swatch: "border border-dotted border-white/70 text-white",
+    height: "an outline",
+  },
 ];
 
 function tilesFor(question: Question): BoardTile[] {
   const byCode = new Map(comparison.states.map((state) => [state.code, state]));
   return Object.keys(SHAPES).map((code) => {
     const state = byCode.get(code);
-    return { code, verdict: state ? (answerFor(state, question)?.verdict ?? null) : null };
+    return {
+      code,
+      verdict: state ? (answerFor(state, question)?.verdict ?? null) : null,
+    };
   });
 }
 
@@ -54,7 +78,9 @@ const PATHS: Record<string, string> = Object.fromEntries(
   Object.entries(SHAPES).map(([code, polygons]) => [
     code,
     polygons
-      .flatMap((rings) => rings.map((ring) => `M${ring.map(([x, y]) => `${x} ${y}`).join("L")}Z`))
+      .flatMap((rings) =>
+        rings.map((ring) => `M${ring.map(([x, y]) => `${x} ${y}`).join("L")}Z`),
+      )
       .join(""),
   ]),
 );
@@ -62,7 +88,11 @@ const PATHS: Record<string, string> = Object.fromEntries(
 /** The flat stand-in: the same map seen from above, in the same colours. */
 function FlatBoard({ tiles }: { tiles: BoardTile[] }) {
   return (
-    <svg viewBox="-60 -40 1095 690" className="size-full p-[4%]" aria-hidden="true">
+    <svg
+      viewBox="-60 -40 1095 690"
+      className="size-full p-[4%]"
+      aria-hidden="true"
+    >
       {tiles.map((tile) => {
         const verdict = tile.verdict ?? "none";
         return (
@@ -71,7 +101,9 @@ function FlatBoard({ tiles }: { tiles: BoardTile[] }) {
             d={PATHS[tile.code]}
             fill={FLAT[verdict]}
             fillRule="evenodd"
-            stroke={verdict === "silent" ? "#b9c7c2" : "rgb(255 255 255 / 0.18)"}
+            stroke={
+              verdict === "silent" ? "#b9c7c2" : "rgb(255 255 255 / 0.18)"
+            }
             strokeWidth="1"
             strokeDasharray={verdict === "silent" ? "3 3" : undefined}
           />
@@ -91,8 +123,12 @@ function hasGraphicsCard(): boolean {
     const gl = document.createElement("canvas").getContext("webgl");
     if (!gl) return false;
     const plain = String(gl.getParameter(gl.RENDERER));
-    const debug = /webkit/i.test(plain) ? gl.getExtension("WEBGL_debug_renderer_info") : null;
-    const name = debug ? String(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL)) : plain;
+    const debug = /webkit/i.test(plain)
+      ? gl.getExtension("WEBGL_debug_renderer_info")
+      : null;
+    const name = debug
+      ? String(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL))
+      : plain;
     gl.getExtension("WEBGL_lose_context")?.loseContext();
     return !/swiftshader|llvmpipe|softpipe|software/i.test(name);
   } catch {
@@ -101,11 +137,15 @@ function hasGraphicsCard(): boolean {
 }
 
 export function HeroBoard() {
-  const [index, setIndex] = useState(2); // opens on the question where states split most
+  const [index, setIndex] = useState(1); // opens on Medicaid, live video
   const [chosen, setChosen] = useState(false);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [hover, setHover] = useState<{ code: string; x: number; y: number } | null>(null);
+  const [hover, setHover] = useState<{
+    code: string;
+    x: number;
+    y: number;
+  } | null>(null);
   const [visible, setVisible] = useState(true);
   const [wake, setWake] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -117,28 +157,31 @@ export function HeroBoard() {
 
   const question = QUESTIONS[index];
   const tiles = useMemo(() => tilesFor(question), [question]);
-  const answers = useMemo(() => new Map(tiles.map((tile) => [tile.code, tile.verdict])), [tiles]);
+  const answers = useMemo(
+    () => new Map(tiles.map((tile) => [tile.code, tile.verdict])),
+    [tiles],
+  );
 
   const onReady = useCallback(() => setReady(true), []);
   const onFail = useCallback(() => setFailed(true), []);
-  const onHover = useCallback((code: string | null, at: { x: number; y: number } | null) => {
-    setHover(code && at ? { code, ...at } : null);
-  }, []);
+  const onHover = useCallback(
+    (code: string | null, at: { x: number; y: number } | null) => {
+      setHover(code && at ? { code, ...at } : null);
+    },
+    [],
+  );
 
-  // The 3D map starts only once the page has loaded and gone idle, so it never competes with
-  // the first paint; the flat map is already showing the same answers.
+  // The 3D map starts as soon as the page is interactive: its code downloads in parallel and it
+  // builds a few states per frame, so it never holds up the page. The flat map shows the same
+  // answers until it is ready. Waiting for the whole page to load used to cost seconds.
   useEffect(() => {
     let idle = 0;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const go = () => (hasGraphicsCard() ? setWake(true) : setFailed(true));
-    const start = () => {
-      if ("requestIdleCallback" in window) idle = window.requestIdleCallback(go, { timeout: 1200 });
-      else timer = setTimeout(go, 300);
-    };
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
+    if ("requestIdleCallback" in window)
+      idle = window.requestIdleCallback(go, { timeout: 250 });
+    else timer = setTimeout(go, 50);
     return () => {
-      window.removeEventListener("load", start);
       if (idle) window.cancelIdleCallback(idle);
       if (timer) clearTimeout(timer);
     };
@@ -148,7 +191,9 @@ export function HeroBoard() {
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    const observer = new IntersectionObserver(([entry]) =>
+      setVisible(entry.isIntersecting),
+    );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
@@ -156,7 +201,8 @@ export function HeroBoard() {
   useEffect(() => {
     if (still || chosen || !visible || hover) return;
     const timer = setInterval(() => {
-      if (document.visibilityState === "visible") setIndex((i) => (i + 1) % QUESTIONS.length);
+      if (document.visibilityState === "visible")
+        setIndex((i) => (i + 1) % QUESTIONS.length);
     }, CYCLE_MS);
     return () => clearInterval(timer);
   }, [still, chosen, visible, hover]);
@@ -173,7 +219,13 @@ export function HeroBoard() {
         </div>
         {failed || !wake ? null : (
           <div className="absolute inset-0">
-            <HeroBoardThree tiles={tiles} still={still} onReady={onReady} onFail={onFail} onHover={onHover} />
+            <HeroBoardThree
+              tiles={tiles}
+              still={still}
+              onReady={onReady}
+              onFail={onFail}
+              onHover={onHover}
+            />
           </div>
         )}
         {hover ? (
@@ -224,17 +276,26 @@ export function HeroBoard() {
             );
           })}
         </div>
-        <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] text-white/80" aria-label="How to read the board">
+        <ul
+          className="flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] text-white/80"
+          aria-label="How to read the board"
+        >
           {LEGEND.map(({ verdict, swatch, height }) => (
             <li key={verdict} className="flex items-center gap-1.5">
-              <span aria-hidden="true" className={`grid size-4 place-items-center ${swatch}`}>
+              <span
+                aria-hidden="true"
+                className={`grid size-4 place-items-center ${swatch}`}
+              >
                 <VerdictGlyph verdict={verdict} size={11} />
               </span>
               {VERDICTS[verdict].short}, {height}
             </li>
           ))}
           <li className="flex items-center gap-1.5">
-            <span aria-hidden="true" className="size-4 border border-white/15 bg-[#1b2a26]" />
+            <span
+              aria-hidden="true"
+              className="size-4 border border-white/15 bg-[#1b2a26]"
+            />
             Not read yet, a faint plate
           </li>
         </ul>

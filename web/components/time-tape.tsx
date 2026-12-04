@@ -123,7 +123,8 @@ export function TimeTape({
         <div className="tape relative">
           {/* The drawn scale. Purely visual: the range input carries the meaning, and the key
               below says in words what each mark is. */}
-          <div className="relative h-6" aria-hidden="true">
+          {/* On a phone the labels have no room beside each other; the key below lists every date. */}
+          <div className="relative hidden h-6 sm:block" aria-hidden="true">
             {flags.map((mark) => {
               const right = mark.index > MONTHS * 0.6;
               return (

@@ -108,7 +108,7 @@ function PageSection({ code, page }: { code: string; page: NonNullable<Place["pa
                     {change.rule_type_label ? <> · feeds {change.rule_type_label.toLowerCase()}</> : null}
                   </p>
                 </div>
-                <span className="self-start border border-rule-strong px-2 py-0.5 text-[12.5px] whitespace-nowrap">
+                <span className="max-w-[8.5rem] shrink-0 self-start border border-rule-strong px-2 py-0.5 text-[12.5px] sm:max-w-none sm:whitespace-nowrap">
                   {change.review}
                 </span>
               </li>
@@ -263,8 +263,8 @@ function PlaceBlock({ place, today }: { place: Place; today: string }) {
           {place.law_changed.map((item) => hostOf(item.url)).join(", ")}.
         </p>
       ) : null}
-      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_24rem]">
-        <div className="space-y-8">
+      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_24rem]">
+        <div className="min-w-0 space-y-8">
           {place.page ? <PageSection code={place.code} page={place.page} /> : null}
           <RuleChanges code={place.code} items={place.rule_changes} />
         </div>
@@ -275,6 +275,22 @@ function PlaceBlock({ place, today }: { place: Place; today: string }) {
 }
 
 type State = { code: string; name: string };
+
+/** True when a place has anything to show: a page change, a rule change, a date or changed law. */
+function hasNews(place: Place): boolean {
+  return (
+    (place.page?.changes.length ?? 0) > 0 ||
+    place.rule_changes.length > 0 ||
+    place.dates.length > 0 ||
+    place.law_changed.length > 0
+  );
+}
+
+/** States by name, federal Medicare last. */
+function byName(a: Place, b: Place): number {
+  if (a.code === "US" || b.code === "US") return a.code === "US" ? 1 : b.code === "US" ? -1 : 0;
+  return a.name.localeCompare(b.name);
+}
 
 export function ChangesApp() {
   const [heldStates, setHeldStates] = useState<State[]>([]);
@@ -398,7 +414,7 @@ export function ChangesApp() {
           Medicare rules are federal, so they are always listed.{" "}
           {states !== null && states.length === 0
             ? "No state is chosen, so only Medicare is shown."
-            : "More states will be added as their law is read."}
+            : "States with nothing to report are named together at the end."}
         </p>
       </form>
 
@@ -437,9 +453,30 @@ export function ChangesApp() {
             <span className="font-mono">{formatDate(data.window.from)}</span> to{" "}
             <span className="font-mono">{formatDate(data.window.to)}</span>. {data.notice.not_legal_advice}
           </p>
-          {data.places.map((place) => (
-            <PlaceBlock key={place.code} place={place} today={data.today} />
-          ))}
+          {data.places
+            .filter(hasNews)
+            .sort(byName)
+            .map((place) => (
+              <PlaceBlock key={place.code} place={place} today={data.today} />
+            ))}
+          {data.places.some((place) => !hasNews(place)) ? (
+            <section aria-labelledby="quiet" className="space-y-3 border-t-2 border-ink pt-5">
+              <h2 id="quiet" className="text-[22px] leading-tight font-medium tracking-[-0.02em]">
+                Nothing to report
+              </h2>
+              <p className="max-w-[80ch] text-[15px] text-ink-soft">
+                No page change, no rule change and no live rule starting or ending in this window for:{" "}
+                <span className="text-ink">
+                  {data.places
+                    .filter((place) => !hasNews(place))
+                    .sort(byName)
+                    .map((place) => place.name)
+                    .join(", ")}
+                </span>
+                .
+              </p>
+            </section>
+          ) : null}
         </div>
       ) : null}
     </div>

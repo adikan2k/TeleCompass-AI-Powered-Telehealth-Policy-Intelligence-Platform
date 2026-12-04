@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T01:44:00+00:00",
+  "generated_at": "2026-12-04T05:13:25+00:00",
   "not_legal_advice": "Not legal advice.",
   "states": 51,
   "state_list": [
@@ -207,6 +207,51 @@
         }
       }
     },
+    "against_always_yes": {
+      "lines": 422,
+      "telecompass": {
+        "count": 347,
+        "total": 422,
+        "share": 0.8223,
+        "low": 0.7829,
+        "high": 0.8558
+      },
+      "always_yes": {
+        "count": 351,
+        "total": 422,
+        "share": 0.8318,
+        "low": 0.7931,
+        "high": 0.8644
+      },
+      "note": "Only lines the index answers yes or no; the compact lists are left out. Always saying yes scores the share of lines where the index says yes. Agreement does not say which mistakes a system avoids: see the kinds of miss."
+    },
+    "kinds_of_miss": [
+      {
+        "kind": "said_yes_index_no",
+        "count": 6,
+        "text": "Said yes where the index says no (a wrong permission)"
+      },
+      {
+        "kind": "said_no_index_yes",
+        "count": 3,
+        "text": "Said no where the index says yes (a wrong refusal)"
+      },
+      {
+        "kind": "silent",
+        "count": 66,
+        "text": "Said silent where the index says yes (no rule held: an abstention)"
+      },
+      {
+        "kind": "compact_list_partial",
+        "count": 42,
+        "text": "Named some of the index's compacts, not all"
+      },
+      {
+        "kind": "compact_list_empty",
+        "count": 6,
+        "text": "Named none of the index's compacts"
+      }
+    ],
     "why_not_matched": [
       {
         "cause": "rules_do_not_answer",

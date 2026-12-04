@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-04T01:44:00+00:00",
+  "generated_at": "2026-12-04T05:13:25+00:00",
   "not_legal_advice": "Not legal advice.",
   "visit_date": "2026-12-04",
-  "uses_only_approved_rules": false,
+  "uses_only_approved_rules": true,
   "profile": {
     "slug": "harbor-lane",
     "name": "Harbor Lane Mental Health",
@@ -89,7 +89,6 @@
               "verdict": "allowed_with_conditions",
               "reason": "Payable for live video, with conditions.",
               "rule_ids": [
-                6396,
                 6401,
                 6424
               ]
@@ -298,12 +297,10 @@
               "key": "online_prescribing",
               "title": "Prescribing by telehealth",
               "verdict": "allowed_with_conditions",
-              "reason": "We hold no rule that bars prescribing a Schedule II controlled substance by telehealth.",
+              "reason": "A rule allows prescribing a Schedule II controlled substance by telehealth, within the limits shown.",
               "rule_ids": [
                 6488,
-                6496,
-                6510,
-                6513
+                6496
               ]
             },
             {
@@ -386,8 +383,8 @@
             {
               "key": "cross_state_licensure",
               "title": "Cross-state licensure",
-              "verdict": "not_allowed",
-              "reason": "The clinician has no NJ licence and no NJ telehealth registration. The law gives the routes below; none is met as the visit is described.",
+              "verdict": "silent",
+              "reason": "We hold no rule on treating a patient in NJ without a NJ licence.",
               "rule_ids": []
             },
             {
@@ -506,11 +503,9 @@
             {
               "key": "private_payer_parity",
               "title": "Private plan duties",
-              "verdict": "allowed",
-              "reason": "State law requires plans to cover or pay for telehealth as for in-person care.",
-              "rule_ids": [
-                6156
-              ]
+              "verdict": "silent",
+              "reason": "We hold no rule that makes a private plan cover or pay for telehealth at parity.",
+              "rule_ids": []
             },
             {
               "key": "medicare_originating_site",
@@ -603,11 +598,9 @@
             {
               "key": "private_payer_parity",
               "title": "Private plan duties",
-              "verdict": "allowed",
-              "reason": "State law requires plans to cover or pay for telehealth as for in-person care.",
-              "rule_ids": [
-                6156
-              ]
+              "verdict": "silent",
+              "reason": "We hold no rule that makes a private plan cover or pay for telehealth at parity.",
+              "rule_ids": []
             },
             {
               "key": "medicare_originating_site",
@@ -990,14 +983,9 @@
               "verdict": "allowed_with_conditions",
               "reason": "Payable for live video, with conditions.",
               "rule_ids": [
-                7336,
                 7342,
-                7369,
-                7378,
                 7395,
-                7397,
-                7409,
-                7414
+                7397
               ]
             },
             {
@@ -1197,12 +1185,9 @@
             {
               "key": "online_prescribing",
               "title": "Prescribing by telehealth",
-              "verdict": "allowed",
-              "reason": "We hold no rule that bars prescribing a Schedule II controlled substance by telehealth.",
-              "rule_ids": [
-                7505,
-                7506
-              ]
+              "verdict": "silent",
+              "reason": "We hold no rule on prescribing by telehealth for this visit.",
+              "rule_ids": []
             },
             {
               "key": "private_payer_parity",
@@ -1404,18 +1389,10 @@
               "reason": "State law requires plans to cover or pay for telehealth as for in-person care.",
               "rule_ids": [
                 4870,
-                4874,
                 4875,
                 4876,
                 4877,
                 4878,
-                4880,
-                4882,
-                4884,
-                4886,
-                4888,
-                4890,
-                4893,
                 4898
               ]
             },
@@ -1514,18 +1491,10 @@
               "reason": "State law requires plans to cover or pay for telehealth as for in-person care.",
               "rule_ids": [
                 4870,
-                4874,
                 4875,
                 4876,
                 4877,
                 4878,
-                4880,
-                4882,
-                4884,
-                4886,
-                4888,
-                4890,
-                4893,
                 4898
               ]
             },
@@ -1886,17 +1855,17 @@
             {
               "key": "cross_state_licensure",
               "title": "Cross-state licensure",
-              "verdict": "not_allowed",
-              "reason": "The clinician has no TX licence and no TX telehealth registration. The law gives the routes below; none is met as the visit is described.",
+              "verdict": "silent",
+              "reason": "We hold no rule on treating a patient in TX without a TX licence.",
               "rule_ids": []
             },
             {
               "key": "medicaid_modality",
               "title": "Medicaid payment for this modality",
-              "verdict": "not_allowed",
-              "reason": "Not payable: a rule excludes live video.",
+              "verdict": "allowed_with_conditions",
+              "reason": "Payable for live video, with conditions.",
               "rule_ids": [
-                8445
+                8314
               ]
             },
             {

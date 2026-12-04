@@ -18,7 +18,7 @@ from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
-from telecompass import batch, config, preflight, rule_store, scope
+from telecompass import batch, preflight, rule_store, scope
 from telecompass.db import Connection
 from telecompass.engine import Prescription, Visit, decide
 from telecompass.fetch import STATE_NAMES
@@ -50,6 +50,52 @@ def state_results(directory: Path = RESULTS_DIR) -> list[dict[str, Any]]:
     files = sorted(directory.glob("extraction_*.json"))
     loaded = [json.loads(path.read_text(encoding="utf-8")) for path in files]
     return [item for item in loaded if item["jurisdiction"] != scope.FEDERAL]
+
+
+def against_always_yes(lines: list[dict[str, Any]]) -> dict[str, Any]:
+    """The plain yes-or-no lines, scored for TeleCompass and for a "system" that always says
+    yes. The index says yes on most lines, so agreement alone flatters any eager answer."""
+    plain = [line for line in lines if line["cchp"] in ("yes", "no")]
+    matched = sum(1 for line in plain if line["outcome"] in (AGREE, AGREE_NOTHING_FOUND))
+    return {
+        "lines": len(plain),
+        "telecompass": wilson(matched, len(plain)),
+        "always_yes": wilson(sum(1 for line in plain if line["cchp"] == "yes"), len(plain)),
+        "note": (
+            "Only lines the index answers yes or no; the compact lists are left out. Always "
+            "saying yes scores the share of lines where the index says yes. Agreement does not "
+            "say which mistakes a system avoids: see the kinds of miss."
+        ),
+    }
+
+
+def kinds_of_miss(lines: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Every line that did not match, by what TeleCompass said. A wrong yes is the costly
+    mistake (it would let a visit go ahead); saying silent is an abstention, not an answer."""
+
+    def kind(line: dict[str, Any]) -> str | None:
+        ours, theirs = line["ours"], line["cchp"]
+        if line["outcome"] in (AGREE, AGREE_NOTHING_FOUND):
+            return None
+        if isinstance(theirs, list):
+            return "compact_list_empty" if not ours else "compact_list_partial"
+        if ours == "silent":
+            return "silent"
+        return "said_yes_index_no" if ours == "yes" else "said_no_index_yes"
+
+    counts = Counter(k for k in map(kind, lines) if k)
+    return [
+        {"kind": name, "count": counts[name], "text": text} for name, text in MISS_KINDS.items()
+    ]
+
+
+MISS_KINDS = {
+    "said_yes_index_no": "Said yes where the index says no (a wrong permission)",
+    "said_no_index_yes": "Said no where the index says yes (a wrong refusal)",
+    "silent": "Said silent where the index says yes (no rule held: an abstention)",
+    "compact_list_partial": "Named some of the index's compacts, not all",
+    "compact_list_empty": "Named none of the index's compacts",
+}
 
 
 def summarise(results: list[dict[str, Any]], now: datetime) -> dict[str, Any]:
@@ -93,6 +139,8 @@ def summarise(results: list[dict[str, Any]], now: datetime) -> dict[str, Any]:
                 rule_type: {"label": scope.RULE_TYPE_LABELS[rule_type], **accuracy(group)}
                 for rule_type, group in sorted(by_type.items())
             },
+            "against_always_yes": against_always_yes(lines),
+            "kinds_of_miss": kinds_of_miss(lines),
             "why_not_matched": [
                 {
                     "cause": cause,
@@ -204,13 +252,17 @@ def _visit(code: str, spec: dict[str, Any], on: date) -> Visit:
 
 def compare_states(conn: Connection, on: date, now: datetime) -> dict[str, Any]:
     """Decide the three visits in every state that has quote-checked rules."""
-    federal = preflight.rules_for(conn, scope.FEDERAL)
+    # Approved rules only, exactly as the live check uses them, so the two never disagree.
+    federal = preflight.rules_for(conn, scope.FEDERAL, only_approved=True)
     states = []
     for code, jurisdiction in sorted(scope.STATE_JURISDICTIONS.items()):
         if not batch.run_is_finished(conn, jurisdiction):
             continue  # not read yet, or answers still out in a batch
-        rules = preflight.rules_for(conn, jurisdiction)
-        distinct = distinct_quoted_rules(rules)
+        rules = preflight.rules_for(conn, jurisdiction, only_approved=True)
+        # The count beside each state: every quote-checked rule, and how many a person approved.
+        distinct = distinct_quoted_rules(
+            preflight.rules_for(conn, jurisdiction, only_approved=False)
+        )
         approved = rule_store.latest_rule_reviews(conn, [rule.id for rule in distinct])
         answers = {}
         for key, spec in VISITS.items():
@@ -248,7 +300,7 @@ def compare_states(conn: Connection, on: date, now: datetime) -> dict[str, Any]:
         "generated_at": now.isoformat(timespec="seconds"),
         "not_legal_advice": "Not legal advice.",
         "visit_date": on.isoformat(),
-        "uses_only_approved_rules": config.require_approval(),
+        "uses_only_approved_rules": True,
         "visits": {key: {"label": v["label"], "lines": v["lines"]} for key, v in VISITS.items()},
         "states": states,
     }

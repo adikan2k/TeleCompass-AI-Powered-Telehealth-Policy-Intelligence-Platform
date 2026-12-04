@@ -64,7 +64,8 @@ def test_a_visit_is_licensed_where_the_profile_says() -> None:
 
 
 def test_the_report_decides_read_states_and_leaves_unread_ones_empty(conn: Connection) -> None:
-    seed_rules(conn)  # Florida rules only
+    for rule_id in seed_rules(conn):  # Florida rules only
+        rule_store.save_rule_review(conn, rule_id, "approved", None, "A Tester", AT)
     run = rule_store.latest_run(conn, "florida")
     for entry, rule_type in scoped_entries(store.stored_entries_for(conn, run["parse_run_id"])):
         rule_store.save_item(conn, run["id"], entry.id, rule_type, "rules", None, False)

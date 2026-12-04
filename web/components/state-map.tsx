@@ -149,10 +149,12 @@ export function StateMap() {
                 {VERDICTS[verdict].word}
               </li>
             ))}
-            <li className="flex items-center gap-1.5">
-              <span aria-hidden="true" className="size-5 border border-rule bg-paper" />
-              Not read yet ({places - read} of {places})
-            </li>
+            {places > read ? (
+              <li className="flex items-center gap-1.5">
+                <span aria-hidden="true" className="size-5 border border-rule bg-paper" />
+                Not read yet ({places - read} of {places})
+              </li>
+            ) : null}
           </ul>
         </div>
 

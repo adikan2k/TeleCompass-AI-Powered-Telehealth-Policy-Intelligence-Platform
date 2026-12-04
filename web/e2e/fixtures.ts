@@ -166,6 +166,14 @@ export function changes(care: string) {
         law_changed: [],
       },
       {
+        code: "GA",
+        name: "Georgia",
+        page: null,
+        rule_changes: [],
+        dates: [],
+        law_changed: [],
+      },
+      {
         code: "US",
         name: "Federal (Medicare)",
         page: null,

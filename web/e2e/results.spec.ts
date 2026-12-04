@@ -83,7 +83,8 @@ test("findings map answers by tap or keyboard, and names each verdict in words",
   ).toHaveAttribute("aria-selected", "true");
 
   const unread = 51 - states.states.length;
-  await expect(page.getByText(`Not read yet (${unread} of 51)`)).toBeVisible();
+  // The key names unread states only while there are some.
+  await expect(page.getByText(`Not read yet (${unread} of 51)`)).toHaveCount(unread ? 1 : 0);
   await expect(
     page.getByRole("heading", { name: "Three things the law shows" }),
   ).toBeVisible();

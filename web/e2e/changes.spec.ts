@@ -68,3 +68,13 @@ test("has no detectable accessibility problems", async ({ page }) => {
     .analyze();
   expect(results.violations).toEqual([]);
 });
+
+test("states with nothing to report are named together, not given a section each", async ({ page }) => {
+  await mockChanges(page);
+  await page.goto("/changes");
+  await expect(page.getByRole("article", { name: "Florida" })).toBeVisible();
+  await expect(page.getByRole("article", { name: "Georgia" })).toHaveCount(0);
+  const quiet = page.getByRole("region", { name: "Nothing to report" });
+  await expect(quiet).toContainText("Georgia");
+  await expect(quiet).not.toContainText("Florida");
+});

@@ -108,7 +108,7 @@ function PageSection({ code, page }: { code: string; page: NonNullable<Place["pa
                     {change.rule_type_label ? <> · feeds {change.rule_type_label.toLowerCase()}</> : null}
                   </p>
                 </div>
-                <span className="self-start border border-rule-strong px-2 py-0.5 text-[12.5px] whitespace-nowrap">
+                <span className="max-w-[8.5rem] shrink-0 self-start border border-rule-strong px-2 py-0.5 text-[12.5px] sm:max-w-none sm:whitespace-nowrap">
                   {change.review}
                 </span>
               </li>
@@ -263,8 +263,8 @@ function PlaceBlock({ place, today }: { place: Place; today: string }) {
           {place.law_changed.map((item) => hostOf(item.url)).join(", ")}.
         </p>
       ) : null}
-      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_24rem]">
-        <div className="space-y-8">
+      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_24rem]">
+        <div className="min-w-0 space-y-8">
           {place.page ? <PageSection code={place.code} page={place.page} /> : null}
           <RuleChanges code={place.code} items={place.rule_changes} />
         </div>

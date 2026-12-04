@@ -151,6 +151,7 @@ export function changes(care: string) {
           changes: [
             pageChange("added", "Remote Patient Monitoring", "rule added"),
             pageChange("removed", "Store and Forward", "waiting for review"),
+            pageChange("changed", "Live Video", "the cited law could not be read"),
           ],
         },
         rule_changes: [

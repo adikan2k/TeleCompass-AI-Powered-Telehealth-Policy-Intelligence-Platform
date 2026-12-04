@@ -11,7 +11,8 @@ from telecompass.engine import (
     fits_profession,
     fits_service,
     in_force,
-    prescribing_topic,
+    prescribing_topics,
+    schedules_named,
 )
 from telecompass.models import Rule
 
@@ -177,11 +178,73 @@ STIMULANT = Prescription(drug="a stimulant", schedule="II", renewal=True)
 
 
 def test_prescribing_topic_is_read_from_the_rules_own_words() -> None:
-    assert prescribing_topic(SCHEDULE_II_BAN) == "schedule_ii"
-    assert prescribing_topic(ABORTION) == "abortion"
-    assert prescribing_topic(EVALUATE) == "general"
-    assert prescribing_topic(rule(RX, "deny", quote="a Schedule III substance")) == "general"
-    assert prescribing_topic(rule(RX, "deny", quote="any controlled substance")) == "controlled"
+    assert prescribing_topics(SCHEDULE_II_BAN) == {"schedule_ii"}
+    assert prescribing_topics(ABORTION) == {"abortion"}
+    assert prescribing_topics(EVALUATE) == {"general"}
+    assert prescribing_topics(rule(RX, "deny", quote="a Schedule III substance")) == {
+        "schedule_iii"
+    }
+    assert prescribing_topics(rule(RX, "deny", quote="any controlled substance")) == {"controlled"}
+    # A schedule named alongside "controlled substance" is about that schedule only.
+    named = rule(RX, "deny", quote="a Schedule II controlled substance")
+    assert prescribing_topics(named) == {"schedule_ii"}
+
+
+def test_schedules_are_read_with_ranges_lists_and_numerals() -> None:
+    assert schedules_named("Schedules II through V") == {"II", "III", "IV", "V"}
+    assert schedules_named("schedule II, III or IV drugs") == {"II", "III", "IV"}
+    assert schedules_named("a schedule 3-5 substance") == {"III", "IV", "V"}
+    assert schedules_named("schedule iii") == {"III"}
+    assert schedules_named("no schedule mentioned") == set()
+
+
+SCHEDULE_III = Prescription(drug="a Schedule III controlled substance", schedule="III")
+
+
+def test_a_schedule_iii_ban_bars_a_schedule_iii_prescription() -> None:
+    """Regression (external review, 2026-12-04): this came back "allowed" with no evidence."""
+    ban = rule(
+        RX, "deny", "prescribing", quote="may not prescribe a Schedule III drug by telehealth"
+    )
+    result = line(decide(visit(prescription=SCHEDULE_III), [ban], []), RX)
+    assert result.verdict == Verdict.NOT_ALLOWED
+    assert [item.rule_id for item in result.evidence] == [ban.id]
+
+
+def test_a_ban_on_one_schedule_does_not_reach_another() -> None:
+    result = line(decide(visit(prescription=SCHEDULE_III), [SCHEDULE_II_BAN], []), RX)
+    assert result.verdict == Verdict.SILENT
+
+
+def test_a_ban_on_a_range_of_schedules_reaches_each_one() -> None:
+    ban = rule(RX, "deny", "prescribing", quote="no Schedule II through V substance by telehealth")
+    four = Prescription(drug="a Schedule IV controlled substance", schedule="IV")
+    assert line(decide(visit(prescription=four), [ban], []), RX).verdict == Verdict.NOT_ALLOWED
+
+
+def test_no_ban_is_not_permission() -> None:
+    """With no rule that allows it, the absence of a ban is silent, not "allowed"."""
+    exam = rule(RX, "require", "prescribing", summary="An exam comes first.")
+    no_rules = line(decide(visit(prescription=SCHEDULE_III), [], []), RX)
+    only_limit = line(decide(visit(prescription=SCHEDULE_III), [exam], []), RX)
+    assert no_rules.verdict == Verdict.SILENT
+    assert only_limit.verdict == Verdict.CONDITIONS and only_limit.conditions
+    assert "outright" in only_limit.reason
+
+
+def test_every_yes_on_prescribing_rests_on_a_rule() -> None:
+    """Whatever the rules, an allowed or conditional prescribing line shows what it rests on."""
+    pool = [SCHEDULE_II_BAN, PSYCHIATRIC, ABORTION, EVALUATE,
+            rule(RX, "require", "prescribing", summary="Exam first."),
+            rule(RX, "deny", "prescribing", quote="not by questionnaire alone"),
+            rule(RX, "deny", "prescribing", quote="no Schedule III drug")]  # fmt: skip
+    drugs = [STIMULANT, SCHEDULE_III, Prescription(drug="an antidepressant")]
+    for mask in range(1 << len(pool)):
+        rules = [r for i, r in enumerate(pool) if mask >> i & 1]
+        for drug in drugs:
+            result = line(decide(visit(prescription=drug), rules, []), RX)
+            if result.verdict in (Verdict.ALLOWED, Verdict.CONDITIONS):
+                assert result.evidence or result.conditions, (mask, drug.drug)
 
 
 def test_schedule_ii_is_barred_unless_an_exception_applies() -> None:
@@ -338,3 +401,23 @@ def test_end_date_is_stated_only_when_every_basis_has_one() -> None:
     result = line(decide(visit(), [], [HOME, permanent]), "medicare_originating_site")
     assert result.verdict == Verdict.ALLOWED
     assert "In force through" not in result.reason
+
+
+def test_a_compact_is_offered_only_to_the_profession_it_covers() -> None:
+    """Regression (external review, 2026-12-04): Alaska offered a psychiatrist the Physical
+    Therapy Compact and the physician-assistant compact."""
+    lic = scope.CROSS_STATE_LICENSURE
+    member = "compact_membership"
+    pt = rule(lic, "allow", member, compact="PT", summary="A member of the PT Compact.")
+    pa_words = "Alaska is a member of the Physician Assistant Licensure Compact."
+    pa = rule(lic, "allow", member, compact="other", summary=pa_words)
+    imlc = rule(lic, "allow", member, compact="IMLC", summary="A member of the IMLC.")
+    both = [pt, pa, imlc]
+
+    psychiatrist = line(decide(visit(), both, []), lic)
+    therapist = line(decide(visit(profession="physical therapist"), both, []), lic)
+
+    assert [item.rule_id for item in psychiatrist.would_allow] == [imlc.id]
+    assert [item.rule_id for item in therapist.would_allow] == [pt.id]
+    only_pa = line(decide(visit(), [pa], []), lic)
+    assert only_pa.verdict == Verdict.SILENT  # no route that fits is no route

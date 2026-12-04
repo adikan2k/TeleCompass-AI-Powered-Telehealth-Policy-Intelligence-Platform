@@ -124,6 +124,47 @@ def fits_profession(rule: Rule, profession: str) -> bool:
     return any(word in named for word in family)
 
 
+# Who each licensure compact is for. A compact is a route only for the profession it covers: the
+# Physical Therapy Compact does nothing for a psychiatrist. The Nurse Licensure Compact covers
+# registered and practical nurses, not a nurse practitioner's advanced practice, so it is offered
+# to none of the professions the visit form has.
+COMPACT_FOR: dict[str, tuple[str, ...]] = {
+    "IMLC": ("physician", "psychiatrist"),
+    "PSYPACT": ("psychologist",),
+    "PT": ("physical therapist",),
+    "CC": ("counselor",),
+    "NLC": (),
+    "ASLP": (),
+    "OT": (),
+    "EMS": (),
+}
+# Compacts recorded as "other", known by their own words. Checked before any profession word,
+# since "Physician Assistant Licensure Compact" contains "physician".
+COMPACT_WORDS: list[tuple[tuple[str, ...], tuple[str, ...]]] = [
+    (("physician assistant", "pa licensure compact", "pa compact"), ()),
+    (("dietitian", "athletic trainer", "social work", "dental", "hygienist", "massage",
+      "respiratory", "cosmetolog", "audiolog", "speech", "occupational", "emergency medical",
+      "nurse licensure", "nurse compact"), ()),
+    (("aprn compact", "advanced practice registered nurse compact"), ("nurse practitioner",)),
+    (("interstate medical licensure",), ("physician", "psychiatrist")),
+    (("psypact", "psychology interjurisdictional"), ("psychologist",)),
+    (("counseling compact",), ("counselor",)),
+    (("physical therapy compact",), ("physical therapist",)),
+]  # fmt: skip
+
+
+def fits_compact(rule: Rule, profession: str) -> bool:
+    """For a compact rule: True only when the compact covers the visit's profession. A compact
+    we cannot place is left to the profession check."""
+    if rule.aspect != "compact_membership":
+        return True
+    covered = COMPACT_FOR.get(rule.compact or "")
+    if covered is None:
+        text = f"{rule.summary} {rule.quote or ''}".lower()
+        covered = next((who for words, who in COMPACT_WORDS if any(w in text for w in words)), None)
+    return covered is None or profession.lower() in covered
+
+
 def fits_service(rule: Rule, service: str | None) -> bool:
     """A rule limited to a service applies only when the visit's service shares a key word."""
     if not rule.service:
@@ -132,18 +173,48 @@ def fits_service(rule: Rule, service: str | None) -> bool:
     return bool(wanted & set(re.findall(r"[a-z]{5,}", rule.service.lower())))
 
 
-def prescribing_topic(rule: Rule) -> str:
-    """What a prescribing rule is about, read from its own words by plain pattern matching."""
+SCHEDULE_NAMES = {"ii": "II", "iii": "III", "iv": "IV", "v": "V", "2": "II", "3": "III", "4": "IV",
+                  "5": "V"}  # fmt: skip
+SCHEDULE_ORDER = ["II", "III", "IV", "V"]
+# "Schedule III", "Schedules II through V", "Schedule II, III or IV", "schedule 2-5".
+SCHEDULE_RUN = re.compile(
+    r"schedules?\s+((?:(?:iii|ii|iv|v|[2-5])\b(?:\s*(?:,|and|or|-|–|—|through|to)\s*)?)+)"
+)
+SCHEDULE_TOKEN = re.compile(r"(iii|ii|iv|v|[2-5])\b|(-|–|—|through|to)")
+
+
+def schedules_named(text: str) -> set[str]:
+    """The controlled-substance schedules a text names, with ranges filled in."""
+    found: set[str] = set()
+    for run in SCHEDULE_RUN.finditer(text.lower()):
+        previous, ranged = None, False
+        for token, dash in SCHEDULE_TOKEN.findall(run.group(1)):
+            if dash:
+                ranged = True
+                continue
+            name = SCHEDULE_NAMES[token]
+            if ranged and previous:
+                low, high = SCHEDULE_ORDER.index(previous), SCHEDULE_ORDER.index(name)
+                found.update(SCHEDULE_ORDER[min(low, high) : max(low, high) + 1])
+            found.add(name)
+            previous, ranged = name, False
+    return found
+
+
+def prescribing_topics(rule: Rule) -> set[str]:
+    """What a prescribing rule is about, read from its own words by plain pattern matching: a
+    named schedule (or several), controlled substances in general, or prescribing in general."""
     text = f"{rule.service or ''} {rule.quote or ''}".lower()
     if "abortion" in text:
-        return "abortion"
+        return {"abortion"}
     if "marijuana" in text or "cannabis" in text:
-        return "marijuana"
-    if re.search(r"schedule\s+ii(?!i)\b", text):
-        return "schedule_ii"
+        return {"marijuana"}
+    named = schedules_named(text)
+    if named:
+        return {f"schedule_{name.lower()}" for name in named}
     if "controlled substance" in text:
-        return "controlled"
-    return "general"
+        return {"controlled"}
+    return {"general"}
 
 
 def evidence(rule: Rule) -> Evidence:
@@ -178,7 +249,13 @@ def licensure_line(visit: Visit, rules: list[Rule]) -> Line:
             f"The clinician is licensed in {state}, so cross-state rules do not come into play."
         )
         return Line(key=key, title=title, verdict=Verdict.ALLOWED, reason=reason)
-    mine = [r for r in rules if r.rule_type == key and fits_profession(r, visit.profession)]
+    mine = [
+        r
+        for r in rules
+        if r.rule_type == key
+        and fits_profession(r, visit.profession)
+        and fits_compact(r, visit.profession)
+    ]
     registration = [r for r in mine if r.aspect == "telehealth_registration"]
     paths = [r for r in mine if r.effect == "allow" and r.aspect != "license_required"]
     if not paths:
@@ -298,6 +375,9 @@ def consent_line(visit: Visit, rules: list[Rule]) -> Line:
 
 
 def prescribing_line(visit: Visit, rules: list[Rule]) -> Line:
+    """A ban on this kind of drug decides it; an exception to that ban makes it conditional.
+    Otherwise "allowed" needs a rule that allows it: the absence of a ban is not permission.
+    General limits (an exam first, no questionnaire alone) are shown as conditions."""
     title = "Prescribing by telehealth"
     key = scope.ONLINE_PRESCRIBING
     if visit.prescription is None:
@@ -305,19 +385,18 @@ def prescribing_line(visit: Visit, rules: list[Rule]) -> Line:
         return Line(key=key, title=title, verdict=Verdict.NOT_APPLICABLE, reason=reason)
     topics = {"general"}
     if visit.prescription.schedule:
-        topics.add("controlled")
-    if visit.prescription.schedule == "II":
-        topics.add("schedule_ii")
+        topics |= {"controlled", f"schedule_{visit.prescription.schedule.lower()}"}
     mine = [
         r
         for r in rules
         if r.rule_type == key
         and fits_profession(r, visit.profession)
-        and prescribing_topic(r) in topics
+        and prescribing_topics(r) & topics
     ]
-    specific = [r for r in mine if prescribing_topic(r) != "general"]
+    specific = [r for r in mine if prescribing_topics(r) != {"general"}]
+    general = [r for r in mine if prescribing_topics(r) == {"general"}]
     denies, exceptions = _of(specific, "deny"), _of(specific, "allow")
-    requires = _of(mine, "require")
+    limits = [*_of(mine, "require"), *_of(general, "deny")]
     drug = visit.prescription.drug
     if denies and exceptions:
         return Line(
@@ -327,7 +406,7 @@ def prescribing_line(visit: Visit, rules: list[Rule]) -> Line:
             reason=f"Prescribing {drug} by telehealth is barred unless an exception applies.",
             evidence=_shown(denies),
             would_allow=_shown(exceptions),
-            conditions=_shown(requires),
+            conditions=_shown(limits),
         )
     if denies:
         return Line(
@@ -337,14 +416,27 @@ def prescribing_line(visit: Visit, rules: list[Rule]) -> Line:
             reason=f"A rule bars prescribing {drug} by telehealth.",
             evidence=_shown(denies),
         )
-    if mine:
+    allows = _of(mine, "allow")
+    if allows:
         return Line(
             key=key,
             title=title,
-            verdict=Verdict.CONDITIONS if requires else Verdict.ALLOWED,
-            reason=f"We hold no rule that bars prescribing {drug} by telehealth.",
-            evidence=_shown(_of(mine, "allow")),
-            conditions=_shown(requires),
+            verdict=Verdict.CONDITIONS if limits else Verdict.ALLOWED,
+            reason=f"A rule allows prescribing {drug} by telehealth"
+            + (", within the limits shown." if limits else "."),
+            evidence=_shown(allows),
+            conditions=_shown(limits),
+        )
+    if limits:
+        return Line(
+            key=key,
+            title=title,
+            verdict=Verdict.CONDITIONS,
+            reason=(
+                f"We hold no rule that allows or bars prescribing {drug} by telehealth outright; "
+                "these rules limit how it is done."
+            ),
+            conditions=_shown(limits),
         )
     reason = "We hold no rule on prescribing by telehealth for this visit."
     return Line(key=key, title=title, verdict=Verdict.SILENT, reason=reason)
@@ -423,6 +515,14 @@ def requirement_line(key: str, title: str, rules: list[Rule], on: date) -> Line:
         return Line(
             key=key, title=title, verdict=Verdict.SILENT, reason="We hold no rule on this point."
         )
+    shown = [*_of(live, "allow"), *_of(coming, "require")]
+    if not shown:  # rules on the point, none in force or coming: nothing to rest "allowed" on
+        return Line(
+            key=key,
+            title=title,
+            verdict=Verdict.SILENT,
+            reason=f"No rule we hold is in force on {on}.",
+        )
     first = min((r.effective_from for r in _of(coming, "require")), default=None)
     reason = f"No requirement we hold is in force on {on}." + (
         f" One starts on {first}." if first else ""
@@ -432,7 +532,7 @@ def requirement_line(key: str, title: str, rules: list[Rule], on: date) -> Line:
         title=title,
         verdict=Verdict.ALLOWED,
         reason=reason,
-        evidence=_shown([*_of(live, "allow"), *_of(coming, "require")]),
+        evidence=_shown(shown),
     )
 
 

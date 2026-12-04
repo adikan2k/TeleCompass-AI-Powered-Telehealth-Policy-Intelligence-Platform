@@ -120,9 +120,10 @@ export default function Page() {
           How to read this
         </h2>
         <p className="max-w-[80ch] text-[14px] text-ink-soft">
-          Each answer comes from quote-checked rules; {approved} of the {rules} rules behind these states have been
-          approved by a person so far, and the live checker uses approved rules only. Where the law could not be
-          fetched or says nothing, the answer is &ldquo;silent&rdquo;, not a guess.
+          Each answer comes from the {approved} of {rules} quote-checked rules that the project&rsquo;s author
+          approved for use, the same set the live check uses, so an answer here and its check agree. Approval is a
+          publication step, not an independent review. Where the law could not be fetched or says nothing, the
+          answer is &ldquo;silent&rdquo;, not a guess.
         </p>
       </section>
 

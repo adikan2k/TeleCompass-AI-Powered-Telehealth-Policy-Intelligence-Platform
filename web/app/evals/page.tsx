@@ -190,6 +190,7 @@ export default function Page() {
   const outcomes = Object.entries(summary.entries.by_outcome);
   const outcomeTotal = outcomes.reduce((sum, [, count]) => sum + count, 0);
   const check = summary.reviewer_check;
+  const baseline = summary.answer_key.against_always_yes;
   const causes = summary.answer_key.why_not_matched;
   const causeTotal = causes.reduce((sum, cause) => sum + cause.count, 0);
   return (
@@ -396,6 +397,44 @@ export default function Page() {
             </span>
           </p>
         </div>
+      </section>
+
+      <section
+        aria-labelledby="baseline"
+        className="tc-reveal space-y-5 border-t border-rule pt-10"
+      >
+        <SectionHead id="baseline" title="Against always saying yes">
+          The index says yes on most lines, so agreement alone flatters an eager
+          answer. On the {baseline.lines} lines it answers plainly yes or no,
+          here is TeleCompass beside a system that always said yes. What matters
+          more is which mistakes it makes, and when it says it does not know.
+        </SectionHead>
+        <div className="border border-rule bg-sheet">
+          <ul className="divide-y divide-rule">
+            <IntervalRow label="TeleCompass" share={baseline.telecompass} />
+            <IntervalRow label="Always yes" share={baseline.always_yes} />
+          </ul>
+        </div>
+        <table className="w-full max-w-[52rem] border border-rule bg-sheet text-[14px]">
+          <caption className="sr-only">
+            Every line that did not match, by what TeleCompass said
+          </caption>
+          <tbody className="divide-y divide-rule">
+            {summary.answer_key.kinds_of_miss.map((item) => (
+              <tr key={item.kind}>
+                <th scope="row" className={`${td} text-left font-normal`}>
+                  {item.text}
+                </th>
+                <td className={`${td} w-16 text-right font-mono tabular`}>
+                  {item.count}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="max-w-[90ch] text-[14px] text-ink-soft">
+          {baseline.note}
+        </p>
       </section>
 
       <section

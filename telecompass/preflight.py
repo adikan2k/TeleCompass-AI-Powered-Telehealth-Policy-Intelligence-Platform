@@ -37,13 +37,14 @@ def demo_visit(on: date) -> Visit:
     )
 
 
-def rules_for(conn: Connection, jurisdiction: str) -> list[Rule]:
+def rules_for(conn: Connection, jurisdiction: str, only_approved: bool | None = None) -> list[Rule]:
     """The rules of a jurisdiction that may be used: the live rule set.
 
     The base is the newest full extraction run. Rules from later change runs join it only once a
     person approves them. A rule a person rejected or retired is never used. Where approval is
     required (the live site, rule 13), only approved rules are used. Each rule carries the second
-    model's verdict and, once approved, the status "approved".
+    model's verdict and, once approved, the status "approved". `only_approved` overrides the
+    setting: the published results pass True, so they show what the live site shows.
     """
     run = rule_store.latest_run(conn, jurisdiction)
     if run is None:
@@ -58,7 +59,8 @@ def rules_for(conn: Connection, jurisdiction: str) -> list[Rule]:
     ]
     human = rule_store.latest_rule_reviews(conn, [rule.id for rule in (*base, *later)])
     retired = rule_store.retired_rule_ids(conn)
-    only_approved = config.require_approval()
+    if only_approved is None:
+        only_approved = config.require_approval()
     usable = []
     for rule in base + later:
         decision = human.get(rule.id, {}).get("decision")

@@ -13,7 +13,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-from telecompass import batch, config, preflight, scope
+from telecompass import batch, preflight, scope
 from telecompass.api import STATES, PrescriptionChoice, Profession, PublicVisit
 from telecompass.db import Connection
 from telecompass.engine import Modality, decide
@@ -103,13 +103,14 @@ def load_all(folder: Path = PROFILES_DIR) -> list[CompanyProfile]:
 def report(conn: Connection, profile: CompanyProfile, on: date, now: datetime) -> dict[str, Any]:
     """Every offered visit decided in each of the company's states, on one date. A state whose
     law is not read in full gets no answers, so an unread state never looks silent."""
-    federal = preflight.rules_for(conn, scope.FEDERAL)
+    # Approved rules only, as the live check uses them: a row and its "Open the check" agree.
+    federal = preflight.rules_for(conn, scope.FEDERAL, only_approved=True)
     states = []
     for code in profile.states:
         jurisdiction = scope.STATE_JURISDICTIONS[code]
         entry: dict[str, Any] = {"code": code, "name": STATES[code], "read_in_full": False}
         if batch.run_is_finished(conn, jurisdiction):
-            rules = preflight.rules_for(conn, jurisdiction)
+            rules = preflight.rules_for(conn, jurisdiction, only_approved=True)
             entry["read_in_full"] = True
             entry["answers"] = {}
             for offered in profile.visits:
@@ -133,7 +134,7 @@ def report(conn: Connection, profile: CompanyProfile, on: date, now: datetime) -
         "generated_at": now.isoformat(timespec="seconds"),
         "not_legal_advice": "Not legal advice.",
         "visit_date": on.isoformat(),
-        "uses_only_approved_rules": config.require_approval(),
+        "uses_only_approved_rules": True,
         "profile": profile.model_dump(mode="json"),
         "states": states,
     }

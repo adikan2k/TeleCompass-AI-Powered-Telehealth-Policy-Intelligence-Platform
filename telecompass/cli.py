@@ -29,6 +29,7 @@ from telecompass import (
     pointers,
     preflight,
     profile,
+    release_check,
     review,
     reviewer_check,
     rule_store,
@@ -570,6 +571,17 @@ def cmd_evals(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_release_check(args: argparse.Namespace) -> int:
+    """Send every published company visit to the live API; fail on any disagreement (D31)."""
+    cases = release_check.company_cases()
+    found = release_check.disagreements(cases, release_check.live_asker(args.api))
+    print(f"Checked {len(cases)} published visit(s) against {args.api}: ", end="")
+    print(f"{len(found)} line(s) disagree." if found else "all agree.")
+    for line in found:
+        print(f"  {line}")
+    return 1 if found else 0
+
+
 def cmd_reviewer_check(args: argparse.Namespace) -> int:
     """Plant mistakes in copies of rules and see whether the second model catches them (D29)."""
     config.require("OPENAI_API_KEY")
@@ -759,6 +771,12 @@ def build_parser() -> argparse.ArgumentParser:
         "--cap", help="Hard cap in US dollars over all the states of this command."
     )
     review_cmd.set_defaults(run=cmd_review)
+
+    release_cmd = commands.add_parser(
+        "release-check", help="Do the published company answers agree with the live check?"
+    )
+    release_cmd.add_argument("--api", default=release_check.LIVE_API, help="The API to ask.")
+    release_cmd.set_defaults(run=cmd_release_check)
 
     check_cmd = commands.add_parser(
         "reviewer-check", help="Plant mistakes and see if the second model catches them."

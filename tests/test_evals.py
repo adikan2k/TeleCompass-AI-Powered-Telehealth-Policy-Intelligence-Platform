@@ -73,7 +73,8 @@ def test_summary_pools_states_and_lists_every_failure() -> None:
 
 
 def test_the_same_visits_are_decided_in_every_state_with_rules(conn: Connection) -> None:
-    seed_rules(conn)  # Florida rules only
+    for rule_id in seed_rules(conn):  # Florida rules only
+        rule_store.save_rule_review(conn, rule_id, "approved", None, "A Tester", AT)
     run = rule_store.latest_run(conn, "florida")
     for entry, rule_type in scoped_entries(store.stored_entries_for(conn, run["parse_run_id"])):
         rule_store.save_item(conn, run["id"], entry.id, rule_type, "rules", None, False)
@@ -109,3 +110,40 @@ def test_summary_counts_why_lines_did_not_match() -> None:
 
     assert [(w["cause"], w["count"]) for w in why] == [("site_forbids", 2), ("rules_disagree", 1)]
     assert all(w["text"] for w in why)
+
+
+def test_the_published_comparison_uses_only_approved_rules(conn: Connection) -> None:
+    """The findings and company pages must say what the live check says, which uses approved
+    rules only; an unapproved rule must not decide a published answer."""
+    seed_rules(conn)  # nobody approved these
+    run = rule_store.latest_run(conn, "florida")
+    for entry, rule_type in scoped_entries(store.stored_entries_for(conn, run["parse_run_id"])):
+        rule_store.save_item(conn, run["id"], entry.id, rule_type, "rules", None, False)
+
+    comparison = evals.compare_states(conn, date(2026, 12, 1), AT)
+
+    florida = comparison["states"][0]
+    audio = florida["answers"]["audio_only_therapy"]["medicaid_modality"]
+    assert audio["verdict"] == "silent" and audio["rule_ids"] == []
+    assert comparison["uses_only_approved_rules"] is True
+    assert florida["rules"] >= 1 and florida["approved_by_a_person"] == 0
+
+
+def test_summary_sets_agreement_against_always_saying_yes() -> None:
+    results = [
+        state("avalon", [("consent", "yes", "agree"), ("consent", "silent", "miss")]),
+        state(
+            "borduria", [("consent", "no", "wrong"), ("consent", "silent", "agree_nothing_found")]
+        ),
+    ]
+    results[1]["answer_key"]["lines"][1]["cchp"] = "no"
+
+    key = evals.summarise(results, AT)["answer_key"]
+    baseline = key["against_always_yes"]
+
+    assert baseline["lines"] == 4
+    assert baseline["telecompass"]["count"] == 2  # the agree and the agree-on-nothing
+    assert baseline["always_yes"]["count"] == 3  # the index says yes on three
+    misses = {item["kind"]: item["count"] for item in key["kinds_of_miss"]}
+    assert misses["silent"] == 1 and misses["said_no_index_yes"] == 1
+    assert misses["said_yes_index_no"] == 0

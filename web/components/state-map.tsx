@@ -158,7 +158,10 @@ export function StateMap() {
           </ul>
         </div>
 
-        <aside aria-live="polite" className="border border-rule bg-sheet lg:sticky lg:top-4">
+        {/* On wide screens the card takes the map's height and scrolls inside, so a state with a long
+            answer never pushes the rest of the page down. */}
+        <div className="lg:relative lg:self-stretch">
+        <aside aria-live="polite" className="border border-rule bg-sheet lg:absolute lg:inset-0 lg:flex lg:flex-col">
           <div className="flex items-baseline justify-between gap-3 border-b border-rule px-4 py-3 sm:px-5">
             <h3 className="text-[20px] font-semibold tracking-[-0.01em]">
               <span key={picked} className="tc-roll">
@@ -167,6 +170,9 @@ export function StateMap() {
             </h3>
             <span className="font-mono text-[13px] text-ink-soft">{picked}</span>
           </div>
+          {/* A floor on narrow screens, so moving between states seldom moves the page. The scroll
+              box stays put while the answer inside it is swapped, so keyboard focus is not lost. */}
+          <div tabIndex={0} className="min-h-[25rem] lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
           <div key={`${picked}-${question.id}`} className="tc-swap space-y-4 px-4 py-4 sm:px-5">
             {pickedAnswer ? (
               <>
@@ -186,14 +192,16 @@ export function StateMap() {
                   </div>
                 ) : null}
                 <p className="border-t border-rule pt-3 font-mono text-[13px] text-ink-soft">
-                  {pickedState!.approved_by_a_person} of {pickedState!.rules} rules approved by a person
+                  {pickedState!.approved_by_a_person} of {pickedState!.rules} rules approved for use by the author
                 </p>
               </>
             ) : (
               <p className="text-[15px] text-ink-soft">This state&rsquo;s law has not been read yet.</p>
             )}
           </div>
+          </div>
         </aside>
+        </div>
       </div>
     </div>
   );

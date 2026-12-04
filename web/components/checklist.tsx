@@ -66,7 +66,9 @@ function RuleEntry({ rule }: { rule: Evidence }) {
             <dt className="text-ink-soft">Checked</dt>
             <dd>
               Quote found word for word in the source. Second model {reviewWords(rule.auto_review)}.{" "}
-              {rule.status === "approved" ? "Approved by a person." : "Not yet reviewed by a person."}
+              {rule.status === "approved"
+                ? "Approved for use by the project's author (not an independent review)."
+                : "Not yet approved for use."}
             </dd>
           </dl>
         </figcaption>

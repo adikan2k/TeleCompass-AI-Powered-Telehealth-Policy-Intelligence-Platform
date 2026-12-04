@@ -35,24 +35,38 @@ function Cell({ line }: { line: CompanyLine | undefined }) {
   );
 }
 
-/** Where each offered visit is blocked or unanswered, counted over the states read in full. */
+/**
+ * How the company's read states answer one offered visit, each problem counted on its own: a
+ * state with one line not allowed and another silent counts in both. "Allowed outright" means
+ * every state line that applies is allowed, with no conditions and nothing silent.
+ */
 function tally(key: string) {
   const read = company.states.filter((state) => state.read_in_full);
-  let blocked = 0;
-  let silent = 0;
-  for (const state of read) {
-    const lines = (state.answers?.[key]?.lines ?? []).filter((line) =>
-      STATE_LINES.includes(line.key),
-    );
-    if (lines.some((line) => line.verdict === "not_allowed")) blocked += 1;
-    else if (lines.some((line) => line.verdict === "silent")) silent += 1;
-  }
-  return {
+  const count = {
     read: read.length,
-    blocked,
-    silent,
-    clear: read.length - blocked - silent,
+    blocked: 0,
+    silent: 0,
+    conditions: 0,
+    outright: 0,
   };
+  for (const state of read) {
+    const lines = (state.answers?.[key]?.lines ?? []).filter(
+      (line) =>
+        STATE_LINES.includes(line.key) && line.verdict !== "not_applicable",
+    );
+    const has = (verdict: string) =>
+      lines.some((line) => line.verdict === verdict);
+    if (has("not_allowed")) count.blocked += 1;
+    if (has("silent")) count.silent += 1;
+    if (has("allowed_with_conditions")) count.conditions += 1;
+    if (lines.length && lines.every((line) => line.verdict === "allowed"))
+      count.outright += 1;
+  }
+  return count;
+}
+
+function plural(n: number, one: string, many = `${one}s`): string {
+  return `${n} ${n === 1 ? one : many}`;
 }
 
 export default function Page() {
@@ -97,19 +111,44 @@ export default function Page() {
                   </span>
                   <span className="text-[15px] font-medium">{visit.label}</span>
                 </p>
-                <p className="mt-auto border-t border-rule pt-3 text-[14px] text-ink-soft">
-                  Of {count.read} {count.read === 1 ? "state" : "states"} read:{" "}
-                  <span className="text-ink">{count.blocked} block a line</span>
-                  ,{" "}
-                  <span className="text-ink">
-                    {count.silent} leave a line silent
-                  </span>
-                  ,{" "}
-                  <span className="text-ink">
-                    {count.clear} clear every state line
-                  </span>
-                  .
-                </p>
+                <div className="mt-auto space-y-1.5 border-t border-rule pt-3 text-[14px]">
+                  <p className="text-ink-soft">
+                    In the {plural(count.read, "state")} read:
+                  </p>
+                  <ul className="space-y-1">
+                    {[
+                      ["not_allowed", count.blocked, "with a line not allowed"],
+                      [
+                        "silent",
+                        count.silent,
+                        "with a line the law we hold is silent on",
+                      ],
+                      [
+                        "allowed_with_conditions",
+                        count.conditions,
+                        "with a line allowed only with conditions",
+                      ],
+                      [
+                        "allowed",
+                        count.outright,
+                        "allowed outright on every state line",
+                      ],
+                    ].map(([verdict, n, words]) => (
+                      <li
+                        key={verdict as string}
+                        className="flex items-baseline gap-2"
+                      >
+                        <span className="w-6 shrink-0 text-right font-mono tabular">
+                          {n}
+                        </span>
+                        <span className="text-ink-soft">{words as string}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="text-[13px] text-ink-soft">
+                    A state can count in more than one row.
+                  </p>
+                </div>
               </li>
             );
           })}

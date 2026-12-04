@@ -31,6 +31,13 @@ export type Summary = {
     by_rule_type: Record<string, Accuracy & { label: string }>;
     what_it_is: string;
     why_not_matched: { cause: string; count: number; text: string }[];
+    against_always_yes: {
+      lines: number;
+      telecompass: Share;
+      always_yes: Share;
+      note: string;
+    };
+    kinds_of_miss: { kind: string; count: number; text: string }[];
   };
   quote_check: Share;
   automated_review: { right: Share; wrong: Share; note: string };

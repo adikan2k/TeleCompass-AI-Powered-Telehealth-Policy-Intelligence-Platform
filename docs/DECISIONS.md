@@ -36,6 +36,7 @@ The decisions that mattered, newest last. Details are in the entries below.
 | D28 | No paid database: this machine's Postgres is the working record; Neon free only serves the live site, from a slim copy sent by `publish` | 2026-11-27 | Logged |
 | D29 | Better evals: code names why each answer-key line failed; compacts graded only on the ones we can name; a planted-mistake test of the second model with two controls; one labelling page across states | 2026-12-03 | Asked for by Aditya, logged |
 | D30 | Company demo: an invented company's profile file, decided by the engine in `make evals`, shown on /company; rows open the check through a link that carries the visit | 2026-12-03 | Logged |
+| D31 | Fixes from an external review: published pages use approved rules only, with a release check against the live API; no "allowed" without a rule; schedules III to V read; compacts only for their profession; agreement set against always saying yes; wording that claims no more than the code guarantees | 2026-12-04 | Asked for by Aditya, logged |
 
 From D12 on, decisions are logged here and not approved one by one (rule 2 in `CLAUDE.md`).
 
@@ -1199,4 +1200,54 @@ change, and it is versioned with the code).
 
 **Trade-off.** The company page is as fresh as the last `make evals`, not live; the link to the
 check shows the live answer, which can differ after rules change until evals run again.
+
+## D31. Fixes from an external review
+
+**Why.** An outside reviewer tested the live site against its API and the engine with invented
+cases, and found real faults. Each was checked against the code and the results files before
+fixing; all held.
+
+**What was wrong, and what changed.**
+- **Company and findings pages disagreed with the live check** (4 of 24 company visits). `make
+  evals` decided with every quote-checked rule; the API uses approved rules only. Both reports
+  now pass `only_approved=True` to `preflight.rules_for`, and record it. New command
+  `release-check` sends every published company visit to the live API (unsaved) and fails on any
+  line that differs. Run it after each publish and deploy.
+- **A Schedule III ban came back "allowed", with no evidence.** `prescribing_topic` knew only
+  "Schedule II" and "controlled substance"; a Schedule III rule was filed as general, and general
+  bans never reached the denial branch. Worse, the line said "allowed" whenever no ban matched.
+  Now: schedules II to V are read from the rule's words, with ranges and lists ("Schedules II
+  through V"); a rule naming schedules applies only to those; general bans count as limits;
+  "allowed" needs a rule that allows it, else the line is conditional (limits only) or silent. A
+  test checks every combination of a set of rules: no allowed or conditional prescribing line
+  without the rules it rests on. The same guard went into the Medicare in-person line.
+- **A psychiatrist was offered the Physical Therapy and physician-assistant compacts.** Compact
+  rules often name no profession, so the profession check let them through. `fits_compact` maps
+  each compact to the profession it covers (by its code, or for "other" by its own words, checked
+  before profession words because "Physician Assistant" contains "physician"). The Nurse
+  Licensure Compact is offered to none of the form's professions: it does not cover a nurse
+  practitioner's advanced practice.
+- **The company tally hid problems** by putting each state in one bucket. Each problem is now
+  counted on its own, and "clear every state line" became "allowed outright on every state line".
+- **Agreement was reported without a baseline.** On the 422 plain yes/no lines, always saying yes
+  scores 351 (83%); TeleCompass 347 (82%). The summary and the evals page now show both, and
+  every miss by kind: 6 wrong permissions, 3 wrong refusals, 66 abstentions ("silent"), 42
+  partial and 6 empty compact lists. The README had called 114 misses "silent"; 66 are.
+- **Wording claimed more than the code guarantees.** "Read in full" became "every index entry
+  processed"; "never invents a rule" became what is checked (the words are real) and what is not
+  (that a rule was applied to the right visit). "Approved by a person" became "approved for use
+  by the project's author (not an independent review)": every approval so far was the author's,
+  in bulk.
+
+**Not fixed here.** A rule written for one setting (an outpatient hospital) can be applied to a
+visit in another, because the form does not ask for the setting (the reviewer's Connecticut
+case). That needs a design change and is listed under the README's limits. An independent
+benchmark of whole visits, labelled by a qualified person, is still to do **[ADITYA]**.
+
+**Considered.** Showing both rule sets on the published pages (more to explain, and the page
+would still differ from the check); dropping the compact routes (they are useful when they fit);
+treating any matched prescribing rule as permission (that was the fault).
+
+**Trade-off.** Some prescribing lines that said "allowed" now say "silent" or "with conditions",
+and some states offer fewer routes. The answers are less often yes, and more often defensible.
 

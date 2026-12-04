@@ -17,8 +17,10 @@ phone, will the payer pay, and may a controlled medicine be prescribed.
 
 - **Reads the law, not a summary.** For each state it follows the Center for Connected Health
   Policy's index to the statutes, rules and manuals themselves, and reads those.
-- **Never invents a rule.** A model reads law into rules. Code then checks that each rule's
-  quote appears word for word in the stored law. A rule whose quote is not found is not used.
+- **Every rule it uses rests on the law's own words.** A model reads law into rules. Code then
+  checks that each rule's quote appears word for word in the stored law; a rule whose quote is
+  not found is not used. That guarantees the words are real, not that a rule was applied to the
+  right visit: see the limits below.
 - **Says "silent" when the law is silent.** Where it holds no rule, it says so and does not
   guess.
 - **Decides with plain code.** A rules engine in ordinary Python applies the rules to a visit.
@@ -58,7 +60,7 @@ state, the states it serves and the three kinds of visit it offers. `make evals`
 those visits in each of its states, with the same rules and the same plain code as a single
 check, and writes [`company_harbor-lane.json`](evals/results/company_harbor-lane.json). The
 [company page](https://telecompass.vercel.app/company) shows it state by state; each row opens
-the full check on that visit. A state not read in full shows as "not read yet", never as silent.
+the full check on that visit. A state whose index is not fully processed shows as "not read yet", never as silent.
 To demo another company, add a profile file and run `make evals`.
 
 ## Coverage and results so far
@@ -66,25 +68,33 @@ To demo another company, add a profile file and run `make evals`.
 All numbers below come from the files in [`evals/results/`](evals/results/)
 ([`summary.json`](evals/results/summary.json), [`states.json`](evals/results/states.json)).
 
-**All 50 states and the District of Columbia, read in full.** Plus federal Medicare.
+**Every index entry processed for all 50 states and the District of Columbia**, plus federal
+Medicare. Processed is not the same as read: where the cited law could not be fetched, the
+entry has no rules and the answer is "silent" (see the limits).
 Five kinds of rule in each: cross-state licensure, Medicaid payment by modality, consent,
 online prescribing and private-plan duties.
 
 | | 50 states and D.C. | Federal Medicare |
 |---|---|---|
 | Quotes found word for word in the law | 7,930 of 7,954 (99.7%) | 17 of 17 |
-| Agreement with CCHP's own yes/no answers | 350 of 473 lines, 74% (95%: 70% to 78%) | not applicable |
-| Of those lines, wrong rather than silent | 9 of 473 | not applicable |
+| Agreement with CCHP's own answers | 350 of 473 lines, 74% (95%: 70% to 78%) | not applicable |
+| On the 422 plain yes/no lines: TeleCompass, and always saying yes | 347 (82%), and 351 (83%) | not applicable |
+| Wrong permissions (said yes, index says no) | 6 of 473 | not applicable |
 | Rules judged right by a second model | 4,292 of 6,360, 67% (95%: 66% to 69%) | 13 of 14 |
 | Planted mistakes the second model caught (first 20 states) | 93 of 100 (95%: 86% to 97%) | |
 | Unchanged copies it still called right (first 20 states) | 11 of 25 (95%: 27% to 63%) | |
-| Rules approved by a person before use | 4,566 of 6,361 | 14 of 14 |
+| Rules approved for use by the project's author (a publication step, not an independent review) | 4,566 of 6,361 | 14 of 14 |
 | Model cost | $53.31 | |
 
-Most disagreements with CCHP (114 of 123) are "silent" answers, where TeleCompass holds no
-rule, not wrong ones. Code names a cause for each: most often (61) the law was read and gave
-rules, but none answers that question; next (40) the law read says nothing on the point. The compacts
-line compares only the eight compacts the extraction can name.
+**Agreement flatters.** The index says yes on 351 of the 422 plain yes/no lines, so always
+saying yes would match slightly more often than TeleCompass does. The useful numbers are the
+kinds of miss. Of the 123 lines that did not match: 6 said yes where the index says no (a wrong
+permission), 3 said no where it says yes, 66 said "silent" (no rule held: an abstention), and 48
+are licensure-compact lists, 42 naming some of the index's compacts and 6 none. Code names a
+cause for each miss: most often (61) the law was read and gave rules, but none answers that
+question; next (40) the law read says nothing on the point. The compacts line compares only the
+eight compacts the extraction can name. There is no independent measure yet of whole-visit
+answers, where payer, profession, service and date combine; human labels so far: 0.
 
 The second model is tested too: copies of rules it judged right, each with one planted mistake,
 go back through the same review. It called 93 of 100 wrong, but it also called 13 of 25
@@ -98,14 +108,19 @@ every number above with its range and every line that failed.
 The Florida policy page as captured on 21 May 2026 (Internet Archive) was compared with the copy
 fetched on 27 Nov 2026: 6 real changes in scope. The agent read the law behind them: 1 new rule
 (Medicaid remote monitoring for high-risk pregnancies, proposed from 2 entries citing the same
-press release), approved by a person and now live; 3 changes cite alerts on a site that forbids
+press release), approved by the project's author and now live; 3 changes cite alerts on a site that forbids
 fetching and are shown as unreadable; 1 holds no rule. Cost: under 3 US cents.
 
 ## Limits you should know
 
-- **Approval was given in one step per page.** A person approved rules on the review page;
-  rules the second model flagged as wrong were left out of that step and still wait. A rule
-  extracted later must be approved before the site uses it.
+- **Approval is the author's, in bulk.** The project's author approved rules on the review page
+  one page at a time, leaving out rules the second model flagged as wrong. It is a publication
+  step, recorded with a name and a time, not an independent check of accuracy. A rule extracted
+  later must be approved before the site uses it.
+- **A real quote can still be applied to the wrong visit.** The engine matches a rule to a visit
+  by payer, profession, modality, service and drug schedule. The visit form does not ask about
+  the setting (an outpatient hospital, a clinic), so a rule written for one setting can be
+  applied to a visit in another. An independent review found such a case in Connecticut.
 - **Some law could not be read.** Sites that forbid automated fetching are not fetched, and
   some cited links are dead or unreachable. Across all states, 191 entries cite only law on a
   site that forbids fetching and 713 cite law that could not be fetched.

@@ -478,6 +478,7 @@ def cmd_review(args: argparse.Namespace) -> int:
     states or 'all', each state whose extraction is finished is reviewed; rules already
     reviewed are skipped, so it can be run again safely."""
     names = _jurisdictions(args.jurisdiction)
+    left = Decimal(args.cap) if args.cap else None  # total over every state of this command
     with _open_database() as conn:
         conn.commit()
         conn.autocommit = True
@@ -494,11 +495,15 @@ def cmd_review(args: argparse.Namespace) -> int:
                         )
                         return 1
                     continue
-                gate = llm.ModelGate(conn, client, tracer, run["id"], Decimal(run["cap_usd"]))
+                before = rule_store.call_totals(conn, run["id"])["cost_usd"]
+                cap = review.capped_at(Decimal(run["cap_usd"]), before, left)
+                gate = llm.ModelGate(conn, client, tracer, run["id"], cap)
                 counts = review.Reviewer(conn, gate, run["id"]).run(
                     rule_store.rules_for(conn, run["id"])
                 )
                 spent = rule_store.call_totals(conn, run["id"])["cost_usd"]
+                if left is not None:
+                    left -= spent - before
                 summary = ", ".join(f"{name} {count}" for name, count in sorted(counts.items()))
                 print(
                     f"{jurisdiction}: automated review with {review.REVIEW_MODEL} "
@@ -749,6 +754,9 @@ def build_parser() -> argparse.ArgumentParser:
     review_cmd = commands.add_parser("review", help="Second-model check of each rule.")
     review_cmd.add_argument(
         "jurisdiction", type=str.lower, nargs="+", help="One or more states, or 'all'."
+    )
+    review_cmd.add_argument(
+        "--cap", help="Hard cap in US dollars over all the states of this command."
     )
     review_cmd.set_defaults(run=cmd_review)
 
